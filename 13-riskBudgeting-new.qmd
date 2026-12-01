@@ -1,6 +1,6 @@
 # Portfolio Risk Budgeting {#sec-Risk-Budgeting}
 
-Updated: September 13, 2026
+Updated: November 30, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -424,7 +424,7 @@ and
 \mathrm{PCR}_{2}^{\sigma} & = & \mathrm{CR}_{2}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}).
 \end{eqnarray*}
 Notice that risk decomposition from Euler's theorem above is the same
-decomposition we motived at the beginning of the chapter. 
+decomposition I motived at the beginning of the chapter. 
 \hfill{}$\blacksquare$
 :::
 
@@ -464,7 +464,7 @@ It is often common practice to set $\boldsymbol{\mu}=\mathbf{0}$ when computing 
 \mathrm{PCR}_{i}^{\mathrm{VaR}} & = & x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x)}}=\mathrm{PCR}_{i}^{\sigma},
 \end{eqnarray*}
 
-and we see that the portfolio normal VaR risk decompositions above
+and you see that the portfolio normal VaR risk decompositions above
 give the same information as the portfolio volatility risk decompositions
 @eq-RiskBudgetVolMCR - @eq-RiskBudgetVolPCR. 
 
@@ -568,12 +568,12 @@ portfolio risk measure is $\mathrm{RM}(\mathbf{x})$.
 
 ::: {#exm-portfolio-volatility-risk-report .example name="Portfolio volatility risk report"}
 
-Consider creating a portfolio volatility risk report from an equally
+In this example, I create a portfolio volatility risk report from an equally
 weighted portfolio of Microsoft, Nordstrom, and Starbucks stock. The
 initial wealth invested in the portfolio is \$100,000. The expected
 return vector and covariance matrix is based on sample statistics
 computed over the five-year period January, 1995 through January,
-2000. The asset and portfolio expected return and volatility information
+2000. The asset and portfolio expected return and volatility information I use
 is: 
 
 ```{r}
@@ -598,7 +598,7 @@ mu.px = as.numeric(crossprod(x, mu.vec))
 sig.px = as.numeric(sqrt(t(x)%*%sigma.mat%*%x))
 ```
 
-The volatility risk budgeting calculations are:
+I calculate the volatility risk budgeting quantities using the formulas @eq-RiskBudgetVolMCR - @eq-RiskBudgetVolPCR:
 
 ```{r}
 #| echo: true
@@ -608,7 +608,7 @@ CR.vol.x = x*MCR.vol.x
 PCR.vol.x = CR.vol.x/sig.px
 ```
 
-The volatility risk report is computed using:
+I construct the basic volatility risk report using:
 
 ```{r}
 #| echo: true
@@ -672,7 +672,7 @@ sig.px1 - sig.px
 
 ::: {#exm-portfolio-normal-var-risk-report .example name="Portfolio normal VaR risk report"}
 
-Using the asset and portfolio data from the previous example, consider
+Using the asset and portfolio data from the previous example, I consider
 creating a normal portfolio VaR report, where VaR is computed with
 5\% probability. The R calculations are:
 
@@ -700,11 +700,10 @@ riskReportVaR.px
 The qualitative information in the portfolio normal VaR report is
 essentially the same as in the portfolio volatility report. Because
 the VaR calculation involve the asset expected returns, $\boldsymbol{\mu}$,
-the results are not exactly the same. If we set $\boldsymbol{\mu}=\mathbf{0}$
+the results are not exactly the same. If you set $\boldsymbol{\mu}=\mathbf{0}$
 in the VaR calculations then the two reports would give same risk
 information but on different scales (volatility is in return and VaR
 is in dollars). 
-
 
 To interpret the marginal contributions to risk, suppose that the
 portfolio manager wants to reduce portfolio VaR and chooses the rebalancing
@@ -751,7 +750,7 @@ $$
 \end{aligned}
 $$ {#eq-RiskBudgetVolMCR2}
 The interpretation of this formula, however, is not particularly intuitive.
-With a little bit of algebra, we can derive two alternative representations
+With a little bit of algebra, I can derive two alternative representations
 of @eq-RiskBudgetVolMCR2 that are easier to interpret and
 give better intuition about the asset contributions to portfolio volatility. 
 
@@ -770,7 +769,7 @@ on the portfolio.
 
 Remarks:
 
-1.  Equation @eq-RiskBudgetMCRrho shows that an asset's marginal contribution to portfolio volatility depends on two components: (1) the asset's return volatility, $\sigma_{i}$ (sometimes called standalone volatility); (2) the asset's correlation with the portfolio return, $\rho_{i,p}(\mathbf{x})$.
+1.  @eq-RiskBudgetMCRrho shows that an asset's marginal contribution to portfolio volatility depends on two components: (1) the asset's return volatility, $\sigma_{i}$ (sometimes called standalone volatility); (2) the asset's correlation with the portfolio return, $\rho_{i,p}(\mathbf{x})$.
 2.  For a given standalone volatility, $\sigma_{i},$ the sign and magnitude of $\mathrm{MCR}_{i}^{\sigma}$ depends on $\rho_{i,p}(\mathbf{x})$. Because $-1\leq\rho_{i,p}(\mathbf{x})\leq1$, it follows that $\mathrm{MCR}_{i}^{\sigma}\leq\sigma_{i}$ and $\mathrm{MCR}_{i}^{\sigma}=\sigma_{i}$ only if $\rho_{i,p}(\mathbf{x})=1$. 
 3.  If an asset's return is uncorrelated with all of the returns in the portfolio then $\rho_{i,p}(\mathbf{x})=\left(x_{i}\sigma_{i}\right)/\sigma_{p}$ and $\mathrm{MCR}_{i}^{\sigma}=\left(x_{i}\sigma_{i}^{2}\right)/\sigma_{p}$. 
 
@@ -788,7 +787,7 @@ $$ {#eq-RiskBudgetCRrho}
 
 Remarks:
 
-1.  Equation @eq-RiskBudgetCRrho shows that an asset's contribution to portfolio volatility depends on three components: (1) the asset's allocation weight $x_{i}$; (2) the asset's standalone return volatility, $\sigma_{i}$; (3) the asset's correlation with the portfolio return, $\rho_{i,p}(\mathbf{x})$.
+1.  @eq-RiskBudgetCRrho shows that an asset's contribution to portfolio volatility depends on three components: (1) the asset's allocation weight $x_{i}$; (2) the asset's standalone return volatility, $\sigma_{i}$; (3) the asset's correlation with the portfolio return, $\rho_{i,p}(\mathbf{x})$.
 2.  $x_{i}\times\sigma_{i}=$ standalone contribution to portfolio volatility, which ignores correlation effects with other assets. In the typical situation, $\rho_{i,p}\neq1$ which implies that $\mathrm{CR}_{i}^{\sigma}<w_{i}\times\sigma_{i}$. Hence, an asset's contribution to portfolio volatility will almost always be less than its standalone contribution to portfolio volatility.
 3.  $\mathrm{CR}_{i}^{\sigma}=x_{i}\times\sigma_{i}$ only when $\rho_{i,p}(\mathbf{x})=1$. That is, an asset's contribution to portfolio volatility is equal to its standalone contribution only when its return is perfectly correlated with the portfolio return.
 4.  If all assets are perfectly correlated (i.e., $\rho_{ij}=1$ for all $i$ and $j$) then all asset contributions to portfolio volatility are equal their standalone contributions, $x_{i}\times\sigma_{i}$, and $\sigma_{p}(\mathbf{x})=x_{1}\sigma_{1}+x_{2}\sigma_{2}+\cdots+x_{N}\sigma_{N}$. This is the risk decomposition that would occur if there are no diversification effects. 
@@ -827,7 +826,7 @@ and the return on the portfolio, $R_{p}(\mathbf{x})$:
  & = & x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}\\
  & = & \sigma_{1,p}(\mathbf{x})
 \end{eqnarray*}
-Then we can re-write @eq-RiskBudgetVolMCR2 for $i=1$ as
+Then I can re-write @eq-RiskBudgetVolMCR2 for $i=1$ as
 $$
 \mathrm{MCR}_{1}^{\sigma}=\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{1}}{\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{p}(\mathbf{x})}
 $$ {#eq-RiskBudgetMCR1}
@@ -837,7 +836,7 @@ on the portfoio as
 $$
 \rho_{1,p}(\mathbf{x}) = \mathrm{corr}(R_{1},R_{p}(\mathbf{x}))=\frac{\mathrm{cov}(R_{1},R_{p}(\mathbf{x}))}{\sigma_{1}\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{1}\sigma_{p}(\mathbf{x})}
 $$ {#eq-RiskBudgetCorrelation}
-Then we can write
+Then I can write
 $$
 \sigma_{1,p}(\mathbf{x})=\sigma_{1}\sigma_{p}(\mathbf{x})\rho_{1,p}(\mathbf{x})
 $$ {#eq-RiskBudgetCovariance}
@@ -865,7 +864,7 @@ rho.x = MCR.vol.x/sig.vec
 rho.x
 ```
 
-Here we see that all assets are positively correlated with the portfolio,
+Here you see that all assets are positively correlated with the portfolio,
 Microsoft has the smallest correlation (0.567), and Starbucks has
 the largest correlation (0.735). In this respect, Microsoft is most
 beneficial in terms of diversification and Starbucks is least beneficial.
@@ -947,13 +946,13 @@ beta.x
 
 Here, both $\beta_{MSFT,p}(\mathbf{x})$ and $\beta_{NORD,p}(\mathbf{x})$
 are less than one whereas $\beta_{SBUX,p}(\mathbf{x})$ is greater
-than one. We can say that Microsoft and Nordstrom are portfolio volatility
+than one. You can say that Microsoft and Nordstrom are portfolio volatility
 reducers whereas Starbucks is a portfolio volatility enhancer.
 
 The expanded risk report is: 
 
 ```{r}
-#| echo: false
+#| echo: true
 riskReportVol.px = cbind(d, x, sig.vec, rho.x, beta.x, MCR.vol.x, 
                          CR.vol.x, PCR.vol.x) 
 PORT = c(W0, 1, NA, NA, NA, NA, sum(CR.vol.x), sum(PCR.vol.x)) 
@@ -961,6 +960,19 @@ riskReportVol.px = rbind(riskReportVol.px, PORT)
 colnames(riskReportVol.px) = c("Dollar", "Weight", "Vol", "Rho","Beta",
                                "MCR", "CR", "PCR") 
 riskReportVol.px 
+```
+
+\hfill{}$\blacksquare$
+:::
+
+:::{#exm-portfolio-risk-introcompfin .example name="Portfolio risk report using the introcompfinr function risk_report"}
+Given `portfolio` object created with the **introcompfinr** function `get_portfolio()`, you can create a portfolio volatility risk report using the **introcompfinr** function `risk_report()` as follows:
+
+```{r}
+#| echo: true
+ew_port = get_portfolio(mu.vec, sigma.mat, rep(1/3, 3))
+risk_report(ew_port, W0 = 100000)
+
 ```
 
 \hfill{}$\blacksquare$
@@ -980,8 +992,8 @@ $$
  
 Volatility risk budgets for optimized portfolios have some interesting
 properties. For example, consider the global minimum variance portfolio
-allowing for short sales. In chapter @sec-Portfolio-Theory-with-Matrix-Algebra
-we showed that
+allowing for short sales. In @sec-Portfolio-Theory-with-Matrix-Algebra
+I showed that
 $$
 \mathbf{m}=\frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
 $$
@@ -994,18 +1006,18 @@ which is a constant $c$ times the one vector where
 $$
 c=\frac{1}{\sigma_{p}(\mathbf{m})\times\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
 $$
-As a result, for each asset $i=1,\ldots,n$ we have
+As a result, for each asset $i=1,\ldots,n$ I have
 $$
 \mathrm{MCR}_{i}^{\sigma}=c.
 $$
 That is, each asset in the global minimum variance portfolio has the
 same marginal contribution to portfolio volatility. This has to be
-the case, otherwise we could rebalance the portfolio and lower the
+the case, otherwise you could rebalance the portfolio and lower the
 volatility. To see this, suppose $\mathrm{MCR}_{i}^{\sigma}>c$ for
-some asset $i$. Then we could lower portfolio volatility by reducing
+some asset $i$. Then you could lower portfolio volatility by reducing
 the allocation to asset $i$ and increasing the allocation to any
 other asset in the portfolio. Similarly, if $\mathrm{MCR}_{i}^{\sigma}<c$
-we could lower portfolio volatility by increasing the allocation to
+you could lower portfolio volatility by increasing the allocation to
 asset $i$ and decreasing the allocation to any other asset in the
 portfolio. 
 
@@ -1077,13 +1089,13 @@ $$
 
 ### Defining Risk Parity Portfoliofolio
 
-The idea behind risk parity is to use the risk budgeting information for a portfolio to create a long only portfolio with equal risk contributions. To illustrate, consider a two asset stock and bond portfolio with return $R_p = x_B R_B + X_S R_S$. Using Euler's Theorem we can decompose portfolio volatility $\sigma_p=\sqrt{\mathbf{x}'\Sigma \mathbf{x}}$ as:
+The idea behind risk parity is to use the risk budgeting information for a portfolio to create a long only portfolio with equal risk contributions. To illustrate, consider a two asset stock and bond portfolio with return $R_p = x_B R_B + X_S R_S$. Using Euler's Theorem I can decompose portfolio volatility $\sigma_p=\sqrt{\mathbf{x}'\Sigma \mathbf{x}}$ as:
 
 $$
 \sigma_p = x_B \frac{\partial \sigma_p}{\partial x_B} + x_S \frac{\partial \sigma_p}{\partial x_B} = \mathrm{CR}_B + \mathrm{CR}_S.
 $$
 
-In the risk parity portfolio we find $x_B>0$ and $x_S>0$ such that $\mathrm{CR}_B = \mathrm{CR}_S$ and $x_B+x_S=1$. To do this we can utilize the $x-\sigma-\rho$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$:
+In the risk parity portfolio I find $x_B>0$ and $x_S>0$ such that $\mathrm{CR}_B = \mathrm{CR}_S$ and $x_B+x_S=1$. To do this I can utilize the $x-\sigma-\rho$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$:
 
 $$
 \begin{aligned}
@@ -1121,7 +1133,7 @@ x_B^2 \sigma_B^2 &= x_S^2 \sigma_S^2 \Rightarrow \\
 x_B \sigma_B &= x_S \sigma_S,
 \end{aligned}
 $$
-where the last line uses the assumption that $x_B>0$ and $x_S>0$. Using $x_S = 1 - x_B$ we can solve for $x_B$:
+where the last line uses the assumption that $x_B>0$ and $x_S>0$. Using $x_S = 1 - x_B$ I can solve for $x_B$:
 
 $$
 \begin{aligned}
@@ -1137,8 +1149,8 @@ $$
 Remarks:
 
 1. In the RP portfolio the amount invested in bonds is proportional to the volatility of stocks, and the amount invested in stocks is proportional to the volatility of bonds. Since stocks are generally more volatile that bonds, this means that the amount invested in bonds will be greater than the amount invested in stocks.
-2. The solution of the RP portfolio does not depend on the correlation between bonds and stocks, $\rho_{BS}$. We will see in the next section that this result only holds for a two asset portfolio. 
-3. Using a little algebra, we can show that in the RP portfolio the amount invested in bonds (stocks) is proportional to the inverse of the volatility of bonds (stocks). To see this, write:
+2. The solution of the RP portfolio does not depend on the correlation between bonds and stocks, $\rho_{BS}$. You will see in the next section that this result only holds for a two asset portfolio. 
+3. Using a little algebra, I can show that in the RP portfolio the amount invested in bonds (stocks) is proportional to the inverse of the volatility of bonds (stocks). To see this, I write:
 
 $$
 \begin{aligned}
@@ -1150,11 +1162,11 @@ x_B &= \frac{\sigma_S}{\sigma_B + \sigma_S} = \frac{\frac{\sigma_S\sigma_B}{\sig
 $$
 
 
-4. With inverse volatility weighting, we see that an asset's weight is inversely related to its volatility. This means that highly volatile assets like stocks receive small weights, and mildly volatile assets like bonds receive large weights. Notice that a RP portfolio becomes an equally weighted portfolio when $\sigma_B = \sigma_S$. 
+4. With inverse volatility weighting, you see that an asset's weight is inversely related to its volatility. This means that highly volatile assets like stocks receive small weights, and mildly volatile assets like bonds receive large weights. Notice that a RP portfolio becomes an equally weighted portfolio when $\sigma_B = \sigma_S$. 
 
 5. Inverse volatility weighting of assets (and then normalized so weights sum to 1) is a common way to form a RP portfolio as it is easy to do (just need estimates of volatility). However, for a portfolio of more than two assets inverse volatility weighting to form a RP portfolio works only when all assets are uncorrelated. 
 
-6. We can also determine the RP portfolio weights using the $x-\beta-\sigma$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$: 
+6. I can also determine the RP portfolio weights using the $x-\beta-\sigma$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$: 
 
 $$
 \begin{aligned}
@@ -1177,7 +1189,7 @@ x_S & = \frac{\beta_{Bp}}{\beta_{Sp}+\beta_{Bp}} = \frac{\beta_{Sp}^{-1}}{\beta_
 \end{aligned}
 $$
 
-Here, we see that in a RP portfolio an asset's weights is inversely related to its beta to the portfolio. This
+Here, you see that in a RP portfolio an asset's weights is inversely related to its beta to the portfolio. This
 result holds in general for portfolios with more than two assets. The higher an asset's beta to the
 portfolio is, the higher is its contribution to portfolio risk and the smaller is its weight in the RP
 portfolio. Notice that the RP portfolio is an equally weighted portfolio when both assets have the same beta
