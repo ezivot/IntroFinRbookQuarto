@@ -316,9 +316,9 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: September 12, 2026</p>
+<p>Updated: November 30, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
-<p>The portfolio theory I described in Chapters <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> and <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> assumed that investors can freely short sell all assets. In many situation, however, investors may not be allowed to short sell some or all assets and/or there may be restrictions on when short sales may occur. In particular, certain types of assets (e.g., mutual funds) cannot be sold short. This has implications for asset allocation in individual retirement accounts. Some institutions, such as pension funds, are prevented from directly short selling assets. Government regulations may prevent certain assets from being sold short, or prevent short sales from occurring at certain times. For example, during the 2008 financial crisis the Securities and Exchange Commission temporarily blocked the short sale of financial stocks. Because of these practical limitations on short sales, it is important to be able to incorporate short sales restrictions into mean-variance portfolio theory in practice and in this chapter I describe how to do it.</p>
+<p>The portfolio theory I described in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> and <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> assumed that investors can freely short sell all assets. In many situation, however, investors may not be allowed to short sell some or all assets and/or there may be restrictions on when short sales may occur. In particular, certain types of assets (e.g., mutual funds) cannot be sold short. This has implications for asset allocation in individual retirement accounts. Some institutions, such as pension funds, are prevented from directly short selling assets. Government regulations may prevent certain assets from being sold short, or prevent short sales from occurring at certain times. For example, during the 2008 financial crisis the Securities and Exchange Commission temporarily blocked the short sale of financial stocks. Because of these practical limitations on short sales, it is important to be able to incorporate short sales restrictions into mean-variance portfolio theory in practice and in this chapter I describe how to do it.</p>
 <p>This chapter is organized as follows. In <a href="#sec-Portfolio-Theory-with"><span>Section&nbsp;12.2</span></a> I describe the impact of short sales constraints, on the investment in risky assets, on efficient portfolios in the simplified two risky asset setting presented in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>. In <a href="#sec-Portfolio-Theory-with-1"><span>Section&nbsp;12.3</span></a> I discuss the computation of mean-variance efficient portfolios when there are short sales constraints in the general case of <span class="math inline">\(N\)</span> risky assets, as described in <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>, using quadratic programming. In <a href="#sec-Application-to-Vanguard-Mutual-Funds"><span>Section&nbsp;12.5</span></a> I give a real-world application of the theory to asset allocation among Vanguard mutual funds.</p>
 <p>The examples I cover in this chapter use the <strong>introcompfinr, PerformanceAnalytics</strong>, and <strong>quadprog</strong> packages. Make sure these packages are installed and loaded in R before replicating the chapter examples.</p>
 <section id="overview-of-short-selling" class="level2" data-number="12.1">
@@ -329,10 +329,10 @@ div.csl-indent {
 <section id="sec-Portfolio-Theory-with" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="sec-Portfolio-Theory-with"><span class="header-section-number">12.2</span> Portfolio Theory with Short Sales Constraints in a Simplified Setting</h2>
 <p></p>
-<p>In this section, we illustrate the impact of short sales constraints on risky assets on portfolios in the simplified setting described in Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>. We first look at simple portfolios of two risky assets, then consider portfolios of a risky asset plus a risk-free asset, and finish with portfolios of two risky assets plus a risk-free asset.</p>
+<p>In this section, I illustrate the impact of short sales constraints on risky assets on portfolios in the simplified setting described in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>. I first look at simple portfolios of two risky assets, then consider portfolios of a risky asset plus a risk-free asset, and finish with portfolios of two risky assets plus a risk-free asset.</p>
 <section id="two-risky-assets" class="level3" data-number="12.2.1">
 <h3 data-number="12.2.1" class="anchored" data-anchor-id="two-risky-assets"><span class="header-section-number">12.2.1</span> Two Risky Assets</h3>
-<p> Consider the two risky asset example data from Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>:</p>
+<p> Consider the two risky asset example data from <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -364,7 +364,7 @@ div.csl-indent {
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>sig.p <span class="ot">=</span> <span class="fu">sqrt</span>(sig2.p)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Figure <a href="#fig-NoShorts2assetFrontier">Figure&nbsp;<span>12.1</span></a> shows the risky asset only portfolio frontier created using:</p>
+<p><a href="#fig-NoShorts2assetFrontier">Figure&nbsp;<span>12.1</span></a> shows the risky asset only portfolio frontier created using:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -409,7 +409,7 @@ div.csl-indent {
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Asset B  1.4  1.3  1.2  1.1 -0.1 -0.2 -0.3 -0.4</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Not allowing short sales for asset A eliminates the inefficient portfolios 1 to 4 (blue dots below the label “Asset B” ), and not allowing short sales for asset B eliminates the efficient portfolios 16 to 19 (blue dots above the label “Asset A” ). We make the following remarks:</p>
+<p>Not allowing short sales for asset A eliminates the inefficient portfolios 1 to 4 (blue dots below the label “Asset B” ), and not allowing short sales for asset B eliminates the efficient portfolios 16 to 19 (blue dots above the label “Asset A” ). I make the following remarks:</p>
 <ul>
 <li>Not allowing short sales in both assets limits the set of feasible portfolios.</li>
 <li>It is not possible to invest in a portfolio with a higher expected return than asset A.</li>
@@ -421,7 +421,7 @@ div.csl-indent {
 &amp;\underset{m_{A},m_{B}}{\min}\sigma_{p}^{2}  =m_{A}^{2}\sigma_{A}^{2}+m_{B}^{2}\sigma_{B}^{2}+2m_{A}m_{B}\sigma_{AB}\\
 &amp;s.t.~m_{A}+m_{B} =1.
 \end{align*}\]</span></p>
-<p>From Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the two risky asset unconstrained global minimum variance portfolio weights are:</p>
+<p>From <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the two risky asset unconstrained global minimum variance portfolio weights are:</p>
 <p><span id="eq-NoShortsMinVarPort"><span class="math display">\[
 m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{AB}},~m_{B}=1-m_{A}.
 \tag{12.1}\]</span></span></p>
@@ -441,7 +441,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0.202   0.798</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>This means that if we disallow short-sales in both assets we still get the same global minimum variance portfolio weights. In this case, we say that the no short sales constraints are <em>not binding</em> (have no effect) on the solution for the unconstrained optimization problem <a href="#eq-NoShortsMinVarPort">Equation&nbsp;<span>12.1</span></a>. However, it is possible for one of the weights in the global minimum variance portfolio to be negative if correlation between the returns on assets A and B is sufficiently positive. To see this, the numerator in the formula for the global minimum variance weight for asset A can be re-written as:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>This means that if you disallow short-sales in both assets you still get the same global minimum variance portfolio weights. In this case, you say that the no short sales constraints are <em>not binding</em> (have no effect) on the solution for the unconstrained optimization problem <a href="#eq-NoShortsMinVarPort">Equation&nbsp;<span>12.1</span></a>. However, it is possible for one of the weights in the global minimum variance portfolio to be negative if correlation between the returns on assets A and B is sufficiently positive. To see this, the numerator in the formula for the global minimum variance weight for asset A can be re-written as:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p><span class="math display">\[
 \sigma_{B}^{2}-\sigma_{AB}=\sigma_{B}^{2}-\rho_{AB}\sigma_{A}\sigma_{B}=\sigma_{B}^{2}\left(1-\rho_{AB}\frac{\sigma_{A}}{\sigma_{B}}\right).
 \]</span></p>
@@ -457,7 +457,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.446</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Figure <a href="#fig-NoShorts2assetFrontier2">Figure&nbsp;<span>12.2</span></a> shows the two risky asset portfolio frontier computed with <span class="math inline">\(\rho_{AB}=0.8\)</span>. Here, the global minimum variance portfolio is:</p>
+<p><a href="#fig-NoShorts2assetFrontier2">Figure&nbsp;<span>12.2</span></a> shows the two risky asset portfolio frontier computed with <span class="math inline">\(\rho_{AB}=0.8\)</span>. Here, the global minimum variance portfolio is:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -476,7 +476,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  -0.325   1.325</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>and contains a negative weight in asset A. This portfolio is shown as the green dot in Figure <a href="#fig-NoShorts2assetFrontier2">Figure&nbsp;<span>12.2</span></a>, and plots below the point labeled “Asset B” . Here, the no-short sales constraint on asset A is a <em>binding constraint</em>: it is not possible to invest in the global minimum variance portfolio without shorting asset A. Visually, we can see that the feasible long-only portfolio with the smallest variance is 100% invested in asset B. This is the <em>no short sales constrained</em> global minimum variance portfolio. Notice that the variance of this portfolio is larger than the variance of the global minimum variance portfolio. This is the cost, in terms of variance, of imposing the no-short sales constraint.</p>
+<p>and contains a negative weight in asset A. This portfolio is shown as the green dot in <a href="#fig-NoShorts2assetFrontier2">Figure&nbsp;<span>12.2</span></a>, and plots below the point labeled “Asset B” . Here, the no-short sales constraint on asset A is a <em>binding constraint</em>: it is not possible to invest in the global minimum variance portfolio without shorting asset A. Visually, you can see that the feasible long-only portfolio with the smallest variance is 100% invested in asset B. This is the <em>no short sales constrained</em> global minimum variance portfolio. Notice that the variance of this portfolio is larger than the variance of the global minimum variance portfolio. This is the cost, in terms of variance, of imposing the no-short sales constraint.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-NoShorts2assetFrontier2" class="quarto-figure quarto-figure-center anchored">
@@ -491,10 +491,10 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 </section>
 <section id="one-risky-asset-and-a-risk-free-asset" class="level3" data-number="12.2.2">
 <h3 data-number="12.2.2" class="anchored" data-anchor-id="one-risky-asset-and-a-risk-free-asset"><span class="header-section-number">12.2.2</span> One risky asset and a risk-free asset</h3>
-<p>Now consider portfolios of a risky asset (e.g., asset A) and a risk-free asset (e.g., U.S. T-Bill) with risk-free rate <span class="math inline">\(r_{f}&gt;0\)</span>. Let <span class="math inline">\(x\)</span> denote the portfolio weight in the risky asset. Then <span class="math inline">\(1-x\)</span> gives the weight in the risk-free asset. From Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the expected return and volatility of portfolios of one risky asset and one risk-free asset are: <span class="math display">\[\begin{eqnarray*}
+<p>Now consider portfolios of a risky asset (e.g., asset A) and a risk-free asset (e.g., U.S. T-Bill) with risk-free rate <span class="math inline">\(r_{f}&gt;0\)</span>. Let <span class="math inline">\(x\)</span> denote the portfolio weight in the risky asset. Then <span class="math inline">\(1-x\)</span> gives the weight in the risk-free asset. From <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the expected return and volatility of portfolios of one risky asset and one risk-free asset are: <span class="math display">\[\begin{eqnarray*}
 \mu_{p} &amp; = &amp; r_{f}+x(\mu-r_{f}),\\
 \sigma_{p} &amp; = &amp; |x|\sigma,
-\end{eqnarray*}\]</span> where <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are the expected return and volatility of the risky asset, respectively. For example, Figure <a href="#fig-NoShortsRiskyTbill">Figure&nbsp;<span>12.3</span></a> shows 29 portfolios of asset A and the risk-free asset with <span class="math inline">\(r_{f}=0.03\)</span> created with:</p>
+\end{eqnarray*}\]</span> where <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are the expected return and volatility of the risky asset, respectively. For example, <a href="#fig-NoShortsRiskyTbill">Figure&nbsp;<span>12.3</span></a> shows 29 portfolios of asset A and the risk-free asset with <span class="math inline">\(r_{f}=0.03\)</span> created with:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -520,11 +520,11 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 </div>
 </div>
 <p>The portfolios (blue dots) above the point labeled “Asset A” are short the risk-free asset and long more than 100% of asset A. The portfolios (blue dots) below <span class="math inline">\(r_{f}=0.03\)</span> are short the risky asset and long more than 100% in the risk-free asset.</p>
-<p>Here, we assume that the short sales constraint only applies to the risky asset and not the risk-free asset. That is, we assume that we can borrow and lend at the risk-free rate <span class="math inline">\(r_{f}\)</span> without constraints. In this situation, the no short sales constraint on the risky asset eliminates the inefficient portfolios (blue dots) below the risk-free rate <span class="math inline">\(r_{f}\)</span>.</p>
+<p>Here, I assume that the short sales constraint only applies to the risky asset and not the risk-free asset. That is, I assume that I can borrow and lend at the risk-free rate <span class="math inline">\(r_{f}\)</span> without constraints. In this situation, the no short sales constraint on the risky asset eliminates the inefficient portfolios (blue dots) below the risk-free rate <span class="math inline">\(r_{f}\)</span>.</p>
 </section>
 <section id="two-risky-assets-and-risk-free-asset" class="level3" data-number="12.2.3">
 <h3 data-number="12.2.3" class="anchored" data-anchor-id="two-risky-assets-and-risk-free-asset"><span class="header-section-number">12.2.3</span> Two risky assets and risk-free asset</h3>
-<p>As discussed in Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, in the case of two risky assets (with no short sales restrictions) plus a risk-free asset the set of efficient portfolios is a combination of the tangency portfolio (i.e., the maximum Sharpe ratio portfolio of two risky assets) and the risk-free asset. For the example data with <span class="math inline">\(\rho_{AB}=-0.164\)</span> and <span class="math inline">\(r_{f}=0.03\)</span>, the tangency portfolio is:</p>
+<p>As discussed in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, in the case of two risky assets (with no short sales restrictions) plus a risk-free asset the set of efficient portfolios is a combination of the tangency portfolio (i.e., the maximum Sharpe ratio portfolio of two risky assets) and the risk-free asset. For the example data with <span class="math inline">\(\rho_{AB}=-0.164\)</span> and <span class="math inline">\(r_{f}=0.03\)</span>, the tangency portfolio is:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -545,7 +545,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0.463   0.537</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>No asset is sold short in the unconstrained tangency portfolio, and so this is also the short-sales constrained tangency portfolio. The set of efficient portfolios is illustrated in Figure <a href="#fig-NoShortsTangency">Figure&nbsp;<span>12.4</span></a>, created with:</p>
+<p>No asset is sold short in the unconstrained tangency portfolio, and so this is also the short-sales constrained tangency portfolio. The set of efficient portfolios is illustrated in <a href="#fig-NoShortsTangency">Figure&nbsp;<span>12.4</span></a>, created with:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -583,7 +583,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 </div>
 </div>
 </div>
-<p>Figure <a href="#fig-NoShortsTangency">Figure&nbsp;<span>12.4</span></a> shows that when the tangency portfolio is located between the global minimum variance portfolio (tip of the Markowitz bullet) and asset A, there will be no short sales in the tangency portfolio. However, if the correlation between assets A and B is sufficiently positive (and the risk-free rate is adjusted so that it is less than the expected return on the global minimum variance portfolio) then asset B can be sold short in the unconstrained tangency portfolio. For example, if <span class="math inline">\(\rho_{AB}=0.7\)</span> and <span class="math inline">\(r_{f}=0.01\)</span> the unconstrained tangency portfolio becomes:</p>
+<p><a href="#fig-NoShortsTangency">Figure&nbsp;<span>12.4</span></a> shows that when the tangency portfolio is located between the global minimum variance portfolio (tip of the Markowitz bullet) and asset A, there will be no short sales in the tangency portfolio. However, if the correlation between assets A and B is sufficiently positive (and the risk-free rate is adjusted so that it is less than the expected return on the global minimum variance portfolio) then asset B can be sold short in the unconstrained tangency portfolio. For example, if <span class="math inline">\(\rho_{AB}=0.7\)</span> and <span class="math inline">\(r_{f}=0.01\)</span> the unconstrained tangency portfolio becomes:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -604,7 +604,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1.529  -0.529</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Now, asset B is sold short in the tangency portfolio. The set of efficient portfolios in this case is illustrated in Figure <a href="#fig-NoShortsTangency2">Figure&nbsp;<span>12.5</span></a>. Notice that the tangency portfolio is located on the set of risky asset only portfolios above the point labeled “Asset A”, which indicates that asset B is sold short and more than 100% is invested in asset A.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Now, asset B is sold short in the tangency portfolio. The set of efficient portfolios in this case is illustrated in <a href="#fig-NoShortsTangency2">Figure&nbsp;<span>12.5</span></a>. Notice that the tangency portfolio is located on the set of risky asset only portfolios above the point labeled “Asset A”, which indicates that asset B is sold short and more than 100% is invested in asset A.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-NoShortsTangency2" class="quarto-figure quarto-figure-center anchored">
@@ -628,12 +628,12 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 </section>
 <section id="sec-Portfolio-Theory-with-1" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="sec-Portfolio-Theory-with-1"><span class="header-section-number">12.3</span> Portfolio Theory with Short Sales Constraints in a General Setting</h2>
-<p> In this section we extend the analysis of the previous section to the more general setting of <span class="math inline">\(N\)</span> risky assets plus a risk free asset.</p>
+<p> In this section I extend the analysis of the previous section to the more general setting of <span class="math inline">\(N\)</span> risky assets plus a risk free asset.</p>
 <section id="multiple-risky-assets" class="level3" data-number="12.3.1">
 <h3 data-number="12.3.1" class="anchored" data-anchor-id="multiple-risky-assets"><span class="header-section-number">12.3.1</span> Multiple risky assets</h3>
 <p></p>
 <div id="exm-random-portfolios-of-microsoft-nordstrom-and-starbucks-with-no-short-sales" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 12.1 (Random portfolios of Microsoft Nordstrom and Starbucks with no-short sales) </strong></span>The example data on Microsoft, Nordstrom and Starbucks from Chapter <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> is used to illustrate the computation of mean-variance efficient portfolios with short sales constraints. These data are created using:</p>
+<p><span class="theorem-title"><strong>Example 12.1 (Random portfolios of Microsoft Nordstrom and Starbucks with no-short sales) </strong></span>I use the example data on Microsoft, Nordstrom and Starbucks from <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> to illustrate the computation of mean-variance efficient portfolios with short sales constraints. These data are created using:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -665,7 +665,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 191</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Here we first create 400 random weights for Microsoft and Nordstrom that lie between zero and one, respectively. Then, we determine the weight on Starbucks and throw out portfolios for which the weight on Starbucks is negative. The remaining 191 portfolios are then long-only portfolios. To be sure, these weights are illustrated in Figure <a href="#fig-NoShortsRandomWeights">Figure&nbsp;<span>12.6</span></a> created using:</p>
+<p>Here I first create 400 random weights for Microsoft and Nordstrom that lie between zero and one, respectively. Then, I determine the weight on Starbucks and throw out portfolios for which the weight on Starbucks is negative. The remaining 191 portfolios are then long-only portfolios. These weights are illustrated in <a href="#fig-NoShortsRandomWeights">Figure&nbsp;<span>12.6</span></a> created using:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -712,7 +712,7 @@ m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{A
 </section>
 <section id="portfolio-optimization-imposing-no-short-sales-constraints" class="level3" data-number="12.3.2">
 <h3 data-number="12.3.2" class="anchored" data-anchor-id="portfolio-optimization-imposing-no-short-sales-constraints"><span class="header-section-number">12.3.2</span> Portfolio optimization imposing no-short sales constraints</h3>
-<p> Consider an investment universe with <span class="math inline">\(N\)</span> risky assets whose simple returns are described by the GWN model with expected return vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. The optimization problem to solve for the global minimum variance portfolio <span class="math inline">\(\mathbf{m}\)</span> with no-short sales constraints on all assets is a straightforward extension of the problem that allows short sales. We simply add the <span class="math inline">\(N\)</span> no-short sales inequality constraints <span class="math inline">\(m_{i}\geq0\,(i=1,\ldots,N)\)</span>. The optimization problem is: <span id="eq-NoShortsGlobalMin"><span class="math display">\[
+<p> Consider an investment universe with <span class="math inline">\(N\)</span> risky assets whose simple returns are described by the GWN model with expected return vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. The optimization problem to solve for the global minimum variance portfolio <span class="math inline">\(\mathbf{m}\)</span> with no-short sales constraints on all assets is a straightforward extension of the problem that allows short sales. You simply add the <span class="math inline">\(N\)</span> no-short sales inequality constraints <span class="math inline">\(m_{i}\geq0\,(i=1,\ldots,N)\)</span>. The optimization problem is: <span id="eq-NoShortsGlobalMin"><span class="math display">\[
 \begin{aligned}
 \min_{\mathbf{m}}\sigma_{p,m}^{2} &amp; =\mathbf{m}^{\prime}\boldsymbol{\Sigma} \mathbf{m}\\
 \text{s.t. } \mathbf{m}^{\prime}\mathbf{1} &amp; =1,\nonumber \\
@@ -730,7 +730,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <p>Remarks:</p>
 <ol type="1">
 <li>The optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>, unfortunately, cannot be analytically solved using the method of Lagrange multipliers due to the inequality constraints. They must be solved numerically using an optimization algorithm. Fortunately, the optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> are special cases of a more general <em>quadratic programming</em> problem for which there is a specialized optimization algorithm that is fast and efficient and available in R in the package <strong>quadprog</strong>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
-<li>There may not be a feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>. That is, there may not exist a no-short sale portfolio <span class="math inline">\(\mathbf{x}\)</span> that reaches the target return <span class="math inline">\(\mu_{p}^{0}.\)</span> For example, in Figure <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a> there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with <span class="math inline">\(N\)</span> assets there is no feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for target expected returns higher than the maximum expected return among the <span class="math inline">\(N\)</span> assets. If you try to solve <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found.</li>
+<li>There may not be a feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>. That is, there may not exist a no-short sale portfolio <span class="math inline">\(\mathbf{x}\)</span> that reaches the target return <span class="math inline">\(\mu_{p}^{0}.\)</span> For example, in <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a> there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with <span class="math inline">\(N\)</span> assets there is no feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for target expected returns higher than the maximum expected return among the <span class="math inline">\(N\)</span> assets. If you try to solve <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found.</li>
 <li>The portfolio variances associated with the solutions to <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>, respectively, must be at least as large as the variances associated with the solutions that do not impose the short sales restrictions. Intuitively this makes sense. Adding additional constraints to a minimization problem will lead to a higher minimum at the solution if the additional constraints are binding. If the constraints are not binding, then the solution with and without the additional constraints are the same.</li>
 <li>The entire frontier of minimum variance portfolios without short sales exists only for target expected returns between the expected return on the global minimum variance portfolio with no short sales that solves <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and the target expected return equal to the maximum expected return among the <span class="math inline">\(N\)</span> assets. For these target returns, the no-short sales frontier will lie inside and to the right of the frontier that allows short sales if the no-short sales restrictions are binding for some asset.<br>
 </li>
@@ -740,7 +740,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 </section>
 <section id="sec-Quadradic-programming" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-Quadradic-programming"><span class="header-section-number">12.4</span> Quadratic Programming Problems</h2>
-<p> In this Section, we show that the inequality constrained portfolio optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> are special cases of more general quadratic programming problems and we show how to use the function <code>solve.QP()</code> from the R package <strong>quadprog</strong> to numerically solve these problems.</p>
+<p> In this Section, I show that the inequality constrained portfolio optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> are special cases of more general quadratic programming problems and I show how to use the function <code>solve.QP()</code> from the R package <strong>quadprog</strong> to numerically solve these problems.</p>
 <p><em>Quadratic programming</em> (QP) problems are of the form: <span id="eq-NoShortsQPobjective"><span class="math display">\[
 \min_{\mathbf{x}} ~ \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Dx}-\mathbf{d}^{\prime}\mathbf{x}, ~ \text{s.t. }
 \tag{12.4}\]</span></span> <span id="eq-NoShortsQPequality"><span class="math display">\[
@@ -923,7 +923,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 \mathbf{A}_{neq}^{\prime}\mathbf{x} &amp; = &amp; \mathbf{I}_{N}\mathbf{x}=\mathbf{x}\geq0.
 \end{eqnarray*}\]</span></p>
 <div id="exm-minimum-variance-portfolio-with-target-expected-return-and-no-short-sales-for-three-asset-example-data" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 12.3 (Minimum variance portfolio with target expected return and no short sales for three asset example data) </strong></span>Now, we consider finding the minimum variance portfolio that has the same mean as Microsoft but does not allow short sales. First, we find the minimum variance portfolio allowing for short sales using the <strong>introcompfinr</strong> function <code>efficient_portfolio()</code>:</p>
+<p><span class="theorem-title"><strong>Example 12.3 (Minimum variance portfolio with target expected return and no short sales for three asset example data) </strong></span>Now, I consider finding the minimum variance portfolio that has the same mean as Microsoft but does not allow short sales. First, I find the minimum variance portfolio allowing for short sales using the <strong>introcompfinr</strong> function <code>efficient_portfolio()</code>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -940,7 +940,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0.8275 -0.0907  0.2633</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>This portfolio has a short sale (negative weight) in Nordstrom. Hence, when the short sales restriction is imposed it will be binding. Next, we set up the restriction matrices and vectors required by <code>solve.QP()</code> to compute the minimum variance portfolio with no-short sales:</p>
+<p>This portfolio has a short sale (negative weight) in Nordstrom. Hence, when the short sales restriction is imposed it will be binding. Next, I set up the restriction matrices and vectors required by <code>solve.QP()</code> to compute the minimum variance portfolio with no-short sales:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -960,7 +960,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.0427 1.0000 0.0000 0.0000 0.0000</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Then we call <code>solve.QP()</code> with <code>meq=2</code> to indicate two equality constraints:</p>
+<p>Then I call <code>solve.QP()</code> with <code>meq=2</code> to indicate two equality constraints:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -972,7 +972,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    1    0    0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>With short sales not allowed, the minimum variance portfolio with the same mean as Microsoft is 100% invested in Microsoft. This is consistent with what we see in Figure <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a>. The volatility of this portfolio is slightly higher than the volatility of the portfolio that allows short sales:</p>
+<p>With short sales not allowed, the minimum variance portfolio with the same mean as Microsoft is 100% invested in Microsoft. This is consistent with what you see in <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a>. The volatility of this portfolio is slightly higher than the volatility of the portfolio that allows short sales:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1008,10 +1008,10 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># uncomment this line to see the results</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Here, <code>solve.QP()</code> reports the error “constraints are inconsistent, no solution!” This agrees with what we see in Figure <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
+<p>Here, <code>solve.QP()</code> reports the error “constraints are inconsistent, no solution!” This agrees with what you see in <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-compute-efficient-frontier-portfolios-from-three-asset-example-data" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 12.4 (Compute efficient frontier portfolios from three asset example data) </strong></span>In this example we compare the efficient frontier portfolios computed with and without short sales. This can be easily done using the <strong>IntroCompFinR</strong> function <code>efficient.frontier()</code>. First, we compute the efficient frontier allowing short sales for target returns between the mean of the global minimum variance portfolio and the mean of Microsoft:</p>
+<p><span class="theorem-title"><strong>Example 12.4 (Compute efficient frontier portfolios from three asset example data) </strong></span>In this example I compare the efficient frontier portfolios computed with and without short sales. This can be easily done using the <strong>introcompfinr</strong> function <code>efficient_frontier()</code>. First, I compute the efficient frontier allowing short sales for target returns between the mean of the global minimum variance portfolio and the mean of Microsoft:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1031,7 +1031,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; port 10 0.827 -0.0907 0.263</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Here, portfolio 1 is the global minimum variance portfolio and portfolio 10 is the efficient portfolio with the same mean as Microsoft. Notice that portfolios 9 and 10 have negative weights in Nordstrom. Next, we compute the efficient frontier not allowing short sales for the same range of target returns:</p>
+<p>Here, portfolio 1 is the global minimum variance portfolio and portfolio 10 is the efficient portfolio with the same mean as Microsoft. Notice that portfolios 9 and 10 have negative weights in Nordstrom. Next, I compute the efficient frontier not allowing short sales for the same range of target returns:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1051,7 +1051,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; port 10 1.000 0.0000 0.000</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Portfolios 1 - 8 have all positive weights and are the same as portfolios 1 - 8 when short sales are allowed. However, for portfolios 9 and 10 the short sales constraint is binding. For portfolio 9, the weight in Nordstrom is forced to zero and the weight in Starbucks is reduced. For portfolio 10, the weights on Nordstrom and Starbucks are forced to zero. The two frontiers are illustrated in Figure <a href="#fig-NoShortsCompareFrontiers">Figure&nbsp;<span>12.8</span></a>. For portfolios 1-8, the two frontiers coincide. For portfolios 9 and 10, the no-shorts frontier lies inside and to the right of the short-sales frontier. The cost of the short sales constraint is the increase in the volatility of minimum variance portfolios for target returns near the expected return on Microsoft.</p>
+<p>Portfolios 1 - 8 have all positive weights and are the same as portfolios 1 - 8 when short sales are allowed. However, for portfolios 9 and 10 the short sales constraint is binding. For portfolio 9, the weight in Nordstrom is forced to zero and the weight in Starbucks is reduced. For portfolio 10, the weights on Nordstrom and Starbucks are forced to zero. The two frontiers are illustrated in <a href="#fig-NoShortsCompareFrontiers">Figure&nbsp;<span>12.8</span></a>. For portfolios 1-8, the two frontiers coincide. For portfolios 9 and 10, the no-shorts frontier lies inside and to the right of the short-sales frontier. The cost of the short sales constraint is the increase in the volatility of minimum variance portfolios for target returns near the expected return on Microsoft.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-NoShortsCompareFrontiers" class="quarto-figure quarto-figure-center anchored">
@@ -1067,12 +1067,12 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 </section>
 <section id="no-short-sales-tangency-portfolio" class="level3" data-number="12.4.3">
 <h3 data-number="12.4.3" class="anchored" data-anchor-id="no-short-sales-tangency-portfolio"><span class="header-section-number">12.4.3</span> No short sales tangency portfolio</h3>
-<p>Consider an investment universe with <span class="math inline">\(N\)</span> risky assets and a single risk-free asset. We assume that short sales constraints only apply to the <span class="math inline">\(N\)</span> risky assets, and that investors can borrow and lend at the risk-free rate <span class="math inline">\(r_{f}\)</span>. As shown in Chapter <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>, with short sales allowed, mean-variance efficient portfolios are combinations of the risk-free asset and the tangency portfolio. The tangency portfolio is the maximum Sharpe ratio portfolio of risky assets and is the solution to the maximization problem: <span class="math display">\[\begin{eqnarray*}
+<p>Consider an investment universe with <span class="math inline">\(N\)</span> risky assets and a single risk-free asset. I assume that short sales constraints only apply to the <span class="math inline">\(N\)</span> risky assets, and that investors can borrow and lend at the risk-free rate <span class="math inline">\(r_{f}\)</span>. As shown in <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>, with short sales allowed, mean-variance efficient portfolios are combinations of the risk-free asset and the tangency portfolio. The tangency portfolio is the maximum Sharpe ratio portfolio of risky assets and is the solution to the maximization problem: <span class="math display">\[\begin{eqnarray*}
 \underset{\mathbf{t}}{\max}\,\frac{\mu_{t}-r_{f}}{\sigma_{t}} &amp; = &amp; \frac{\mathbf{t}^{\prime}\boldsymbol{\mu}-r_{f}}{(\mathbf{t}^{\prime}\boldsymbol{\Sigma}\mathbf{t})^{1/2}}\,s.t.\\
 \mathbf{t}^{\prime}\mathbf{1} &amp; = &amp; 1.
 \end{eqnarray*}\]</span></p>
 <div id="exm-compute-efficient-portfolios-allowing-short-sales-from-three-asset-example-data-when-there-is-a-risk-free-asset" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 12.5 (Compute efficient portfolios allowing short sales from three asset example data when there is a risk-free asset) </strong></span>Assuming a risk-free rate <span class="math inline">\(r_{f}=0.005\)</span>, we can compute the unconstrained tangency portfolio for the three asset example data using the <strong>IntroCompFinR</strong> function <code>tangency.portfolio()</code>:</p>
+<p><span class="theorem-title"><strong>Example 12.5 (Compute efficient portfolios allowing short sales from three asset example data when there is a risk-free asset) </strong></span>Assuming a risk-free rate <span class="math inline">\(r_{f}=0.005\)</span>, I compute the unconstrained tangency portfolio for the three asset example data using the <strong>introcompfinr</strong> function <code>tangency_portfolio()</code>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1090,7 +1090,7 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 <span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1.027  -0.326   0.299</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Here, the unconstrained tangency portfolio has a negative weight in Nordstrom so that the short sales constraint on the risky assets will be binding. The unconstrained set of efficient portfolios, that are combinations of the risk-free asset and the unconstrained tangency portfolio, is illustrated in Figure <a href="#fig-Noshorts-Tangency3">Figure&nbsp;<span>12.9</span></a>.</p>
+<p>Here, the unconstrained tangency portfolio has a negative weight in Nordstrom so that the short sales constraint on the risky assets will be binding. The unconstrained set of efficient portfolios, that are combinations of the risk-free asset and the unconstrained tangency portfolio, is illustrated in <a href="#fig-Noshorts-Tangency3">Figure&nbsp;<span>12.9</span></a>.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-Noshorts-Tangency3" class="quarto-figure quarto-figure-center anchored">
@@ -1101,23 +1101,23 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 </div>
 </div>
 </div>
-<p>Here, we see that the unconstrained tangency portfolio is located on the frontier of risky asset portfolios above the point labeled “MSFT”. The green line represents portfolios of the risk-free asset and the unconstrained tangency portfolio. <span class="math inline">\(\blacksquare\)</span></p>
+<p>Here, <a href="#fig-Noshorts-Tangency3">Figure&nbsp;<span>12.9</span></a> shows that the unconstrained tangency portfolio is located on the frontier of risky asset portfolios above the point labeled “MSFT”. The green line represents portfolios of the risk-free asset and the unconstrained tangency portfolio. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>Under short sales constraints on the risky assets, the maximum Sharpe ratio portfolio solves: <span class="math display">\[\begin{eqnarray*}
 \max_{\mathbf{t}}\,\frac{\mu_{t}-r_{f}}{\sigma_{t}} &amp; = &amp; \frac{\mathbf{t}^{\prime}\boldsymbol{\mu}-r_{f}}{(\mathbf{t}^{\prime}\boldsymbol{\Sigma}\mathbf{t})^{1/2}}\,s.t.\\
 \mathbf{t}^{\prime}\mathbf{1} &amp; = &amp; 1,\\
 t_{i} &amp; \geq &amp; 0,\,i=1,\ldots,N.
-\end{eqnarray*}\]</span> This optimization problem <em>cannot</em> be written as a QP optimization as expressed in <a href="#eq-NoShortsQPobjective">Equation&nbsp;<span>12.4</span></a> - <a href="#eq-NoShortsQPinequality">Equation&nbsp;<span>12.6</span></a>. Hence, it looks like we cannot use the function <code>solve.QP()</code> to find the short sales constrained tangency portfolio. However, it turns out we can use <code>solve.QP()</code> to find the short sales constrained tangency portfolio. To do this we utilize the alternative derivation of the tangency portfolio presented in Chapter <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>. The alternative way to compute the tangency portfolio is to first find a minimum variance portfolio of risky assets and a risk-free asset whose excess expected return, <span class="math inline">\(\tilde{\mu}_{p,x}=\boldsymbol{\mu}^{\prime}\mathbf{x}-r_{f}\mathbf{1}\)</span>, achieves a target excess return <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>. This portfolio solves the minimization problem: <span class="math display">\[
+\end{eqnarray*}\]</span> This optimization problem <em>cannot</em> be written as a QP optimization as expressed in <a href="#eq-NoShortsQPobjective">Equation&nbsp;<span>12.4</span></a> - <a href="#eq-NoShortsQPinequality">Equation&nbsp;<span>12.6</span></a>. Hence, it looks like you cannot use the function <code>solve.QP()</code> to find the short sales constrained tangency portfolio. However, it turns out you can use <code>solve.QP()</code> to find the short sales constrained tangency portfolio. To do this you need to utilize the alternative derivation of the tangency portfolio presented in <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>. The alternative way to compute the tangency portfolio is to first find a minimum variance portfolio of risky assets and a risk-free asset whose excess expected return, <span class="math inline">\(\tilde{\mu}_{p,x}=\boldsymbol{\mu}^{\prime}\mathbf{x}-r_{f}\mathbf{1}\)</span>, achieves a target excess return <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>. This portfolio solves the minimization problem: <span class="math display">\[
 \min_{\mathbf{x}}~\sigma_{p,x}^{2}=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\textrm{ s.t. }\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},
 \]</span> where the weight vector <span class="math inline">\(\mathbf{x}\)</span> is not constrained to satisfy <span class="math inline">\(\mathbf{x}^{\prime}\mathbf{1}=\mathbf{1}\)</span>. The tangency portfolio is then determined by normalizing the weight vector <span class="math inline">\(\mathbf{x}\)</span> so that its elements sum to one:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <span class="math display">\[
 \mathbf{t}=\frac{\mathbf{x}}{\mathbf{x}^{\prime}\mathbf{1}}=\frac{\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}-r_{f}\cdot\mathbf{1})}{\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}-r_{f}\cdot\mathbf{1})}.
-\]</span> An interesting feature of this result is that it does not depend on the value of the target excess return value <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>. That is, every value of <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span> gives the same value for the tangency portfolio.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> We can utilize this alternative derivation of the tangency portfolio to find the tangency portfolio subject to short-sales restrictions on risky assets. First we solve the short-sales constrained minimization problem: <span id="eq-NoshortsTan1"><span class="math display">\[
+\]</span> An interesting feature of this result is that it does not depend on the value of the target excess return value <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>. That is, every value of <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span> gives the same value for the tangency portfolio.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> You can utilize this alternative derivation of the tangency portfolio to find the tangency portfolio subject to short-sales restrictions on risky assets. First you solve the short-sales constrained minimization problem: <span id="eq-NoshortsTan1"><span class="math display">\[
 \min_{\mathbf{x}}~\sigma_{p,x}^{2} = \mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\textrm{ s.t. }
 \tag{12.7}\]</span></span> <span id="eq-NoShortsTan2"><span class="math display">\[
 \tilde{\mu}_{p,x} = \tilde{\mu}_{p,0},
 \tag{12.8}\]</span></span> <span id="eq-NoShortsTan3"><span class="math display">\[
 x_{i}  \geq  0,\,i=1,\ldots,N.
-\tag{12.9}\]</span></span> Here we can use any value for <span class="math inline">\(\tilde{\mu}_{p,0}\)</span> so for convenience we use <span class="math inline">\(\tilde{\mu}_{p,0}=1\)</span>. This is a QP problem with <span class="math inline">\(\mathbf{D}=2\times\boldsymbol{\Sigma}\)</span> and <span class="math inline">\(\mathbf{d}=(0,\ldots,0)^{\prime}\)</span>, one linear equality constraint, <span class="math inline">\(\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},\)</span> and <span class="math inline">\(N\)</span> inequality constraints <span class="math inline">\(\mathbf{x}\geq\mathbf{0}\)</span>. The restriction matrices and vectors are: <span class="math display">\[\begin{align*}
+\tag{12.9}\]</span></span> Here you can use any value for <span class="math inline">\(\tilde{\mu}_{p,0}\)</span> so for convenience use <span class="math inline">\(\tilde{\mu}_{p,0}=1\)</span>. This is a QP problem with <span class="math inline">\(\mathbf{D}=2\times\boldsymbol{\Sigma}\)</span> and <span class="math inline">\(\mathbf{d}=(0,\ldots,0)^{\prime}\)</span>, one linear equality constraint, <span class="math inline">\(\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},\)</span> and <span class="math inline">\(N\)</span> inequality constraints <span class="math inline">\(\mathbf{x}\geq\mathbf{0}\)</span>. The restriction matrices and vectors are: <span class="math display">\[\begin{align*}
 \underset{(1\times N)}{\mathbf{A}_{eq}^{\prime}} &amp; =(\boldsymbol{\mu}-r_{f}\mathbf{1})^{\prime},\,\underset{(1\times1)}{\mathbf{b}_{eq}}=1,\text{ }\\
 \underset{(N\times N)}{\mathbf{A}_{neq}^{\prime}} &amp; =\mathbf{I}_{N},\,\underset{(N\times1)}{\mathbf{b}_{neq}}=(0,\ldots,0)^{\prime}.
 \end{align*}\]</span> so that <span class="math display">\[
@@ -1131,11 +1131,11 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 \]</span> Here, <span class="math display">\[\begin{eqnarray*}
 \mathbf{A}_{eq}^{\prime}\mathbf{x} &amp; = &amp; (\boldsymbol{\mu}-r_{f}\mathbf{1})^{\prime}\mathbf{x=\tilde{\mu}_{p,x}}=1,\\
 \mathbf{A}_{neq}^{\prime}\mathbf{x} &amp; = &amp; \mathbf{I}_{N}\mathbf{x}=\mathbf{x}\geq0.
-\end{eqnarray*}\]</span> After solving the QP problem for <span class="math inline">\(\mathbf{x}\)</span>, we then determine the short-sales constrained tangency portfolio by normalizing the weight vector <span class="math inline">\(\mathbf{x}\)</span> so that its elements sum to one: <span class="math display">\[
+\end{eqnarray*}\]</span> After solving the QP problem for <span class="math inline">\(\mathbf{x}\)</span>, you then determine the short-sales constrained tangency portfolio by normalizing the weight vector <span class="math inline">\(\mathbf{x}\)</span> so that its elements sum to one: <span class="math display">\[
 \mathbf{t}=\frac{\mathbf{x}}{\mathbf{x}^{\prime}\mathbf{1}}.
 \]</span></p>
 <div id="exm-compute-efficient-portfolios-not-allowing-short-sales-from-three-asset-example-data-when-there-is-a-risk-free-asset" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 12.6 (Compute efficient portfolios not allowing short sales from three asset example data when there is a risk-free asset) </strong></span>First, we use <code>solve.QP()</code> to find the short sales restricted tangency portfolio. The restriction matrices for the short sales constrained optimization <a href="#eq-NoshortsTan1">Equation&nbsp;<span>12.7</span></a> - <a href="#eq-NoShortsTan3">Equation&nbsp;<span>12.9</span></a> are:</p>
+<p><span class="theorem-title"><strong>Example 12.6 (Compute efficient portfolios not allowing short sales from three asset example data when there is a risk-free asset) </strong></span>First, I use <code>solve.QP()</code> to find the short sales restricted tangency portfolio. The restriction matrices for the short sales constrained optimization <a href="#eq-NoshortsTan1">Equation&nbsp;<span>12.7</span></a> - <a href="#eq-NoShortsTan3">Equation&nbsp;<span>12.9</span></a> are:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1169,7 +1169,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 </details>
 </div>
 <p>In this portfolio, the allocation to Nordstrom, which was negative in the unconstrained tangency portfolio, is set to zero.</p>
-<p>To verify that the derivation of the short sales constrained tangency portfolio does not depend on <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>, we repeat the calculations with <span class="math inline">\(\tilde{\mu}_{p,0}=0.5\)</span> instead of <span class="math inline">\(\tilde{\mu}_{p,0}=1\)</span>:</p>
+<p>To verify that the derivation of the short sales constrained tangency portfolio does not depend on <span class="math inline">\(\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}&gt;0\)</span>, I repeat the calculations with <span class="math inline">\(\tilde{\mu}_{p,0}=0.5\)</span> instead of <span class="math inline">\(\tilde{\mu}_{p,0}=1\)</span>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1184,7 +1184,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 <span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.789 0.000 0.211</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>You can compute the short sales restricted tangency portfolio using the <strong>introcompfinr</strong> function <code>tangency_portfolio()</code> with the optional argument <code>shorts=FALSE</code>:</p>
+<p>I compute the short sales restricted tangency portfolio using the <strong>introcompfinr</strong> function <code>tangency_portfolio()</code> with the optional argument <code>shorts=FALSE</code>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1202,7 +1202,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 </details>
 </div>
 <p>Notice that the Sharpe ratio on the short sales restricted tangency portfolio is slightly smaller than the Sharpe ratio on the unrestricted tangency portfolio.</p>
-<p>The set of efficient portfolios are combinations of the risk-free asset and the short sales restricted tangency portfolio. These portfolios are illustrated in Figure <a href="#fig-NoShorts-Tangency4">Figure&nbsp;<span>12.10</span></a>, created using:</p>
+<p>The set of efficient portfolios are combinations of the risk-free asset and the short sales restricted tangency portfolio. These portfolios are illustrated in <a href="#fig-NoShorts-Tangency4">Figure&nbsp;<span>12.10</span></a>, created using:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -1229,7 +1229,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 </section>
 <section id="sec-Application-to-Vanguard-Mutual-Funds" class="level2" data-number="12.5">
 <h2 data-number="12.5" class="anchored" data-anchor-id="sec-Application-to-Vanguard-Mutual-Funds"><span class="header-section-number">12.5</span> Application to Vanguard Mutual Funds</h2>
-<p>In this section, we revisit the application of mean-variance portfolio theory to the problem of asset allocation among six Vanguard mutual funds that was discussed at the end of Chapter <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>. For the sub-sample January, 2010 through December, 2014 it was shown that estimated mean-variance efficient portfolios had short sales in many of the Vanguard funds. Since it is not possible to short mutual funds, we re-estimate the efficient portfolios with the additional constraints that all portfolio weights must be positive. The monthly returns and annualized GWN model estimates for the Vanguard funds are created using:</p>
+<p>In this section, I revisit the application of mean-variance portfolio theory to the problem of asset allocation among six Vanguard mutual funds that was discussed at the end of <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>. For the sub-sample January, 2010 through December, 2014 I showed that estimated mean-variance efficient portfolios had short sales in many of the Vanguard funds. Since it is not possible to short mutual funds, I re-estimate the efficient portfolios with the additional constraints that all portfolio weights must be positive. The monthly returns and annualized GWN model estimates for the Vanguard funds are created using:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1241,7 +1241,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>covhat <span class="ot">=</span> <span class="dv">12</span><span class="sc">*</span><span class="fu">cov</span>(VanguardRetS[smpl])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>We use the <strong>introcompfinr</strong> portfolio functions to compute unrestricted and short-sales restricted estimates of the global minimum variance portfolio, the tangency portfolio, and the efficient frontier of risky assets:</p>
+<p>I use the <strong>introcompfinr</strong> portfolio functions to compute unrestricted and short-sales restricted estimates of the global minimum variance portfolio, the tangency portfolio, and the efficient frontier of risky assets:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1313,7 +1313,7 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 </details>
 </div>
 <p>The short sales restricted tangency portfolio has positive weights on vfinx, vbltx, and vbisx and zero weights for the remaining assets. The Sharpe ratio of the short sales restricted tangency portfolio, however, is substantially smaller than the Sharpe ratio of the unrestricted portfolio.</p>
-<p>Figure <a href="#fig-NoShortsVanguardEfficientPortfolios">Figure&nbsp;<span>12.11</span></a> shows the short sales restricted and unrestricted efficient portfolio frontiers, created using:</p>
+<p><a href="#fig-NoShortsVanguardEfficientPortfolios">Figure&nbsp;<span>12.11</span></a> shows the short sales restricted and unrestricted efficient portfolio frontiers, created using:</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <details open="">
 <summary>Code</summary>
@@ -1353,7 +1353,6 @@ x_{i}  \geq  0,\,i=1,\ldots,N.
 <section id="exercises" class="level2" data-number="12.7">
 <h2 data-number="12.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">12.7</span> Exercises</h2>
 <p>To be completed</p>
-<p>{MartinSchererYollin} Martin, R.D., Scherer, B., and Yollin, G. (2016).</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -1366,7 +1365,7 @@ Pfaff, B. 2013. <em>Financial Risk Modelling and Portfolio Optimization with r</
 <hr>
 <ol>
 <li id="fn1"><p>By the Cauchy-Schwarz inequality the denominator for <span class="math inline">\(m_{A}\)</span> in <a href="#eq-NoShortsMinVarPort">Equation&nbsp;<span>12.1</span></a> is always positive. <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Also notice that when <span class="math inline">\(\rho_{AB}=0.7\)</span> the expected return on the global minimum variance drops (frontier of risky assets is shifted down) below <span class="math inline">\(0.03\)</span> so we need to reduce <span class="math inline">\(r_{f}\)</span> to <span class="math inline">\(0.01\)</span> to ensure that the tangency portfolio has a positive slope. <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Also notice that when <span class="math inline">\(\rho_{AB}=0.7\)</span> the expected return on the global minimum variance drops (frontier of risky assets is shifted down) below <span class="math inline">\(0.03\)</span> so you need to reduce <span class="math inline">\(r_{f}\)</span> to <span class="math inline">\(0.01\)</span> to ensure that the tangency portfolio has a positive slope. <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>See the CRAN Optimization Task View for additional R packages that can be used to solve QP problems.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>This normalization ensures that the tangency portfolio is 100% invested in the risky assets.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>If <span class="math inline">\(\tilde{\mu}_{p,0}=0\)</span> then the portfolio of risky assets and the risk-free asset has expected return equal to <span class="math inline">\(r_{f}\)</span>. In this case, <span class="math inline">\(\mathbf{x}=\mathbf{0}\)</span> and <span class="math inline">\(x_{f}=1\)</span>. <a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
