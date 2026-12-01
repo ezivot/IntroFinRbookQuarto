@@ -1,6 +1,6 @@
 # Portfolio Theory with Short Sales Constraints {#sec-Portfolio-Theory-No-Shorts}
 
-Updated: November 30, 2026
+Updated: December 1, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -648,15 +648,15 @@ Here there are two equality constraints, $\mathbf{x}^{\prime}\boldsymbol{\mu}=\m
 and $\mathbf{x}^{\prime}\mathbf{1}=1$, and $N$ inequality constraints,
 $x_{i}\geq0\text{ }(i=1,\ldots,N)$
 
-
-Remarks:
+::: {.callout-note}
+## Remarks:
 
 1.  The optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn, unfortunately, cannot be analytically solved using the method of Lagrange multipliers due to the inequality constraints. They must be solved numerically using an optimization algorithm. Fortunately, the optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn are special cases of a more general *quadratic programming* problem for which there is a specialized optimization algorithm that is fast and efficient and available in R in the package **quadprog**.^[See the CRAN Optimization Task View for additional R packages that can be used to solve QP problems.]
 2.  There may not be a feasible solution to @eq-NoShortsTargetReturn. That is, there may not exist a no-short sale portfolio $\mathbf{x}$ that reaches the target return $\mu_{p}^{0}.$ For example, in @fig-NoShortsRandomPortfolios there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with $N$ assets there is no feasible solution to @eq-NoShortsTargetReturn for target expected returns higher than the maximum expected return among the $N$ assets. If you try to solve @eq-NoShortsTargetReturn for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found. 
 3.  The portfolio variances associated with the solutions to @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn, respectively, must be at least as large as the variances associated with the solutions that do not impose the short sales restrictions. Intuitively this makes sense. Adding additional constraints to a minimization problem will lead to a higher minimum at the solution if the additional constraints are binding. If the constraints are not binding, then the solution with and without the additional constraints are the same. 
 4.  The entire frontier of minimum variance portfolios without short sales exists only for target expected returns between the expected return on the global minimum variance portfolio with no short sales that solves @eq-NoShortsGlobalMin and the target expected return equal to the maximum expected return among the $N$ assets. For these target returns, the no-short sales frontier will lie inside and to the right of the frontier that allows short sales if the no-short sales restrictions are binding for some asset.  
 5.  The entire frontier of minimum variance portfolios without short sales can no longer be constructed from any two frontier portfolios. It has to be computed by brute force for each portfolio solving @eq-NoShortsTargetReturn with target expected return $\mu_{p}^{0}$ above the expected return on the the global minimum variance portfolio that solves @eq-NoShortsGlobalMin and below the target return equal to the maximum expected return among the $N$ assets.
-
+:::
 
 ## Quadratic Programming Problems {#sec-Quadradic-programming}
 \index{Quadratic Programming}
@@ -666,7 +666,7 @@ are special cases of more general quadratic programming problems and
 I show how to use the function `solve.QP()` from the R package
 **quadprog** to numerically solve these problems. 
 
-
+::: {#def-quadratic-programming name = "Quadratic programming problem"}
 *Quadratic programming*\index{Quadratic programming} (QP) problems are of the form:
 $$ 
 \min_{\mathbf{x}} ~ \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Dx}-\mathbf{d}^{\prime}\mathbf{x}, ~ \text{s.t. }
@@ -683,7 +683,7 @@ are $N\times1$ vectors, $\mathbf{A}_{neq}^{\prime}$ is an $m\times N$
 matrix, $\mathbf{b}_{neq}$ is an $m\times1$ vector, $\mathbf{A}_{eq}^{\prime}$
 is an $l\times N$ matrix, and $\mathbf{b}_{eq}$ is an $l\times1$
 vector. 
-
+:::
 
 The `solve.QP()` function from the R package **quadprog**
 can be used to solve QP functions of the form @eq-NoShortsQPobjective
