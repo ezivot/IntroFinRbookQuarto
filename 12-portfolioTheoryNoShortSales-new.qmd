@@ -1,10 +1,10 @@
 # Portfolio Theory with Short Sales Constraints {#sec-Portfolio-Theory-No-Shorts}
 
-Updated: September 12, 2026
+Updated: November 30, 2026
 
 Copyright © Eric Zivot 2026
 
-The portfolio theory I described in Chapters @sec-Introduction-to-Portfolio-Theory
+The portfolio theory I described in @sec-Introduction-to-Portfolio-Theory
 and @sec-Portfolio-Theory-with-Matrix-Algebra assumed that
 investors can freely short sell all assets. In many situation, however,
 investors may not be allowed to short sell some or all assets and/or
@@ -85,16 +85,16 @@ force you to close the short position immediately.
 ## Portfolio Theory with Short Sales Constraints in a Simplified Setting {#sec-Portfolio-Theory-with}
 \index{Portfolio with short sales}
 
-In this section, we illustrate the impact of short sales constraints
+In this section, I illustrate the impact of short sales constraints
 on risky assets on portfolios in the simplified setting described
-in Chapter @sec-Introduction-to-Portfolio-Theory. We first
+in @sec-Introduction-to-Portfolio-Theory. I first
 look at simple portfolios of two risky assets, then consider portfolios
 of a risky asset plus a risk-free asset, and finish with portfolios
 of two risky assets plus a risk-free asset. 
 
 ### Two Risky Assets 
 \index{Two risky assets}
-Consider the two risky asset example data from Chapter @sec-Introduction-to-Portfolio-Theory:
+Consider the two risky asset example data from @sec-Introduction-to-Portfolio-Theory:
 
 ```{r}
 #| echo: true
@@ -130,7 +130,7 @@ sig2.p = x.A^2 * sig2.A + x.B^2 * sig2.B + 2*x.A*x.B*sig.AB
 sig.p = sqrt(sig2.p)
 ```
 
-Figure @fig-NoShorts2assetFrontier shows the risky asset
+@fig-NoShorts2assetFrontier shows the risky asset
 only portfolio frontier created using:
 
 ```{r}
@@ -180,7 +180,7 @@ Not allowing short sales for asset A eliminates the inefficient portfolios
 1 to 4 (blue dots below the label "Asset B" ),
 and not allowing short sales for asset B eliminates the efficient
 portfolios 16 to 19 (blue dots above the label "Asset
-A" ). We make the following remarks:
+A" ). I make the following remarks:
 
 -  Not allowing short sales in both assets limits the set of feasible portfolios.
 -  It is not possible to invest in a portfolio with a higher expected return than asset A.
@@ -196,7 +196,7 @@ the unconstrained optimization problem:
 &s.t.~m_{A}+m_{B} =1.
 \end{align*}
 
-From Chapter @sec-Introduction-to-Portfolio-Theory, the two
+From @sec-Introduction-to-Portfolio-Theory, the two
 risky asset unconstrained global minimum variance portfolio weights
 are: 
 
@@ -214,9 +214,9 @@ gmin.port = globalmin_portfolio(mu.vals, Sigma)
 gmin.port
 ```
 
-This means that if we disallow short-sales in both assets we still
+This means that if you disallow short-sales in both assets you still
 get the same global minimum variance portfolio weights. In this case,
-we say that the no short sales constraints are *not binding*
+you say that the no short sales constraints are *not binding*
 (have no effect) on the solution for the unconstrained optimization
 problem @eq-NoShortsMinVarPort. However, it is possible for
 one of the weights in the global minimum variance portfolio to be
@@ -244,7 +244,7 @@ For the example data, this cut-off value for the correlation is:
 sig.B/sig.A
 ```
 
-Figure @fig-NoShorts2assetFrontier2 shows the two risky
+@fig-NoShorts2assetFrontier2 shows the two risky
 asset portfolio frontier computed with $\rho_{AB}=0.8$. Here, the
 global minimum variance portfolio is: 
 
@@ -259,11 +259,11 @@ gmin.port
 ```
 
 and contains a negative weight in asset A. This portfolio is shown
-as the green dot in Figure @fig-NoShorts2assetFrontier2,
+as the green dot in @fig-NoShorts2assetFrontier2,
 and plots below the point labeled "Asset B" .
 Here, the no-short sales constraint on asset A is a *binding
 constraint*: it is not possible to invest in the global minimum variance
-portfolio without shorting asset A. Visually, we can see that the
+portfolio without shorting asset A. Visually, you can see that the
 feasible long-only portfolio with the smallest variance is 100\% invested
 in asset B. This is the *no short sales constrained* global minimum
 variance portfolio. Notice that the variance of this portfolio is
@@ -309,7 +309,7 @@ text(gmin.port$sd, gmin.port$er, labels="Global Min", pos = 4,
 Now consider portfolios of a risky asset (e.g., asset A) and a risk-free
 asset (e.g., U.S. T-Bill) with risk-free rate $r_{f}>0$. Let $x$
 denote the portfolio weight in the risky asset. Then $1-x$ gives
-the weight in the risk-free asset. From Chapter @sec-Introduction-to-Portfolio-Theory,
+the weight in the risk-free asset. From @sec-Introduction-to-Portfolio-Theory,
 the expected return and volatility of portfolios of one risky asset
 and one risk-free asset are:
 \begin{eqnarray*}
@@ -317,7 +317,7 @@ and one risk-free asset are:
 \sigma_{p} & = & |x|\sigma,
 \end{eqnarray*}
 where $\mu$ and $\sigma$ are the expected return and volatility
-of the risky asset, respectively. For example, Figure @fig-NoShortsRiskyTbill
+of the risky asset, respectively. For example, @fig-NoShortsRiskyTbill
 shows 29 portfolios of asset A and the risk-free asset with $r_{f}=0.03$
 created with:
 
@@ -352,8 +352,8 @@ portfolios (blue dots) below $r_{f}=0.03$ are short the risky asset
 and long more than 100\% in the risk-free asset. 
 
 
-Here, we assume that the short sales constraint only applies to the
-risky asset and not the risk-free asset. That is, we assume that we
+Here, I assume that the short sales constraint only applies to the
+risky asset and not the risk-free asset. That is, I assume that I
 can borrow and lend at the risk-free rate $r_{f}$ without constraints.
 In this situation, the no short sales constraint on the risky asset
 eliminates the inefficient portfolios (blue dots) below the risk-free
@@ -361,7 +361,7 @@ rate $r_{f}$.
 
 ### Two risky assets and risk-free asset
 
-As discussed in Chapter @sec-Introduction-to-Portfolio-Theory,
+As discussed in @sec-Introduction-to-Portfolio-Theory,
 in the case of two risky assets (with no short sales restrictions)
 plus a risk-free asset the set of efficient portfolios is a combination
 of the tangency portfolio (i.e., the maximum Sharpe ratio portfolio
@@ -382,7 +382,7 @@ summary(tan.port, r.f)
 
 No asset is sold short in the unconstrained tangency portfolio, and
 so this is also the short-sales constrained tangency portfolio. The
-set of efficient portfolios is illustrated in Figure @fig-NoShortsTangency,
+set of efficient portfolios is illustrated in @fig-NoShortsTangency,
 created with:
 
 ```{r}
@@ -420,7 +420,7 @@ points(sig.p.tan.tbill, mu.p.tan.tbill, type="l", col="green",
        lwd=2, cex = cex.val)
 ```
 
-Figure @fig-NoShortsTangency shows that when the tangency
+@fig-NoShortsTangency shows that when the tangency
 portfolio is located between the global minimum variance portfolio
 (tip of the Markowitz bullet) and asset A, there will be no short
 sales in the tangency portfolio. However, if the correlation between
@@ -442,13 +442,13 @@ summary(tan.port, r.f)
 ```
 
 Now, asset B is sold short in the tangency portfolio. The set of efficient
-portfolios in this case is illustrated in Figure @fig-NoShortsTangency2.
+portfolios in this case is illustrated in @fig-NoShortsTangency2.
 Notice that the tangency portfolio is located on the set of risky
 asset only portfolios above the point labeled "Asset A", which
 indicates that asset B is sold short and more than 100\% is invested
 in asset A.^[Also notice that when $\rho_{AB}=0.7$ the expected return on the
 global minimum variance drops (frontier of risky assets is shifted
-down) below $0.03$ so we need to reduce $r_{f}$ to $0.01$ to ensure
+down) below $0.03$ so you need to reduce $r_{f}$ to $0.01$ to ensure
 that the tangency portfolio has a positive slope. ]
 
 ```{r}
@@ -508,7 +508,7 @@ very small.
 
 ## Portfolio Theory with Short Sales Constraints in a General Setting {#sec-Portfolio-Theory-with-1}
 \index{Portfolio with short sales}
-In this section we extend the analysis of the previous section to
+In this section I extend the analysis of the previous section to
 the more general setting of $N$ risky assets plus a risk free asset. 
 
 ### Multiple risky assets
@@ -516,9 +516,7 @@ the more general setting of $N$ risky assets plus a risk free asset.
 
 ::: {#exm-random-portfolios-of-microsoft-nordstrom-and-starbucks-with-no-short-sales .example name="Random portfolios of Microsoft Nordstrom and Starbucks with no-short sales"}
 
-The example data on Microsoft, Nordstrom and Starbucks from Chapter
-@sec-Portfolio-Theory-with-Matrix-Algebra is used to illustrate
-the computation of mean-variance efficient portfolios with short sales
+I use the example data on Microsoft, Nordstrom and Starbucks from @sec-Portfolio-Theory-with-Matrix-Algebra to illustrate the computation of mean-variance efficient portfolios with short sales
 constraints. These data are created using:
 
 ```{r}
@@ -554,11 +552,11 @@ x.sbux = x.sbux[long.only]
 length(long.only)
 ```
 
-Here we first create 400 random weights for Microsoft and Nordstrom
-that lie between zero and one, respectively. Then, we determine the
+Here I first create 400 random weights for Microsoft and Nordstrom
+that lie between zero and one, respectively. Then, I determine the
 weight on Starbucks and throw out portfolios for which the weight
 on Starbucks is negative. The remaining 191 portfolios are then long-only
-portfolios. To be sure, these weights are illustrated in Figure @fig-NoShortsRandomWeights
+portfolios. These weights are illustrated in @fig-NoShortsRandomWeights
 created using:
 
 ```{r}
@@ -621,7 +619,7 @@ returns are described by the GWN model with expected return vector
 $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$. The optimization
 problem to solve for the global minimum variance portfolio $\mathbf{m}$
 with no-short sales constraints on all assets is a straightforward
-extension of the problem that allows short sales. We simply add the
+extension of the problem that allows short sales. You simply add the
 $N$ no-short sales inequality constraints $m_{i}\geq0\,(i=1,\ldots,N)$.
 The optimization problem is: 
 $$
@@ -654,7 +652,7 @@ $x_{i}\geq0\text{ }(i=1,\ldots,N)$
 Remarks:
 
 1.  The optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn, unfortunately, cannot be analytically solved using the method of Lagrange multipliers due to the inequality constraints. They must be solved numerically using an optimization algorithm. Fortunately, the optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn are special cases of a more general *quadratic programming* problem for which there is a specialized optimization algorithm that is fast and efficient and available in R in the package **quadprog**.^[See the CRAN Optimization Task View for additional R packages that can be used to solve QP problems.]
-2.  There may not be a feasible solution to @eq-NoShortsTargetReturn. That is, there may not exist a no-short sale portfolio $\mathbf{x}$ that reaches the target return $\mu_{p}^{0}.$ For example, in Figure @fig-NoShortsRandomPortfolios there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with $N$ assets there is no feasible solution to @eq-NoShortsTargetReturn for target expected returns higher than the maximum expected return among the $N$ assets. If you try to solve @eq-NoShortsTargetReturn for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found. 
+2.  There may not be a feasible solution to @eq-NoShortsTargetReturn. That is, there may not exist a no-short sale portfolio $\mathbf{x}$ that reaches the target return $\mu_{p}^{0}.$ For example, in @fig-NoShortsRandomPortfolios there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with $N$ assets there is no feasible solution to @eq-NoShortsTargetReturn for target expected returns higher than the maximum expected return among the $N$ assets. If you try to solve @eq-NoShortsTargetReturn for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found. 
 3.  The portfolio variances associated with the solutions to @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn, respectively, must be at least as large as the variances associated with the solutions that do not impose the short sales restrictions. Intuitively this makes sense. Adding additional constraints to a minimization problem will lead to a higher minimum at the solution if the additional constraints are binding. If the constraints are not binding, then the solution with and without the additional constraints are the same. 
 4.  The entire frontier of minimum variance portfolios without short sales exists only for target expected returns between the expected return on the global minimum variance portfolio with no short sales that solves @eq-NoShortsGlobalMin and the target expected return equal to the maximum expected return among the $N$ assets. For these target returns, the no-short sales frontier will lie inside and to the right of the frontier that allows short sales if the no-short sales restrictions are binding for some asset.  
 5.  The entire frontier of minimum variance portfolios without short sales can no longer be constructed from any two frontier portfolios. It has to be computed by brute force for each portfolio solving @eq-NoShortsTargetReturn with target expected return $\mu_{p}^{0}$ above the expected return on the the global minimum variance portfolio that solves @eq-NoShortsGlobalMin and below the target return equal to the maximum expected return among the $N$ assets.
@@ -662,10 +660,10 @@ Remarks:
 
 ## Quadratic Programming Problems {#sec-Quadradic-programming}
 \index{Quadratic Programming}
-In this Section, we show that the inequality constrained portfolio
+In this Section, I show that the inequality constrained portfolio
 optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn
 are special cases of more general quadratic programming problems and
-we show how to use the function `solve.QP()` from the R package
+I show how to use the function `solve.QP()` from the R package
 **quadprog** to numerically solve these problems. 
 
 
@@ -891,8 +889,8 @@ Here,
 
 ::: {#exm-minimum-variance-portfolio-with-target-expected-return-and-no-short-sales-for-three-asset-example-data .example name="Minimum variance portfolio with target expected return and no short sales for three asset example data"}
 
-Now, we consider finding the minimum variance portfolio that has the
-same mean as Microsoft but does not allow short sales. First, we find
+Now, I consider finding the minimum variance portfolio that has the
+same mean as Microsoft but does not allow short sales. First, I find
 the minimum variance portfolio allowing for short sales using the
 **introcompfinr** function `efficient_portfolio()`:
 
@@ -906,7 +904,7 @@ eMsft.port
 
 This portfolio has a short sale (negative weight) in Nordstrom. Hence,
 when the short sales restriction is imposed it will be binding. Next,
-we set up the restriction matrices and vectors required by `solve.QP()`
+I set up the restriction matrices and vectors required by `solve.QP()`
 to compute the minimum variance portfolio with no-short sales:
 
 ```{r}
@@ -920,7 +918,7 @@ t(A.mat)
 b.vec
 ```
 
-Then we call `solve.QP()` with `meq=2` to indicate two equality constraints:
+Then I call `solve.QP()` with `meq=2` to indicate two equality constraints:
 
 ```{r}
 #| echo: true
@@ -933,7 +931,7 @@ round(qp.out$solution, digits=3)
 
 With short sales not allowed, the minimum variance portfolio with
 the same mean as Microsoft is 100\% invested in Microsoft. This is
-consistent with what we see in Figure @fig-NoShortsRandomPortfolios.
+consistent with what you see in @fig-NoShortsRandomPortfolios.
 The volatility of this portfolio is slightly higher than the volatility
 of the portfolio that allows short sales:
 
@@ -969,15 +967,15 @@ higher than the mean of Microsoft while imposing no short sales:
 ```
 
 Here, `solve.QP()` reports the error "constraints are inconsistent,
-no solution!" This agrees with what we see in Figure @fig-NoShortsRandomPortfolios.
+no solution!" This agrees with what you see in @fig-NoShortsRandomPortfolios.
 \hfill{}$\blacksquare$
 :::
 
 ::: {#exm-compute-efficient-frontier-portfolios-from-three-asset-example-data .example name="Compute efficient frontier portfolios from three asset example data"}
 
-In this example we compare the efficient frontier portfolios computed
-with and without short sales. This can be easily done using the **IntroCompFinR**
-function `efficient.frontier()`. First, we compute the efficient
+In this example I compare the efficient frontier portfolios computed
+with and without short sales. This can be easily done using the **introcompfinr**
+function `efficient_frontier()`. First, I compute the efficient
 frontier allowing short sales for target returns between the mean
 of the global minimum variance portfolio and the mean of Microsoft:
 
@@ -992,7 +990,7 @@ ef$weight_mat
 Here, portfolio 1 is the global minimum variance portfolio and portfolio
 10 is the efficient portfolio with the same mean as Microsoft. Notice
 that portfolios 9 and 10 have negative weights in Nordstrom. Next,
-we compute the efficient frontier not allowing short sales for the
+I compute the efficient frontier not allowing short sales for the
 same range of target returns:
 
 ```{r}
@@ -1008,7 +1006,7 @@ Portfolios 1 - 8 have all positive weights and are the same as portfolios
 10 the short sales constraint is binding. For portfolio 9, the weight
 in Nordstrom is forced to zero and the weight in Starbucks is reduced.
 For portfolio 10, the weights on Nordstrom and Starbucks are forced
-to zero. The two frontiers are illustrated in Figure @fig-NoShortsCompareFrontiers.
+to zero. The two frontiers are illustrated in @fig-NoShortsCompareFrontiers.
 For portfolios 1-8, the two frontiers coincide. For portfolios 9 and
 10, the no-shorts frontier lies inside and to the right of the short-sales
 frontier. The cost of the short sales constraint is the increase in the
@@ -1045,9 +1043,9 @@ text(ef.ns$sd[9], ef.ns$er[9], labels="port 9", col="red", pos=4)
 ### No short sales tangency portfolio 
 
 Consider an investment universe with $N$ risky assets and a single
-risk-free asset. We assume that short sales constraints only apply
+risk-free asset. I assume that short sales constraints only apply
 to the $N$ risky assets, and that investors can borrow and lend at
-the risk-free rate $r_{f}$. As shown in Chapter @sec-Portfolio-Theory-with-Matrix-Algebra,
+the risk-free rate $r_{f}$. As shown in @sec-Portfolio-Theory-with-Matrix-Algebra,
 with short sales allowed, mean-variance efficient portfolios are combinations
 of the risk-free asset and the tangency portfolio. The tangency portfolio
 is the maximum Sharpe ratio portfolio of risky assets and is the solution
@@ -1059,9 +1057,9 @@ to the maximization problem:
 
 ::: {#exm-compute-efficient-portfolios-allowing-short-sales-from-three-asset-example-data-when-there-is-a-risk-free-asset .example name="Compute efficient portfolios allowing short sales from three asset example data when there is a risk-free asset"}
 
-Assuming a risk-free rate $r_{f}=0.005$, we can compute the unconstrained
-tangency portfolio for the three asset example data using the **IntroCompFinR**
-function `tangency.portfolio()`: 
+Assuming a risk-free rate $r_{f}=0.005$, I compute the unconstrained
+tangency portfolio for the three asset example data using the **introcompfinr**
+function `tangency_portfolio()`: 
 
 ```{r}
 #| echo: true
@@ -1075,7 +1073,7 @@ Here, the unconstrained tangency portfolio has a negative weight in
 Nordstrom so that the short sales constraint on the risky assets will
 be binding. The unconstrained set of efficient portfolios, that are
 combinations of the risk-free asset and the unconstrained tangency
-portfolio, is illustrated in Figure @fig-Noshorts-Tangency3. 
+portfolio, is illustrated in @fig-Noshorts-Tangency3. 
 
 ```{r}
 #| label: fig-Noshorts-Tangency3
@@ -1095,7 +1093,7 @@ abline(a=r.f, b=sr.tan, col="green", lwd=2)
 text(tan.port$sd_port, tan.port$er_port, labels="Tangency", pos = 2)
 ```
 
-Here, we see that the unconstrained tangency portfolio is located
+Here, @fig-Noshorts-Tangency3 shows that the unconstrained tangency portfolio is located
 on the frontier of risky asset portfolios above the point labeled
 "MSFT". The green line represents portfolios of the risk-free
 asset and the unconstrained tangency portfolio. 
@@ -1111,11 +1109,11 @@ t_{i} & \geq & 0,\,i=1,\ldots,N.
 \end{eqnarray*}
 This optimization problem *cannot* be written as a QP optimization as
 expressed in @eq-NoShortsQPobjective - @eq-NoShortsQPinequality.
-Hence, it looks like we cannot use the function `solve.QP()`
+Hence, it looks like you cannot use the function `solve.QP()`
 to find the short sales constrained tangency portfolio. However, it
-turns out we can use `solve.QP()` to find the short sales constrained
-tangency portfolio. To do this we utilize the alternative derivation
-of the tangency portfolio presented in Chapter @sec-Portfolio-Theory-with-Matrix-Algebra.
+turns out you can use `solve.QP()` to find the short sales constrained
+tangency portfolio. To do this you need to utilize the alternative derivation
+of the tangency portfolio presented in @sec-Portfolio-Theory-with-Matrix-Algebra.
 The alternative way to compute the tangency portfolio is to first
 find a minimum variance portfolio of risky assets and a risk-free
 asset whose excess expected return, $\tilde{\mu}_{p,x}=\boldsymbol{\mu}^{\prime}\mathbf{x}-r_{f}\mathbf{1}$,
@@ -1137,9 +1135,9 @@ the value of the target excess return value $\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}>0
 That is, every value of $\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}>0$ gives
 the same value for the tangency portfolio.^[If $\tilde{\mu}_{p,0}=0$ then the portfolio of risky assets and the
 risk-free asset has expected return equal to $r_{f}$. In this case,
-$\mathbf{x}=\mathbf{0}$ and $x_{f}=1$. ] We can utilize this alternative derivation of the tangency portfolio
+$\mathbf{x}=\mathbf{0}$ and $x_{f}=1$. ] You can utilize this alternative derivation of the tangency portfolio
 to find the tangency portfolio subject to short-sales restrictions
-on risky assets. First we solve the short-sales constrained minimization
+on risky assets. First you solve the short-sales constrained minimization
 problem: 
 $$
 \min_{\mathbf{x}}~\sigma_{p,x}^{2} = \mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\textrm{ s.t. }
@@ -1150,8 +1148,8 @@ $$ {#eq-NoShortsTan2}
 $$
 x_{i}  \geq  0,\,i=1,\ldots,N.
 $$ {#eq-NoShortsTan3}
-Here we can use any value for $\tilde{\mu}_{p,0}$ so for convenience
-we use $\tilde{\mu}_{p,0}=1$. This is a QP problem with $\mathbf{D}=2\times\boldsymbol{\Sigma}$
+Here you can use any value for $\tilde{\mu}_{p,0}$ so for convenience
+use $\tilde{\mu}_{p,0}=1$. This is a QP problem with $\mathbf{D}=2\times\boldsymbol{\Sigma}$
 and $\mathbf{d}=(0,\ldots,0)^{\prime}$, one linear equality constraint,
 $\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},$ and $N$ inequality constraints
 $\mathbf{x}\geq\mathbf{0}$. The restriction matrices and vectors
@@ -1175,7 +1173,7 @@ Here,
 \mathbf{A}_{eq}^{\prime}\mathbf{x} & = & (\boldsymbol{\mu}-r_{f}\mathbf{1})^{\prime}\mathbf{x=\tilde{\mu}_{p,x}}=1,\\
 \mathbf{A}_{neq}^{\prime}\mathbf{x} & = & \mathbf{I}_{N}\mathbf{x}=\mathbf{x}\geq0.
 \end{eqnarray*}
-After solving the QP problem for $\mathbf{x}$, we then determine
+After solving the QP problem for $\mathbf{x}$, you then determine
 the short-sales constrained tangency portfolio by normalizing the
 weight vector $\mathbf{x}$ so that its elements sum to one:
 $$
@@ -1184,7 +1182,7 @@ $$
 
 ::: {#exm-compute-efficient-portfolios-not-allowing-short-sales-from-three-asset-example-data-when-there-is-a-risk-free-asset .example name="Compute efficient portfolios not allowing short sales from three asset example data when there is a risk-free asset"}
 
-First, we use `solve.QP()` to find the short sales restricted
+First, I use `solve.QP()` to find the short sales restricted
 tangency portfolio. The restriction matrices for the short sales constrained
 optimization @eq-NoshortsTan1 - @eq-NoShortsTan3 are:
 
@@ -1224,7 +1222,7 @@ in the unconstrained tangency portfolio, is set to zero.
 
 To verify that the derivation of the short sales constrained tangency
 portfolio does not depend on $\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}>0$,
-we repeat the calculations with $\tilde{\mu}_{p,0}=0.5$ instead of
+I repeat the calculations with $\tilde{\mu}_{p,0}=0.5$ instead of
 $\tilde{\mu}_{p,0}=1$:
 
 ```{r}
@@ -1239,7 +1237,7 @@ t.ns = x.ns/sum(x.ns)
 round(t.ns, digits=3)
 ```
 
-You can compute the short sales restricted tangency portfolio using
+I compute the short sales restricted tangency portfolio using
 the **introcompfinr** function `tangency_portfolio()`
 with the optional argument `shorts=FALSE`:
 
@@ -1257,7 +1255,7 @@ tangency portfolio.
 
 The set of efficient portfolios are combinations of the risk-free
 asset and the short sales restricted tangency portfolio. These portfolios
-are illustrated in Figure @fig-NoShorts-Tangency4, created using:
+are illustrated in @fig-NoShorts-Tangency4, created using:
 
 ```{r}
 #| label: fig-NoShorts-Tangency4
@@ -1281,13 +1279,13 @@ text(tan.port$sd_port, tan.port$er_port, labels="Tangency", pos = 2)
 
 ## Application to Vanguard Mutual Funds {#sec-Application-to-Vanguard-Mutual-Funds}
 
-In this section, we revisit the application of mean-variance portfolio
+In this section, I revisit the application of mean-variance portfolio
 theory to the problem of asset allocation among six Vanguard mutual
-funds that was discussed at the end of Chapter @sec-Portfolio-Theory-with-Matrix-Algebra.
-For the sub-sample January, 2010 through December, 2014 it was shown
+funds that was discussed at the end of @sec-Portfolio-Theory-with-Matrix-Algebra.
+For the sub-sample January, 2010 through December, 2014 I showed
 that estimated mean-variance efficient portfolios had short sales
 in many of the Vanguard funds. Since it is not possible to short mutual
-funds, we re-estimate the efficient portfolios with the additional
+funds, I re-estimate the efficient portfolios with the additional
 constraints that all portfolio weights must be positive. The monthly
 returns and annualized GWN model estimates for the Vanguard funds
 are created using:
@@ -1303,7 +1301,7 @@ muhat = 12*colMeans(VanguardRetS[smpl])
 covhat = 12*cov(VanguardRetS[smpl])
 ```
 
-We use the **introcompfinr** portfolio functions to compute unrestricted
+I use the **introcompfinr** portfolio functions to compute unrestricted
 and short-sales restricted estimates of the global minimum variance
 portfolio, the tangency portfolio, and the efficient frontier of risky
 assets:
@@ -1360,7 +1358,7 @@ however, is substantially smaller than the Sharpe ratio of the unrestricted
 portfolio. 
 
 
-Figure @fig-NoShortsVanguardEfficientPortfolios shows the short
+@fig-NoShortsVanguardEfficientPortfolios shows the short
 sales restricted and unrestricted efficient portfolio frontiers, created
 using:
 
@@ -1405,5 +1403,3 @@ To be completed...
 
 To be completed
 
-
-{MartinSchererYollin}  Martin, R.D., Scherer, B., and Yollin, G. (2016). 
