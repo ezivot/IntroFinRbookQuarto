@@ -1,23 +1,23 @@
 # Single Index Model {#sec-Single-Index-Model}
 
-Updated: September 18, 2026
+Updated: December 1, 2026
 
 Copyright © Eric Zivot 2026
 
 
 ## Introduction
 
-To be completed
+The GWN model I have been using to describe assets returns is very simple. The model, however, does not explain what drives asset returns beyond the random arrival of news. In this chapter, I introduce an extension of the GWN model called the *single index model* which provides more information about the economic forces that drive asset returns^[This model is also called the *single factor model* or the *market model*.]. In this model, a part of asset returns are driven by a proxy variable for general market forces. This proxy variable is common to all assets but each asset can have a different exposure to it. 
 
 Notes:
 
 1. For consistency follow the chapter format of the GWN model
 2. Give the model in excess return form - stress the interpretation and linkage later on to the CAPM and general factor models
 
-Outline
+Additional topics
 
-1. Monte Carlo Simulation
-1. Single Index Model and Portfolio Theory
+1. Monte Carlo Simulation and scenario analysis
+2. Single Index Model and Portfolio Theory
     a.  portfolio optimization using SI covariance matrix   
         i.  always pd, reduces number of estimated components in matrix.
         ii.  Compare results with sample covariance matrix - in estimation chapter
@@ -40,8 +40,19 @@ options(digits=3)
 ## Motivation {#sec-si-motivation}
 
 The GWN model for monthly asset returns assumes that returns are jointly
-normally distributed with a constant mean vector and covariance matrix.
-This model captures many of the stylized facts for monthly asset returns.
+normally distributed with a constant mean vector and covariance matrix:
+$$
+\mathrm{R}_t \sim \text{GWN}(\boldsymbol{\mu}, \boldsymbol{\Sigma}).
+$$
+This can be represented as the simple model
+$$
+\mathrm{R}_t = \boldsymbol{\mu} + \boldsymbol{\varepsilon}_t, ~ \boldsymbol{\varepsilon}_t \sim \text{GWN}(\mathbf{0}, \boldsymbol{\Sigma}).
+$$
+where $\boldsymbol{\varepsilon}_t$ represents a vector random news shocks.
+As discussed in @sec-Descriptive-Statistics-for-Financial-Data, the GWN model 
+captures many of the stylized facts for monthly asset returns. However, the model 
+lacks an explanation of the fundamental economic driving forces behind asset returns. 
+For example, the GWN model a
 While the GWN model captures the covariances and correlations between
 different asset returns it does not explain where these covariances
 and correlations come from. The single index model is an extension
@@ -53,7 +64,7 @@ by examining some example monthly returns.
 
 ::: {#exm-monthly-returns-for-single-index-model-examples .example name="Monthly returns for single index model examples"}
 
-For the single index model examples in this chapter, consider the
+For the single index model examples in this chapter, I use the
 monthly adjusted closing prices on four Northwest stocks (with tickers
 in parentheses): Boeing (BA), Nordstrom (JWN), Microsoft (MSFT), Starbucks
 (SBUX). I will also use the monthly adjusted closing prices on the
@@ -64,23 +75,17 @@ package as follows:
 ```{r}
 #| echo: true
 
-baPrices = to.monthly(baDailyPrices, OHLC=FALSE) 
-jwnPrices = to.monthly(jwnDailyPrices, OHLC=FALSE) 
-msftPrices = to.monthly(msftDailyPrices, OHLC=FALSE) 
-sbuxPrices = to.monthly(sbuxDailyPrices, OHLC=FALSE) 
-sp500Prices = to.monthly(sp500DailyPrices, OHLC=FALSE) 
-siPrices = merge(baPrices, jwnPrices, msftPrices, 
-                 sbuxPrices, sp500Prices)
+siPrices = to.monthly(merge(baDailyPrices, jwnDailyPrices, msftDailyPrices, 
+                 sbuxDailyPrices, sp500DailyPrices), OHLC=FALSE)
 ```
 
-The data sample is from January, 1998 through May, 2012 and returns
+The data sample I use is from January, 1998 through May, 2012 and returns
 are simple returns:
 
 ```{r}
 #| echo: true
 
-smpl = "1998-01::2012-05" 
-siPrices = siPrices[smpl] 
+siPrices = siPrices["1998-01::2012-05"] 
 siRetS = na.omit(Return.calculate(siPrices, method="simple")) 
 ```
 
@@ -96,7 +101,7 @@ plot(siPrices, multi.panel=TRUE, yaxis.same=FALSE, main="",
      lwd=2, col="blue")
 ```
 
-Prices are shown in @fig-SIexamplePrices. The time plots of prices show some common movements among the stocks that are similar to movements of the S\&P 500 index . During the dot-com
+Monthly prices are shown in @fig-SIexamplePrices. The time plots of prices show some common movements among the stocks that are similar to movements of the S\&P 500 index . During the dot-com
 boom-bust at the beginning of the sample, except for Starbucks, prices rise during the boom and fall during the bust. For all assets, prices rise during the five year boom period prior to the financial crisis, fall sharply after 2008 during the bust, and then rise afterward.
 
 @fig-SIexampleReturns shows time plots of the monthly
@@ -106,8 +111,8 @@ returns on each stock together with the return on the S\&P 500 index.^[The `plot
 ```{r}
 #| label: fig-SIexampleReturns
 #| echo: false
-#| fig-cap: Monthly returns on four Northwest stocks. The orange line in each panel is
-#|   the monthly return on the stock, and the blue line is the monthly return on the
+#| fig-cap: Monthly returns on four Northwest stocks. The blue line in each panel is
+#|   the monthly return on the stock, and the organe line is the monthly return on the
 #|   S\&P 500 index.
 #| out-width: 80%
 #| fig-asp: 0.75
@@ -120,8 +125,8 @@ plot.obj
 
 @fig-SIexampleReturns shows that the individual stock
 returns are more volatile than the S\&P 500 returns, and that the
-movement in stock returns (orange lines) tends to follow the movements
-in the S\&P 500 returns indicating positive covariances and correlations.
+movement in stock returns (blue lines) tends to follow the movements
+in the S\&P 500 returns (orange lines) indicating positive covariances and correlations.
 
 
 The sample return covariance and correlation matrices are computed
