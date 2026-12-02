@@ -46,21 +46,22 @@ $$
 $$
 This can be represented as the simple model
 $$
-\mathrm{R}_t = \boldsymbol{\mu} + \boldsymbol{\varepsilon}_t, ~ \boldsymbol{\varepsilon}_t \sim \text{GWN}(\mathbf{0}, \boldsymbol{\Sigma}).
+\mathrm{R}_t = \boldsymbol{\mu} + \boldsymbol{\varepsilon}_t, ~ \boldsymbol{\varepsilon}_t \sim \text{GWN}(\mathbf{0}, \boldsymbol{\Sigma}),
 $$
-where $\boldsymbol{\varepsilon}_t$ represents a vector random news shocks.
+where $\boldsymbol{\mu}$ is the expected return vector and $\boldsymbol{\varepsilon}_t$ 
+represents a vector random news shocks. In this model, returns differ from the expected 
+return if the news shocks are non-zero. In the GWN model the news shocks encompass all 
+types of random news shocks, both common to all assets and specific to a given asset. 
+Hence, the GWN model allows for contemporaneous correlation between asset returns because 
+the news shocks can be correlated across assets.
+
 As discussed in @sec-Descriptive-Statistics-for-Financial-Data, the GWN model 
 captures many of the stylized facts for monthly asset returns. However, the model 
-lacks an explanation of the fundamental economic driving forces behind asset returns. 
-For example, the GWN model a
-While the GWN model captures the covariances and correlations between
-different asset returns it does not explain where these covariances
-and correlations come from. The single index model is an extension
-of the GWN model that explains the covariance and correlation structure
-among asset returns as resulting from common exposures to an underlying
-market index. The intuition behind the single index model can be illustrated
-by examining some example monthly returns. 
-
+lacks an explanation of the fundamental economic driving forces behind asset returns beyond generic random news. In this chapter, I introduce an extension of the GWN model called the *single index model*, or SI model for short, 
+which provides more information about the economic forces that drive asset returns. 
+In this model, a part of asset returns are driven by a proxy variable for general market forces. This proxy variable, called the *market index*, is common to all assets but each asset can have a different exposure to it.
+You can think of the market index as capturing economy-wide news that is informative about the overall market environment.
+Good economy-wide news will tend to increase the returns on all assets (a rising tide lifts all boats), and bad economy-wide news will tend to decrease the returns on all assets. An important feature of the SI model is that assets can respond differently to the same market news. Some assets may respond strongly to market news and some may respond weakly. Most assets will see their returns rise with good news but some may see their returns fall. The SI model also includes another source of news shocks that are specific to each asset and that are not explained by the market index. Hence, the SI model distinguishes between common and asset-specific news shocks. The following example illustrates some of the economic intuition behind the SI model.
 
 ::: {#exm-monthly-returns-for-single-index-model-examples .example name="Monthly returns for single index model examples"}
 
@@ -68,8 +69,7 @@ For the single index model examples in this chapter, I use the
 monthly adjusted closing prices on four Northwest stocks (with tickers
 in parentheses): Boeing (BA), Nordstrom (JWN), Microsoft (MSFT), Starbucks
 (SBUX). I will also use the monthly adjusted closing prices on the
-S\&P 500 index as the proxy for the market
-index. These prices are extracted from the **introcompfinr**
+S\&P 500 index as the proxy for the market index. These prices are extracted from the **introcompfinr**
 package as follows:
 
 ```{r}
@@ -104,13 +104,11 @@ plot(siPrices, multi.panel=TRUE, yaxis.same=FALSE, main="",
 Monthly prices are shown in @fig-SIexamplePrices. The time plots of prices show some common movements among the stocks that are similar to movements of the S\&P 500 index . During the dot-com
 boom-bust at the beginning of the sample, except for Starbucks, prices rise during the boom and fall during the bust. For all assets, prices rise during the five year boom period prior to the financial crisis, fall sharply after 2008 during the bust, and then rise afterward.
 
-@fig-SIexampleReturns shows time plots of the monthly
-returns on each stock together with the return on the S\&P 500 index.^[The `plot()` method for **xts** objects creates a plot object. Calling `lines()` adds additional series to the plot. You only want to print the final plot object.]
-
+@fig-SIexampleReturns, created with 
 
 ```{r}
 #| label: fig-SIexampleReturns
-#| echo: false
+#| echo: true
 #| fig-cap: Monthly returns on four Northwest stocks. The blue line in each panel is
 #|   the monthly return on the stock, and the organe line is the monthly return on the
 #|   S\&P 500 index.
@@ -123,6 +121,9 @@ plot.obj = lines(siRetS[, 5], on=1:4, col="orange",lwd=2)
 plot.obj
 ```
 
+shows time plots of the monthly returns on each stock together with the return on 
+the S\&P 500 index.^[The `plot()` method for **xts** objects creates a plot object. 
+Calling `lines()` adds additional series to the plot. You only want to print the final plot object.]
 @fig-SIexampleReturns shows that the individual stock
 returns are more volatile than the S\&P 500 returns, and that the
 movement in stock returns (blue lines) tends to follow the movements
@@ -207,7 +208,7 @@ on each stock increase in a linear way.
 -  Motivate by showing positive correlation between individual asset returns and market index (sp500)
 -  Mostly used for simple returns; but can be used for cc returns for risk analysis.
 
-
+::: {#def-single-index-model .definition name="Single index model"}
 Let $R_{it}$ denote the simple return on asset $i$ over the investment
 horizon between times $t-1$ and $t$. Let $R_{Mt}$ denote the simple
 return on a well diversified market index portfolio, such as the S\&P
@@ -230,6 +231,8 @@ $$ {#eq-SI-SImarketError}
 $$
 \mathrm{cov}(\varepsilon_{it},\varepsilon_{js}) = 0,\,\mathrm{for\,all}\,i\neq j\,\mathrm{and\,all}\,t\,\mathrm{and}\,s.
 $$ {#eq-SI-errorAssets}
+
+:::
 
 
 The SI model @eq-SI-SIreturn - @eq-SI-errorAssets assumes that all individual asset returns, $R_{it},$ are: (1) iid, (2) normally distributed, (3) a linear function of the market index return, $R_{Mt},$
@@ -254,10 +257,9 @@ can be interpreted as the partial derivative
 $$
 \frac{\partial R_{it}}{\partial R_{Mt}}=\frac{\partial}{\partial R_{Mt}}(\beta_{i,0}+\beta_{i,M}R_{Mt}+\varepsilon_{it})=\beta_{i,M}.
 $$
-Then, for small changes in $R_{Mt}$ and
-holding $\varepsilon_{it}$ fixed, I have the approximation
+Then, for small changes in $R_{Mt}$ you have the approximation
 $$
-\frac{\Delta R_{it}}{\Delta R_{Mt}}\approx\beta_{i,M}\Rightarrow\Delta R_{it}\approx\beta_{i,M}\times\Delta R_{Mt},
+\frac{\Delta R_{it}}{\Delta R_{Mt}}\approx\beta_{i,M}\Rightarrow\Delta R_{it}\approx\beta_{i,M}\times\Delta R_{Mt}.
 $$
 Hence, for a given change in the market return $\beta_{i,M}$ determines
 the magnitude of the response of asset $i's$ return. The larger (smaller)
@@ -388,7 +390,7 @@ assets.
 In this sub-section I present and derive the statistical properties
 of returns in the SI model @eq-SI-SIreturn - @eq-SI-errorAssets.
 I will derive two types of statistical properties: unconditional
-and conditional. The unconditional properties are based on unconditional
+and conditional. The unconditional properties are based on the unconditional
 or marginal distribution of returns. The conditional properties are
 based on the distribution of returns conditional on the value of the
 market return.
@@ -421,12 +423,12 @@ $$ {#eq-SI-SIdistribution}
 The derivations of these properties are straightforward and are left as end-of-chapter exercises. 
 
 
-From property @eq-SI-SIvariance, an asset's return variance
+From @eq-SI-SIvariance, an asset's return variance
 is additively decomposed into two independent components:
 $$
 \begin{aligned}
-\mathrm{var}(R_{it}) & = & \sigma_{i}^{2}=\beta_{i,M}^{2}\sigma_{M}^{2}+\sigma_{\varepsilon,i}^{2}\\
-\mathrm{(total\,asset\,}i\,\mathrm{variance} & = & \mathrm{market\,variance}+\mathrm{asset\,specific\,variance)}
+\mathrm{var}(R_{it}) & = & &\beta_{i,M}^{2}\sigma_{M}^{2}& + & ~ \sigma_{\varepsilon,i}^{2}& \\
+\mathrm{(total\,asset\,}i\,\mathrm{variance} & = & & \mathrm{market\,variance}& + & ~ \mathrm{asset\,specific\,variance)}&
 \end{aligned}
 $$ {#eq-SI-varianceDecomposition}
 Here, $\beta_{i,M}^{2}\sigma_{M}^{2}$ is the contribution of the market
@@ -450,23 +452,27 @@ $$ {#eq-SI-oneMinusR2}
 is the proportion of asset $i's$ variance that is explained by the
 variability of the asset specific component $\varepsilon_{it}.$ 
 
--  Sharpe's rule of thumb. A typical stock has $R^{2}=0.30$. That is, 30\% of an asset's variability is explained by the market movements.  -  $R^{2}$ can be interpreted as the fraction of risk that is non-diversifiable, $1-R^{2}$ gives the fraction of risk that is diversifiable. Come back to this point after discussing the SI model and portfolios below. 
--  This is an example of factor risk budgeting 
+::: {.callout-note}
+## Remarks
+1. Sharpe's rule of thumb: a typical stock has $R^{2}=0.30$. That is, 30\% of an asset's variability is explained by the market movements.  
+
+2. $R^{2}$ can be interpreted as the fraction of risk that is non-diversifiable, $1-R^{2}$ gives the fraction of risk that is diversifiable. I will come back to this point after discussing the SI model and portfolios below. 
+
+3. The variance decomposition is an example of *factor risk budgeting*.
+
+:::
 
 
-Properties @eq-SI-SIcovariance and @eq-SI-SIcorrelation
-show how assets are correlated in the SI model. In particular,
+@eq-SI-SIcovariance and @eq-SI-SIcorrelation show how assets are correlated in the SI model:
 
--  $\sigma_{ij}=0$ if $\beta_{i,M}=0$ or $\beta_{j}=0$ or both. Assets $i$ and $j$ are uncorrelated if asset $i$ or asset $j$ or both do not respond to market news.
--  $\sigma_{ij}>0$ if $\beta_{i,M},\beta_{j}>0$ or $\beta_{i,M},\beta_{j}<0$ . Assets $i$ and $j$ are positively correlated if both assets respond to market news in the same direction. 
--  $\sigma_{ij}<0$ if $\beta_{i,M}>0$ and $\beta_{j}<0$ or if $\beta_{i,M}<0$ and $\beta_{j}>0$. Assets $i$ and $j$ are negatively correlated if they respond to market news in opposite directions. 
-
-
-From @eq-SI-SIcorrelation, assets $i$ and $j$ are perfectly
-correlated ($\rho_{ij}=\pm1)$ only if $\sigma_{\varepsilon,i}=\sigma_{\varepsilon,j}=0$.
+-  $\sigma_{ij}=\rho_{ij}=0$ if $\beta_{i,M}=0$ or $\beta_{j,M}=0$ or both. Assets $i$ and $j$ are uncorrelated if asset $i$ or asset $j$ or both do not respond to market news.
+-  $\sigma_{ij}>0$ and $\rho_{ij}>0$ if $\beta_{i,M},\beta_{j,M}>0$ or $\beta_{i,M},\beta_{j,M}<0$ . Assets $i$ and $j$ are positively correlated if both assets respond to market news in the same direction. 
+-  $\sigma_{ij}<0$ and $\rho_{ij}<0$ if $\beta_{i,M}>0$ and $\beta_{j,M}<0$ or if $\beta_{i,M}<0$ and $\beta_{j,M}>0$. Assets $i$ and $j$ are negatively correlated if they respond to market news in opposite directions. 
+-  $\rho_{ij}=\pm 1$ only if $\sigma_{\varepsilon,i}=\sigma_{\varepsilon,j}=0$.
 
 
-Property @eq-SI-SIdistribution shows that the distribution
+
+@eq-SI-SIdistribution shows that the distribution
 of asset returns in the SI model is normal with mean and variance
 given by @eq-SI-SImean and @eq-SI-SIvariance, respectively. 
 
@@ -499,10 +505,11 @@ variance; and (2) asset returns become uncorrelated.
 
 ### SI model and portfolios
 \index{SI model}
-A nice feature of the SI model for asset returns is that it also holds
+A nice feature of the SI model for asset returns is that its structure also holds
 for a portfolio of asset returns. This property follows because asset
-returns are a linear function of the market return. To illustrate,
-consider a two asset portfolio with investment weights $x_{1}$and
+returns are a linear function of the market return. 
+
+To illustrate this important result, consider a two asset portfolio with investment weights $x_{1}$and
 $x_{2}$ where each asset return is explained by the SI model:
 \begin{eqnarray*}
 R_{1t} & = & \beta_{1,0}+\beta_{1,M}R_{Mt}+\varepsilon_{1t},\\
@@ -520,7 +527,10 @@ $$
 where $\beta_{p,0}=x_{1}\beta_{1,0}+x_{2}\beta_{2,0}$, $\beta_{p,M}=x_{1}\beta_{1,M}+x_{2}\beta_{2,M}$,
 and $\varepsilon_{p,t}=x_{1}\varepsilon_{1t}+x_{2}\varepsilon_{2t}$. 
 
-This result easily extends to portfolios with $N$ assets. Let $R_{it} = \beta_{i,0}+\beta_{i,M}R_{Mt}+\varepsilon_{it}$ for $i=1,\ldots,N$, and let $R_{p,t}=\sum_{i=1}^Nx_{i}R_{it}$. Then
+This result easily extends to portfolios with $N$ assets as summarized in the following proposition. 
+
+::: {#prp-SI-SIportfolio .proposition name="SI model and portfolios" }
+Let $R_{it} = \beta_{i,0}+\beta_{i,M}R_{Mt}+\varepsilon_{it}$ for $i=1,\ldots,N$, and let $R_{p,t}=\sum_{i=1}^Nx_{i}R_{it}$. Then
 
 $$
 R_{p,t} = \beta_{p,0}+\beta_{p,M}R_{Mt}+\varepsilon_{p,t} 
@@ -528,11 +538,12 @@ $$ {#eq-SI-SIportfolio}
 where 
 $$
 \begin{aligned}
-\beta_{p,0} &=x_{1}\beta_{1,0}+ \cdots +x_{N}\beta_{N,0} \\
-\beta_{p,M} &= x_{1}\beta_{1,M}+ \cdots +x_{N}\beta_{N,M}
+\beta_{p,0} &=x_{1}\beta_{1,0}+ \cdots +x_{N}\beta_{N,0}, \\
+\beta_{p,M} &= x_{1}\beta_{1,M}+ \cdots +x_{N}\beta_{N,M}, \\
+\varepsilon_{p,t} &= x_{1}\varepsilon_{1t}+ \cdots +x_{N}\varepsilon_{Nt}. 
 \end{aligned}
 $$
-
+:::
 
 #### SI model and large portfolios
 
@@ -546,27 +557,39 @@ R_{p,t} & =\sum_{i=1}^{N}x_{i}R_{it}\\
  & =\sum_{i=1}^{N}x_{i}\left(\beta_{i,0}+\beta_{i,M}R_{Mt}+\varepsilon_{it}\right)\\
  & =\sum_{i=1}^{N}x_{i}\beta_{i,0}+\left(\sum_{i=1}^{N}x_{i}\beta_{i,M}\right)R_{Mt}+\sum_{i=1}^{N}x_{i}\varepsilon_{it}\\
  & =\frac{1}{N}\sum_{i=1}^{N}\beta_{i,0}+\left(\frac{1}{N}\sum_{i=1}^{N}\beta_{i,M}\right)R_{Mt}+\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}\\
- & =\bar{\beta_{0}}+\bar{\beta}R_{Mt}+\bar{\varepsilon}_{t},
+ & =\bar{\beta}_{0}+\bar{\beta}_{M}R_{Mt}+\bar{\varepsilon}_{t},
 \end{aligned}
 $$
-where $\bar{\beta}_{i,0}=\frac{1}{N}\sum_{i=1}^{N}\beta_{i,0}$, $\bar{\beta}_{i,M}=\frac{1}{N}\sum_{i=1}^{N}\beta_{i,M}$
+where $\bar{\beta}_{0}=\frac{1}{N}\sum_{i=1}^{N}\beta_{i,0}$, $\bar{\beta}_{M}=\frac{1}{N}\sum_{i=1}^{N}\beta_{i,M}$
 and $\bar{\varepsilon}_{t}=\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}$.
 Now, 
 $$
-\mathrm{var}(\bar{\varepsilon}_{t})=\mathrm{var}\left(\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}\right)=\frac{1}{N^{2}}\sum_{i=1}^{N}\mathrm{var}(\varepsilon_{it})=\frac{1}{N}\left(\frac{1}{N}\sum_{i=1}^{N}\sigma_{\varepsilon,i}^{2}\right)=\frac{1}{N}\bar{\sigma}^{2}
+E[ \bar{\varepsilon}_{t}]=E\left[\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}\right]=\frac{1}{N}\sum_{i=1}^{N}E[\varepsilon_{it}]=0
 $$
-where $\bar{\sigma}^{2}=\frac{1}{N}\sum_{i=1}^{N}\sigma_{\varepsilon,i}^{2}$
-is the average of the asset specific variances. For large $N$, $\frac{1}{N}\bar{\sigma}^{2}\approx0$
-and you have the Law of Large Numbers result
+and 
+$$
+\mathrm{var}(\bar{\varepsilon}_{t})=\mathrm{var}\left(\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}\right)=\frac{1}{N^{2}}\sum_{i=1}^{N}\mathrm{var}(\varepsilon_{it})=\frac{1}{N}\left(\frac{1}{N}\sum_{i=1}^{N}\sigma_{\varepsilon,i}^{2}\right)=\frac{1}{N}\bar{\sigma}_{\varepsilon}^{2}
+$$
+where $\bar{\sigma}_{\varepsilon}^{2}=\frac{1}{N}\sum_{i=1}^{N}\sigma_{\varepsilon,i}^{2}$
+is the average of the asset specific variances. For large $N$, $\frac{1}{N}\bar{\sigma}_{\varepsilon}^{2}\approx0$
+and you have the Law of Large Numbers result:
 $$
 \bar{\varepsilon}_{t}=\frac{1}{N}\sum_{i=1}^{N}\varepsilon_{it}\approx E[\varepsilon_{it}]=0.
 $$
-As a result, in a large equally weighted portfolio you have the following:
 
--  $R_{p,t}\approx\bar{\beta}_{i,0}+\bar{\beta}_{i,M}R_{Mt}:$ all non-market asset-specific risk is diversified away and only market risk remains.
--  $\mathrm{var}(R_{p,t})=\bar{\beta}^{2}\mathrm{var}(R_{Mt})\Rightarrow\mathrm{SD}(R_{p,t})=|\bar{\beta}|\times\mathrm{SD}(R_{Mt}):$ portfolio volatility is proportional to market volatility where the factor of proportionality is the absolute value of portfolio beta.
--  $R^{2}\approx1:$ Approximately 100\% of portfolio variance is due to market variance.
--  $\bar{\beta}\approx1$. A large equally weighted portfolio resembles the market portfolio (e.g., as proxied by the S\&P 500 index) and so the beta of a well diversified portfolio will be close to the beta of the market portfolio which is one by definition.^[The S\&P 500 index is a value weighted index and so is not equal to an equally weighted portfolio of the stocks in the S\&P 500 index. However, since most stocks in the S\&P 500 index have large market capitalizations the values weights are not too different from equal weights.]
+The following proposition summarizes the results for a large equally weighted portfolio of $N$ assets whose returns are described by the SI model.
+
+::: {#prp-SI-SIlargePortfolio .proposition name="SI model and large portfolios" }
+Suppose the SI model describes all assets in a large equally weighted portfolio. Then following results hold for the portfolio return $R_{p,t}$:
+
+1. $R_{p,t}\approx\bar{\beta}_{i,0}+\bar{\beta}_{i,M}R_{Mt}:$ all non-market asset-specific risk is diversified away and only market risk remains. $R_{p,t}$ very closely follows the market return $R_{Mt}$.
+
+2. $\mathrm{var}(R_{p,t})=\bar{\beta}^{2}\mathrm{var}(R_{Mt})\Rightarrow\sigma_{p}=|\bar{\beta}|\times\sigma_{M}:$ portfolio volatility is proportional to market volatility where the factor of proportionality is the absolute value of portfolio beta.
+
+3. $R^{2}\approx1:$ Approximately 100\% of portfolio variance is due to market variance. All of the risk of the portfolio is market risk.
+
+4. $\bar{\beta}\approx1$. A large equally weighted portfolio resembles the market portfolio (e.g., as proxied by the S\&P 500 index) and so the beta of a well diversified portfolio will be close to the beta of the market portfolio which is one by definition.^[The S\&P 500 index is a value weighted index and so is not equal to an equally weighted portfolio of the stocks in the S\&P 500 index. However, since most stocks in the S\&P 500 index have large market capitalizations the values weights are not too different from equal weights.]
+:::
 
 
 These results help us to understand the type of risk that gets diversified
@@ -696,6 +719,8 @@ and so
 $$
 \boldsymbol{\Sigma}=\sigma_{M}^{2}\boldsymbol{\beta}_{M} \boldsymbol{\beta}_{M}^{\prime}+\mathbf{D}.
 $$
+\hfill{}$\blacksquare$
+:::
 
 The matrix form of the SI model @eq-SI-SImatrixMean - @eq-SI-SImatrixDistribution
 is useful for portfolio analysis. For example, consider a portfolio
@@ -709,8 +734,7 @@ R_{p,t} & = & \mathbf{x}^{\prime}(\boldsymbol{\beta}_{0}+\boldsymbol{\beta}_{M} 
 \end{eqnarray*}
 where $\beta_{p,0}=\mathbf{x}^{\prime}\boldsymbol{\beta}_{0}$, $\beta_{p}=\mathbf{x}^{\prime}\boldsymbol{\beta}_{M}$
 and $\varepsilon_{p,t}=\mathbf{x}^{\prime}\boldsymbol{\varepsilon}_{t}$.
-\hfill{}$\blacksquare$
-:::
+
 
 ## Single index model portfolio theory {#sec-si-model-portfolio}
 
