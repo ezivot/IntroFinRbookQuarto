@@ -316,7 +316,7 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: November 30, 2026</p>
+<p>Updated: December 1, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
 <p>The portfolio theory I described in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> and <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> assumed that investors can freely short sell all assets. In many situation, however, investors may not be allowed to short sell some or all assets and/or there may be restrictions on when short sales may occur. In particular, certain types of assets (e.g., mutual funds) cannot be sold short. This has implications for asset allocation in individual retirement accounts. Some institutions, such as pension funds, are prevented from directly short selling assets. Government regulations may prevent certain assets from being sold short, or prevent short sales from occurring at certain times. For example, during the 2008 financial crisis the Securities and Exchange Commission temporarily blocked the short sale of financial stocks. Because of these practical limitations on short sales, it is important to be able to incorporate short sales restrictions into mean-variance portfolio theory in practice and in this chapter I describe how to do it.</p>
 <p>This chapter is organized as follows. In <a href="#sec-Portfolio-Theory-with"><span>Section&nbsp;12.2</span></a> I describe the impact of short sales constraints, on the investment in risky assets, on efficient portfolios in the simplified two risky asset setting presented in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>. In <a href="#sec-Portfolio-Theory-with-1"><span>Section&nbsp;12.3</span></a> I discuss the computation of mean-variance efficient portfolios when there are short sales constraints in the general case of <span class="math inline">\(N\)</span> risky assets, as described in <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a>, using quadratic programming. In <a href="#sec-Application-to-Vanguard-Mutual-Funds"><span>Section&nbsp;12.5</span></a> I give a real-world application of the theory to asset allocation among Vanguard mutual funds.</p>
@@ -727,7 +727,16 @@ m_{i} &amp; \geq0\text{ }(i=1,\ldots,N).\nonumber
 x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 \end{aligned}
 \tag{12.3}\]</span></span> Here there are two equality constraints, <span class="math inline">\(\mathbf{x}^{\prime}\boldsymbol{\mu}=\mu_{p}^{0}\)</span> and <span class="math inline">\(\mathbf{x}^{\prime}\mathbf{1}=1\)</span>, and <span class="math inline">\(N\)</span> inequality constraints, <span class="math inline">\(x_{i}\geq0\text{ }(i=1,\ldots,N)\)</span></p>
-<p>Remarks:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remarks:
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ol type="1">
 <li>The optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>, unfortunately, cannot be analytically solved using the method of Lagrange multipliers due to the inequality constraints. They must be solved numerically using an optimization algorithm. Fortunately, the optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> are special cases of a more general <em>quadratic programming</em> problem for which there is a specialized optimization algorithm that is fast and efficient and available in R in the package <strong>quadprog</strong>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
 <li>There may not be a feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a>. That is, there may not exist a no-short sale portfolio <span class="math inline">\(\mathbf{x}\)</span> that reaches the target return <span class="math inline">\(\mu_{p}^{0}.\)</span> For example, in <a href="#fig-NoShortsRandomPortfolios">Figure&nbsp;<span>12.7</span></a> there is no efficient portfolio that has target expected return higher than the expected return on Microsoft. In general, with <span class="math inline">\(N\)</span> assets there is no feasible solution to <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for target expected returns higher than the maximum expected return among the <span class="math inline">\(N\)</span> assets. If you try to solve <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> for an infeasible target expected return, the numerical optimizer will return an error message that indicates no solution is found.</li>
@@ -736,19 +745,21 @@ x_{i} &amp; \geq0\text{ }(i=1,\ldots,N).
 </li>
 <li>The entire frontier of minimum variance portfolios without short sales can no longer be constructed from any two frontier portfolios. It has to be computed by brute force for each portfolio solving <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> with target expected return <span class="math inline">\(\mu_{p}^{0}\)</span> above the expected return on the the global minimum variance portfolio that solves <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and below the target return equal to the maximum expected return among the <span class="math inline">\(N\)</span> assets.</li>
 </ol>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-Quadradic-programming" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-Quadradic-programming"><span class="header-section-number">12.4</span> Quadratic Programming Problems</h2>
 <p> In this Section, I show that the inequality constrained portfolio optimization problems <a href="#eq-NoShortsGlobalMin">Equation&nbsp;<span>12.2</span></a> and <a href="#eq-NoShortsTargetReturn">Equation&nbsp;<span>12.3</span></a> are special cases of more general quadratic programming problems and I show how to use the function <code>solve.QP()</code> from the R package <strong>quadprog</strong> to numerically solve these problems.</p>
-<p><em>Quadratic programming</em> (QP) problems are of the form: <span id="eq-NoShortsQPobjective"><span class="math display">\[
+<p>::: {#def-quadratic-programming name = “Quadratic programming problem”} <em>Quadratic programming</em> (QP) problems are of the form: <span id="eq-NoShortsQPobjective"><span class="math display">\[
 \min_{\mathbf{x}} ~ \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Dx}-\mathbf{d}^{\prime}\mathbf{x}, ~ \text{s.t. }
 \tag{12.4}\]</span></span> <span id="eq-NoShortsQPequality"><span class="math display">\[
 \mathbf{A}_{eq}^{\prime}\mathbf{x}  \geq\mathbf{b}_{eq}\text{ for }l\text{ equality constraints,}
 \tag{12.5}\]</span></span> <span id="eq-NoShortsQPinequality"><span class="math display">\[
 \mathbf{A}_{neq}^{\prime}\mathbf{x} =\mathbf{b}_{neq}\text{ for }m\text{ inequality constraints},
 \tag{12.6}\]</span></span></p>
-<p>where <span class="math inline">\(\mathbf{D}\)</span> is an <span class="math inline">\(N\times N\)</span> matrix, <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{d}\)</span> are <span class="math inline">\(N\times1\)</span> vectors, <span class="math inline">\(\mathbf{A}_{neq}^{\prime}\)</span> is an <span class="math inline">\(m\times N\)</span> matrix, <span class="math inline">\(\mathbf{b}_{neq}\)</span> is an <span class="math inline">\(m\times1\)</span> vector, <span class="math inline">\(\mathbf{A}_{eq}^{\prime}\)</span> is an <span class="math inline">\(l\times N\)</span> matrix, and <span class="math inline">\(\mathbf{b}_{eq}\)</span> is an <span class="math inline">\(l\times1\)</span> vector.</p>
+<p>where <span class="math inline">\(\mathbf{D}\)</span> is an <span class="math inline">\(N\times N\)</span> matrix, <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{d}\)</span> are <span class="math inline">\(N\times1\)</span> vectors, <span class="math inline">\(\mathbf{A}_{neq}^{\prime}\)</span> is an <span class="math inline">\(m\times N\)</span> matrix, <span class="math inline">\(\mathbf{b}_{neq}\)</span> is an <span class="math inline">\(m\times1\)</span> vector, <span class="math inline">\(\mathbf{A}_{eq}^{\prime}\)</span> is an <span class="math inline">\(l\times N\)</span> matrix, and <span class="math inline">\(\mathbf{b}_{eq}\)</span> is an <span class="math inline">\(l\times1\)</span> vector. :::</p>
 <p>The <code>solve.QP()</code> function from the R package <strong>quadprog</strong> can be used to solve QP functions of the form <a href="#eq-NoShortsQPobjective">Equation&nbsp;<span>12.4</span></a> - <a href="#eq-NoShortsQPinequality">Equation&nbsp;<span>12.6</span></a>. The function <code>solve.QP()</code> takes as input the matrices and vectors <span class="math inline">\(\mathbf{D}\)</span>, <span class="math inline">\(\mathbf{d}\)</span>, <span class="math inline">\(\mathbf{A}_{eq}\)</span>, <span class="math inline">\(\mathbf{b}_{eq},\)</span> <span class="math inline">\(\mathbf{A}_{neq}\)</span> and <span class="math inline">\(\mathbf{b}_{neq}\)</span>:</p>
 <div class="cell">
 <details open="">

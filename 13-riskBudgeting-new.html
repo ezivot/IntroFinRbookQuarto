@@ -307,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header>
 
-<p>Updated: November 30, 2026</p>
+<p>Updated: December 1, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
 <p>The idea of portfolio risk budgeting is to decompose a measure of portfolio risk into risk contributions from the individual assets in the portfolio. In this way, an investor can see which assets are most responsible for portfolio risk and can then make informed decisions, if necessary, about re-balancing the portfolio to alter the risk. Portfolio risk budgeting reports, which summarize asset contributions to portfolio risk, are becoming standard in industry practice. In addition, it has become popular to consider portfolio construction using risk budgeting to create so-called “risk-parity” portfolios. In risk-parity portfolios, portfolio weights are constructed so that that each asset has equal risk contributions to portfolio risk.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p>I first motivate risk budgeting using the portfolio return variance and standard deviation as measures of portfolio risk. I then show how Euler’s theorem can be used to do risk budgeting for portfolio risk measures that are homogeneous of degree one in the portfolio weights. Such risk measures include portfolio return standard deviation (volatility) and Value-at-Risk for general return distributions.</p>
@@ -445,32 +445,32 @@ f(\mathbf{x})=\mathbf{x}^{\prime}\frac{\partial f(\mathbf{x})}{\partial\mathbf{x
 <h3 data-number="13.2.3" class="anchored" data-anchor-id="risk-decomposition-using-eulers-theorem"><span class="header-section-number">13.2.3</span> Risk decomposition using Euler’s theorem</h3>
 <p></p>
 <div id="prp-additive-risk-decomposition-for-homogenous-of-degree-one-portfolio-risk-measures" class="proposition theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 13.2 (Additive risk decomposition for homogenous of degree one portfolio risk measures) </strong></span>Let <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> denote a portfolio risk measure that is a homogenous function of degree one in the portfolio weight vector <span class="math inline">\(\mathbf{x}\)</span>. For example, <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})=\sigma_{p}(\mathbf{x})\)</span> or <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})=\mathrm{VaR}_{p,\alpha}(\mathbf{x}).\)</span> Then, Euler’s theorem gives the additive risk decomposition <span class="math display">\[
+<p><span class="theorem-title"><strong>Proposition 13.2 (Additive risk decomposition for homogenous of degree one portfolio risk measures) </strong></span>Let <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> denote a portfolio risk measure that is a homogenous function of degree one in the portfolio weight vector <span class="math inline">\(\mathbf{x}\)</span>. For example, <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})=\sigma_{p}(\mathbf{x})\)</span> or <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})=\mathrm{VaR}_{p,\alpha}(\mathbf{x}).\)</span> Then, Euler’s theorem gives the additive risk decomposition <span id="eq-RiskBudgetRiskDecomposition"><span class="math display">\[
 \begin{aligned}
 \mathrm{RM}_{p}(\mathbf{x}) &amp; =  x_{1}\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{N}\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{N}}\\
 &amp; = \sum_{i=1}^{N}x_{i}\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{i}} \\
 &amp; = \mathbf{x}^{\prime}\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial\mathbf{x}}.
 \end{aligned}
-\]</span></p>
-</div>
-<p>The partial derivatives in <span class="quarto-unresolved-ref">?eq-RiskBudgetRiskDecomposition</span> are called asset <em>marginal contributions to risk</em> (MCRs): <span id="eq-RiskBudgetMCR"><span class="math display">\[
-\mathrm{MCR}_{i}^{RM} =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{i}}=\text{ marginal contribution of asset } i
 \tag{13.1}\]</span></span></p>
+</div>
+<p>The partial derivatives in <a href="#eq-RiskBudgetRiskDecomposition">Equation&nbsp;<span>13.1</span></a> are called asset <em>marginal contributions to risk</em> (MCRs): <span id="eq-RiskBudgetMCR"><span class="math display">\[
+\mathrm{MCR}_{i}^{RM} =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{i}}=\text{ marginal contribution of asset } i
+\tag{13.2}\]</span></span></p>
 <p>The asset <em>contributions to risk</em> (CRs) are defined as the weighted marginal contributions: <span id="eq-RiskBudgetCR"><span class="math display">\[
 \mathrm{CR}_{i}^{RM} =x_{i}\cdot\mathrm{MCR}_{i}^{RM}=\text{ contribution of asset } i
-\tag{13.2}\]</span></span> Then I can re-express the decomposition <span class="quarto-unresolved-ref">?eq-RiskBudgetRiskDecomposition</span> as <span id="eq-RiskBudgetRiskDecomposition2"><span class="math display">\[
+\tag{13.3}\]</span></span> Then I can re-express the decomposition <a href="#eq-RiskBudgetRiskDecomposition">Equation&nbsp;<span>13.1</span></a> as <span id="eq-RiskBudgetRiskDecomposition2"><span class="math display">\[
 \begin{aligned}
 \mathrm{RM}_{p}(\mathbf{x}) &amp; = x_{1}\cdot\mathrm{MCR}_{1}^{RM}+x_{2}\cdot\mathrm{MCR}_{2}^{RM}+\cdots+x_{N}\cdot\mathrm{MCR}_{N}^{RM}\\
 &amp; =  \mathrm{CR}_{1}^{RM}+\mathrm{CR}_{2}^{RM}+\cdots+\mathrm{CR}_{N}^{RM}\nonumber
 \end{aligned}
-\tag{13.3}\]</span></span> If I divide both sides of <a href="#eq-RiskBudgetRiskDecomposition2">Equation&nbsp;<span>13.3</span></a> by <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> I get the asset <em>percent contributions to risk</em> (PCRs) <span class="math display">\[
+\tag{13.4}\]</span></span> If I divide both sides of <a href="#eq-RiskBudgetRiskDecomposition2">Equation&nbsp;<span>13.4</span></a> by <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> I get the asset <em>percent contributions to risk</em> (PCRs) <span class="math display">\[
 \begin{aligned}
 1 &amp; = \frac{\mathrm{CR}_{1}^{RM}}{\mathrm{RM}_{p}(\mathbf{x})}+\frac{\mathrm{CR}_{2}^{RM}}{\mathrm{RM}_{p}(\mathbf{x})}+\cdots+\frac{\mathrm{CR}_{N}^{RM}}{\mathrm{RM}_{p}(\mathbf{x})}\\
 &amp; = \mathrm{PCR}_{1}^{RM}+\mathrm{PCR}_{2}^{RM}+\cdots+\mathrm{PCR}_{N}^{RM}
 \end{aligned}
 \]</span> where <span id="eq-RiskBudgetPCR"><span class="math display">\[
 \mathrm{PCR}_{i}^{RM} =\frac{\mathrm{CR}_{i}^{RM}}{\mathrm{RM}_{p}(\mathbf{x})}=\text{ percent contribution of asset } i
-\tag{13.4}\]</span></span> By construction the asset PCRs sum to one.</p>
+\tag{13.5}\]</span></span> By construction the asset PCRs sum to one.</p>
 <section id="risk-decomposition-using-sigma_pmathbfx" class="level4" data-number="13.2.3.1">
 <h4 data-number="13.2.3.1" class="anchored" data-anchor-id="risk-decomposition-using-sigma_pmathbfx"><span class="header-section-number">13.2.3.1</span> Risk decomposition using <span class="math inline">\(\sigma_{p}(\mathbf{x})\)</span></h4>
 <p>Let <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})=\sigma_{p}(\mathbf{x})=(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2}\)</span>. Because <span class="math inline">\(\sigma_{p}(\mathbf{x})\)</span> is homogenous of degree 1 in <span class="math inline">\(\mathbf{x},\)</span> by Euler’s theorem <span id="eq-RiskBudgetVolDecomposition"><span class="math display">\[
@@ -478,18 +478,18 @@ f(\mathbf{x})=\mathbf{x}^{\prime}\frac{\partial f(\mathbf{x})}{\partial\mathbf{x
 \sigma_{p}(\mathbf{x}) &amp;= x_{1}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{n}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{n}}\\
 &amp;=\mathbf{x}^{\prime}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial\mathbf{x}}.
 \end{aligned}
-\tag{13.5}\]</span></span> Now, <span id="eq-RiskBudgeVolMCRvector"><span class="math display">\[
+\tag{13.6}\]</span></span> Now, <span id="eq-RiskBudgeVolMCRvector"><span class="math display">\[
 \begin{aligned}
 \frac{\partial\sigma_{p}(\mathbf{x})}{\partial\mathbf{x}} &amp; =  \frac{\partial(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2}}{\partial\mathbf{x}}=\frac{1}{2}(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{-1/2}2\boldsymbol{\Sigma} \mathbf{x}\nonumber \\
 &amp; = \frac{\boldsymbol{\Sigma} \mathbf{x}}{(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2}}=\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})}.
 \end{aligned}
-\tag{13.6}\]</span></span> Then, <span id="eq-RiskBudgetVolMCR"><span class="math display">\[
+\tag{13.7}\]</span></span> Then, <span id="eq-RiskBudgetVolMCR"><span class="math display">\[
 \frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{i}}=\mathrm{MCR}_{i}^{\sigma}=\text{i-th row of }\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})}=\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x})},
-\tag{13.7}\]</span></span> and <span id="eq-RiskBudgetVolCR"><span class="math display">\[
+\tag{13.8}\]</span></span> and <span id="eq-RiskBudgetVolCR"><span class="math display">\[
 \mathrm{CR}_{i}^{\sigma}  =  x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x})},
-\tag{13.8}\]</span></span> <span id="eq-RiskBudgetVolPCR"><span class="math display">\[
+\tag{13.9}\]</span></span> <span id="eq-RiskBudgetVolPCR"><span class="math display">\[
 \mathrm{PCR}_{i}^{\sigma}  = x_{i}\times\frac{\left(\Sigma \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x})}.
-\tag{13.9}\]</span></span> Notice that: <span class="math display">\[
+\tag{13.10}\]</span></span> Notice that: <span class="math display">\[
 \sigma_{p}(\mathbf{x})=\mathbf{x}^{\prime}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial\mathbf{x}}=\mathbf{x}^{\prime}\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})}=\frac{\sigma_{p}^{2}(\mathbf{x})}{\sigma_{p}(\mathbf{x})}=\sigma_{p}(\mathbf{x}).
 \]</span></p>
 <div id="exm-two-asset-example" class="example theorem example">
@@ -531,29 +531,29 @@ x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}
 \mathrm{VaR}_{p,\alpha}(\mathbf{x})&amp;=x_{1}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{n}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{n}}\\
 &amp;=\mathbf{x}^{\prime}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial\mathbf{x}}.
 \end{aligned}
-\tag{13.10}\]</span></span> Now, <span class="math display">\[\begin{align*}
+\tag{13.11}\]</span></span> Now, <span class="math display">\[\begin{align*}
 \mathrm{VaR}_{\alpha}(\mathbf{x}) &amp; =W_{0}\times q_{\alpha}^{R_{p}}(\mathbf{x})=W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\\
 &amp; =W_{0}\times\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right), \\
 \frac{\partial\mathrm{VaR}_{\alpha}(\mathbf{x})}{\partial\mathbf{x}} &amp; =W_{0}\times\frac{\partial}{\partial\mathbf{x}}\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right)\\
 &amp; =W_{0}\times\left(\boldsymbol{\mu}+\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right).
 \end{align*}\]</span> Then <span id="eq-RiskBudgetVaRMCR"><span class="math display">\[
 \mathrm{MCR}_{i}^{\mathrm{VaR}} =W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
-\tag{13.11}\]</span></span> <span id="eq-RiskBudgetVaRCR"><span class="math display">\[
+\tag{13.12}\]</span></span> <span id="eq-RiskBudgetVaRCR"><span class="math display">\[
 \mathrm{CR}_{i}^{\mathrm{VaR}} =x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
-\tag{13.12}\]</span></span> <span id="eq-RiskBudgetVaRPCR"><span class="math display">\[
+\tag{13.13}\]</span></span> <span id="eq-RiskBudgetVaRPCR"><span class="math display">\[
 \mathrm{PCR}_{i}^{\mathrm{VaR}}  =x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)/\left(W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\right).
-\tag{13.13}\]</span></span></p>
+\tag{13.14}\]</span></span></p>
 <p>It is often common practice to set <span class="math inline">\(\boldsymbol{\mu}=\mathbf{0}\)</span> when computing <span class="math inline">\(\mathrm{VaR}_{p,\alpha}(\mathbf{x})\)</span> especially for short time horizons such as a day. In this case, <span class="math display">\[\begin{eqnarray*}
 \mathrm{MCR}_{i}^{\mathrm{VaR}} &amp; = &amp; W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{MCR}_{i}^{\sigma},\\
 \mathrm{CR}_{i}^{\mathrm{VaR}} &amp; = &amp; x_{i}\times W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{CR}_{i}^{\sigma},\\
 \mathrm{PCR}_{i}^{\mathrm{VaR}} &amp; = &amp; x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x)}}=\mathrm{PCR}_{i}^{\sigma},
 \end{eqnarray*}\]</span></p>
-<p>and you see that the portfolio normal VaR risk decompositions above give the same information as the portfolio volatility risk decompositions <a href="#eq-RiskBudgetVolMCR">Equation&nbsp;<span>13.7</span></a> - <a href="#eq-RiskBudgetVolPCR">Equation&nbsp;<span>13.9</span></a>.</p>
+<p>and you see that the portfolio normal VaR risk decompositions above give the same information as the portfolio volatility risk decompositions <a href="#eq-RiskBudgetVolMCR">Equation&nbsp;<span>13.8</span></a> - <a href="#eq-RiskBudgetVolPCR">Equation&nbsp;<span>13.10</span></a>.</p>
 </section>
 </section>
 <section id="interpreting-marginal-contributions-to-risk" class="level3" data-number="13.2.4">
 <h3 data-number="13.2.4" class="anchored" data-anchor-id="interpreting-marginal-contributions-to-risk"><span class="header-section-number">13.2.4</span> Interpreting marginal contributions to risk</h3>
-<p>The risk decomposition <span class="quarto-unresolved-ref">?eq-RiskBudgetRiskDecomposition</span> shows that any risk measure that is homogenous of degree one in the portfolio weights can be additively decomposed into a portfolio weighted average of marginal contributions to risk. The marginal contributions to risk <a href="#eq-RiskBudgetMCR">Equation&nbsp;<span>13.1</span></a> are the partial derivatives of the risk meausre <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> with respect to the portfolio weights, and so one may think that they can be interpreted as the change in the risk measure associated with a one unit change in a portfolio weight holding the other portfolio weights fixed: <span class="math display">\[
+<p>The risk decomposition <a href="#eq-RiskBudgetRiskDecomposition">Equation&nbsp;<span>13.1</span></a> shows that any risk measure that is homogenous of degree one in the portfolio weights can be additively decomposed into a portfolio weighted average of marginal contributions to risk. The marginal contributions to risk <a href="#eq-RiskBudgetMCR">Equation&nbsp;<span>13.2</span></a> are the partial derivatives of the risk meausre <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span> with respect to the portfolio weights, and so one may think that they can be interpreted as the change in the risk measure associated with a one unit change in a portfolio weight holding the other portfolio weights fixed: <span class="math display">\[
 \mathrm{MCR}_{i}^{\sigma}=\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{i}}\approx\frac{\Delta\sigma_{p}}{\Delta x_{i}}\Rightarrow\Delta\sigma_{p}\approx\mathrm{MCR}_{i}^{\sigma}\cdot\Delta x_{i}.
 \]</span> If the portfolio weights were unconstrained this would be the correct interpretation. However, the portfolio weights are constrained to sum to one, <span class="math inline">\(\sum_{i=1}^{N}x_{i}=1\)</span>, so the increase in one weight implies an offsetting decrease in the other weights. Hence, the formula <span class="math inline">\(\Delta\sigma_{p}\approx\mathrm{MCR}_{i}^{\sigma}\cdot\Delta x_{i}\)</span> ignores this re-allocation effect.</p>
 <p>To properly interpret the marginal contributions to risk, consider the total derivative of <span class="math inline">\(\mathrm{RM}_{p}(\mathbf{x})\)</span>: <span id="eq-RiskBudgetTotalDerivative"><span class="math display">\[
@@ -561,9 +561,9 @@ x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}
 d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{1}}dx_{1}+\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{2}}dx_{2}+\cdots+\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\partial x_{N}}dx_{N}\\
 &amp; =\mathrm{MCR}_{1}^{RM}dx_{1}+\mathrm{MCR}_{2}^{RM}dx_{2}+\cdots+\mathrm{MCR}_{N}^{RM}dx_{N}.\nonumber
 \end{aligned}
-\tag{13.14}\]</span></span> First, consider a small change in <span class="math inline">\(x_{i}\)</span> offset by an equal change in <span class="math inline">\(x_{j},\)</span> <span class="math inline">\(\Delta x_{i}=-\Delta x_{j}\)</span>. That is, the small increase in allocation to asset <span class="math inline">\(i\)</span> is matched by a corresponding decrease in allocation to asset <span class="math inline">\(j\)</span>. From <a href="#eq-RiskBudgetTotalDerivative">Equation&nbsp;<span>13.14</span></a>, the approximate change in the portfolio risk measure is <span id="eq-RiskBudgetChangeInRisk"><span class="math display">\[
+\tag{13.15}\]</span></span> First, consider a small change in <span class="math inline">\(x_{i}\)</span> offset by an equal change in <span class="math inline">\(x_{j},\)</span> <span class="math inline">\(\Delta x_{i}=-\Delta x_{j}\)</span>. That is, the small increase in allocation to asset <span class="math inline">\(i\)</span> is matched by a corresponding decrease in allocation to asset <span class="math inline">\(j\)</span>. From <a href="#eq-RiskBudgetTotalDerivative">Equation&nbsp;<span>13.15</span></a>, the approximate change in the portfolio risk measure is <span id="eq-RiskBudgetChangeInRisk"><span class="math display">\[
 \Delta\mathrm{RM}_{p}(\mathbf{x})\approx\left(\mathrm{MCR}_{i}^{RM}-\mathrm{MCR}_{j}^{RM}\right)\Delta x_{i}.
-\tag{13.15}\]</span></span></p>
+\tag{13.16}\]</span></span></p>
 <p>When rebalancing a portfolio, the reallocation does not have to be limited to two assets. Suppose, for example, the reallocation is spread across all of the other assets <span class="math inline">\(j\neq i\)</span> so that <span class="math display">\[
 \Delta x_{j}=-\alpha_{j}\Delta x_{i}\text{  s.t. }\sum_{j\neq i}\alpha_{j}=1.
 \]</span> Then <span class="math display">\[
@@ -573,10 +573,10 @@ d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\
 \Delta\mathrm{RM}(\mathbf{x}) &amp; \approx\mathrm{MCR}_{i}^{RM}\cdot\Delta x_{i}+\sum_{j\neq i}\mathrm{MCR}_{j}^{RM}\cdot\Delta x_{j}\\
 &amp; =\left(\mathrm{MCR}_{i}^{RM}-\sum_{j\neq i}\alpha_{j}\cdot\mathrm{MCR}_{j}^{RM}\right)\Delta x_{i}.\nonumber
 \end{aligned}
-\tag{13.16}\]</span></span></p>
-<p>In matrix notation the result <a href="#eq-RiskBudgetChangeInRiskMulti">Equation&nbsp;<span>13.16</span></a> be written as <span id="eq-RiskBudgetChangeInRiskMatrix"><span class="math display">\[
+\tag{13.17}\]</span></span></p>
+<p>In matrix notation the result <a href="#eq-RiskBudgetChangeInRiskMulti">Equation&nbsp;<span>13.17</span></a> be written as <span id="eq-RiskBudgetChangeInRiskMatrix"><span class="math display">\[
 \Delta\mathrm{RM}(\mathbf{w}) \approx\left((\mathbf{MCR}^{RM})^{\prime}\boldsymbol{\alpha}\right)\Delta x_{i},
-\tag{13.17}\]</span></span> where <span class="math display">\[
+\tag{13.18}\]</span></span> where <span class="math display">\[
 \begin{aligned}
 \mathbf{MCR}^{RM} &amp; =(\mathrm{MCR}_{1}^{RM},\ldots,\mathrm{MCR}_{n}^{RM})^{\prime}, \\
 \boldsymbol{\alpha} &amp; =(-\alpha_{1},\ldots,-\alpha_{i-1},1,-\alpha_{i+1},\ldots-\alpha_{n})^{\prime}.
@@ -683,7 +683,7 @@ d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>sig.px <span class="ot">=</span> <span class="fu">as.numeric</span>(<span class="fu">sqrt</span>(<span class="fu">t</span>(x)<span class="sc">%*%</span>sigma.mat<span class="sc">%*%</span>x))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>I calculate the volatility risk budgeting quantities using the formulas <a href="#eq-RiskBudgetVolMCR">Equation&nbsp;<span>13.7</span></a> - <a href="#eq-RiskBudgetVolPCR">Equation&nbsp;<span>13.9</span></a>:</p>
+<p>I calculate the volatility risk budgeting quantities using the formulas <a href="#eq-RiskBudgetVolMCR">Equation&nbsp;<span>13.8</span></a> - <a href="#eq-RiskBudgetVolPCR">Equation&nbsp;<span>13.10</span></a>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -711,7 +711,7 @@ d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\
 </details>
 </div>
 <p>In the equally weighted portfolio, the risk contributions are not equal across assets. Predictably, the ranking of the risk contributions follows the ranking of the individual asset volatilities <span class="math inline">\(\sigma_{i},\)</span> with Starbucks giving the highest contributions to portfolio volatility. So if the portfolio manager wants to reduce portfolio volatility the allocation to Starbucks should be reduced first.</p>
-<p>To interpret the marginal contributions to risk, suppose that the portfolio manager wants to reduce portfolio volatility and chooses the rebalancing strategy: <span class="math inline">\(\varDelta x_{MSFT}=-\varDelta x_{SBUX}=0.1\)</span> (i.e., <span class="math inline">\(x_{MSFT}\)</span> increases to <span class="math inline">\(0.433\)</span> and <span class="math inline">\(x_{SBUX}\)</span> decreases to <span class="math inline">\(0.233).\)</span> Then, from <a href="#eq-RiskBudgetChangeInRisk">Equation&nbsp;<span>13.15</span></a> the predicted change in portfolio standard deviation is:</p>
+<p>To interpret the marginal contributions to risk, suppose that the portfolio manager wants to reduce portfolio volatility and chooses the rebalancing strategy: <span class="math inline">\(\varDelta x_{MSFT}=-\varDelta x_{SBUX}=0.1\)</span> (i.e., <span class="math inline">\(x_{MSFT}\)</span> increases to <span class="math inline">\(0.433\)</span> and <span class="math inline">\(x_{SBUX}\)</span> decreases to <span class="math inline">\(0.233).\)</span> Then, from <a href="#eq-RiskBudgetChangeInRisk">Equation&nbsp;<span>13.16</span></a> the predicted change in portfolio standard deviation is:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -779,7 +779,7 @@ d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\
 </details>
 </div>
 <p>The qualitative information in the portfolio normal VaR report is essentially the same as in the portfolio volatility report. Because the VaR calculation involve the asset expected returns, <span class="math inline">\(\boldsymbol{\mu}\)</span>, the results are not exactly the same. If you set <span class="math inline">\(\boldsymbol{\mu}=\mathbf{0}\)</span> in the VaR calculations then the two reports would give same risk information but on different scales (volatility is in return and VaR is in dollars).</p>
-<p>To interpret the marginal contributions to risk, suppose that the portfolio manager wants to reduce portfolio VaR and chooses the rebalancing strategy: <span class="math inline">\(\varDelta x_{MSFT}=-\varDelta x_{SBUX}=0.1\)</span> (i.e., <span class="math inline">\(x_{MSFT}\)</span> increases to <span class="math inline">\(0.433\)</span> and <span class="math inline">\(x_{SBUX}\)</span> decreases to <span class="math inline">\(0.233).\)</span> Then, from <a href="#eq-RiskBudgetChangeInRisk">Equation&nbsp;<span>13.15</span></a> the predicted change in portfolio VaR and new portfolio VaR are:</p>
+<p>To interpret the marginal contributions to risk, suppose that the portfolio manager wants to reduce portfolio VaR and chooses the rebalancing strategy: <span class="math inline">\(\varDelta x_{MSFT}=-\varDelta x_{SBUX}=0.1\)</span> (i.e., <span class="math inline">\(x_{MSFT}\)</span> increases to <span class="math inline">\(0.433\)</span> and <span class="math inline">\(x_{SBUX}\)</span> decreases to <span class="math inline">\(0.233).\)</span> Then, from <a href="#eq-RiskBudgetChangeInRisk">Equation&nbsp;<span>13.16</span></a> the predicted change in portfolio VaR and new portfolio VaR are:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -809,40 +809,62 @@ d\mathrm{RM}_{p}(\mathbf{x}) &amp; =\frac{\partial\mathrm{RM}_{p}(\mathbf{x})}{\
 </section>
 <section id="understanding-portfolio-volatility-risk-decompositions" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="understanding-portfolio-volatility-risk-decompositions"><span class="header-section-number">13.4</span> Understanding Portfolio Volatility Risk Decompositions</h2>
-<p>Portfolio volatility risk reports described in the previous sub-section are commonly used in practice. As such, it is important to have a good understanding of the volatility risk decompositions and, in particular, the asset contributions to portfolio volatility. In the portfolio volatility risk decomposition <a href="#eq-RiskBudgetVolDecomposition">Equation&nbsp;<span>13.5</span></a>, the marginal contribution from asset <span class="math inline">\(i\)</span> given by: <span id="eq-RiskBudgetVolMCR2"><span class="math display">\[
+<p>Portfolio volatility risk reports described in the previous sub-section are commonly used in practice. As such, it is important to have a good understanding of the volatility risk decompositions and, in particular, the asset contributions to portfolio volatility. In the portfolio volatility risk decomposition <a href="#eq-RiskBudgetVolDecomposition">Equation&nbsp;<span>13.6</span></a>, the marginal contribution from asset <span class="math inline">\(i\)</span> given by: <span id="eq-RiskBudgetVolMCR2"><span class="math display">\[
 \begin{aligned}
 \mathrm{MCR}_{i}^{\sigma} &amp; = \text{i-th row of }\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})}=\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x})}.
 \end{aligned}
-\tag{13.18}\]</span></span> The interpretation of this formula, however, is not particularly intuitive. With a little bit of algebra, I can derive two alternative representations of <a href="#eq-RiskBudgetVolMCR2">Equation&nbsp;<span>13.18</span></a> that are easier to interpret and give better intuition about the asset contributions to portfolio volatility.</p>
+\tag{13.19}\]</span></span> The interpretation of this formula, however, is not particularly intuitive. With a little bit of algebra, I can derive two alternative representations of <a href="#eq-RiskBudgetVolMCR2">Equation&nbsp;<span>13.19</span></a> that are easier to interpret and give better intuition about the asset contributions to portfolio volatility.</p>
 <section id="sigma-rho-decomposition-for-mathrmmcr_isigma" class="level3" data-number="13.4.1">
 <h3 data-number="13.4.1" class="anchored" data-anchor-id="sigma-rho-decomposition-for-mathrmmcr_isigma"><span class="header-section-number">13.4.1</span> <span class="math inline">\(\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}\)</span></h3>
 <div id="prp-sigma-rho-decomposition" class="proposition theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 13.3 (<span class="math inline">\(\sigma-\rho\)</span> decomposition) </strong></span>The <span class="math inline">\(\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}\)</span> is <span id="eq-RiskBudgetMCRrho"><span class="math display">\[
 \mathrm{MCR}_{i}^{\sigma}=\sigma_{i}\rho_{i,p}(\mathbf{x}),
-\tag{13.19}\]</span></span> where <span class="math inline">\(\rho_{i,p}(\mathbf{x})=\mathrm{corr}(R,R_{p}(\mathbf{x}))\)</span> is the correlation between the return on asset <span class="math inline">\(i\)</span> and the return on the portfolio.</p>
+\tag{13.20}\]</span></span> where <span class="math inline">\(\rho_{i,p}(\mathbf{x})=\mathrm{corr}(R,R_{p}(\mathbf{x}))\)</span> is the correlation between the return on asset <span class="math inline">\(i\)</span> and the return on the portfolio.</p>
 </div>
-<p>Remarks:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remarks:
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ol type="1">
-<li><a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.19</span></a> shows that an asset’s marginal contribution to portfolio volatility depends on two components: (1) the asset’s return volatility, <span class="math inline">\(\sigma_{i}\)</span> (sometimes called standalone volatility); (2) the asset’s correlation with the portfolio return, <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span>.</li>
+<li><a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.20</span></a> shows that an asset’s marginal contribution to portfolio volatility depends on two components: (1) the asset’s return volatility, <span class="math inline">\(\sigma_{i}\)</span> (sometimes called standalone volatility); (2) the asset’s correlation with the portfolio return, <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span>.</li>
 <li>For a given standalone volatility, <span class="math inline">\(\sigma_{i},\)</span> the sign and magnitude of <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}\)</span> depends on <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span>. Because <span class="math inline">\(-1\leq\rho_{i,p}(\mathbf{x})\leq1\)</span>, it follows that <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}\leq\sigma_{i}\)</span> and <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}=\sigma_{i}\)</span> only if <span class="math inline">\(\rho_{i,p}(\mathbf{x})=1\)</span>.</li>
 <li>If an asset’s return is uncorrelated with all of the returns in the portfolio then <span class="math inline">\(\rho_{i,p}(\mathbf{x})=\left(x_{i}\sigma_{i}\right)/\sigma_{p}\)</span> and <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}=\left(x_{i}\sigma_{i}^{2}\right)/\sigma_{p}\)</span>.</li>
 </ol>
+</div>
+</div>
 <div id="prp-x-sigma-rho-decomposition" class="proposition theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 13.4 (<span class="math inline">\(x-\sigma-\rho\)</span> decomposition) </strong></span>Using <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.19</span></a> the <span class="math inline">\(x-\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}=x_{i}\times\mathrm{MCR}_{i}^{\sigma}\)</span> is: <span id="eq-RiskBudgetCRrho"><span class="math display">\[
+<p><span class="theorem-title"><strong>Proposition 13.4 (<span class="math inline">\(x-\sigma-\rho\)</span> decomposition) </strong></span>Using <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.20</span></a> the <span class="math inline">\(x-\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}=x_{i}\times\mathrm{MCR}_{i}^{\sigma}\)</span> is: <span id="eq-RiskBudgetCRrho"><span class="math display">\[
 \begin{aligned}
 \mathrm{CR}_{i}^{\sigma} &amp; = x_{i}\times\sigma_{i}\times\rho_{i,p}(\mathbf{x})\\
 &amp; = asset\,allocation\times standalone\,volatility\times correlation\,with\,portfolio
 \end{aligned}
-\tag{13.20}\]</span></span></p>
+\tag{13.21}\]</span></span></p>
 </div>
-<p>Remarks:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remarks:
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ol type="1">
-<li><a href="#eq-RiskBudgetCRrho">Equation&nbsp;<span>13.20</span></a> shows that an asset’s contribution to portfolio volatility depends on three components: (1) the asset’s allocation weight <span class="math inline">\(x_{i}\)</span>; (2) the asset’s standalone return volatility, <span class="math inline">\(\sigma_{i}\)</span>; (3) the asset’s correlation with the portfolio return, <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span>.</li>
+<li><a href="#eq-RiskBudgetCRrho">Equation&nbsp;<span>13.21</span></a> shows that an asset’s contribution to portfolio volatility depends on three components: (1) the asset’s allocation weight <span class="math inline">\(x_{i}\)</span>; (2) the asset’s standalone return volatility, <span class="math inline">\(\sigma_{i}\)</span>; (3) the asset’s correlation with the portfolio return, <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span>.</li>
 <li><span class="math inline">\(x_{i}\times\sigma_{i}=\)</span> standalone contribution to portfolio volatility, which ignores correlation effects with other assets. In the typical situation, <span class="math inline">\(\rho_{i,p}\neq1\)</span> which implies that <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}&lt;w_{i}\times\sigma_{i}\)</span>. Hence, an asset’s contribution to portfolio volatility will almost always be less than its standalone contribution to portfolio volatility.</li>
 <li><span class="math inline">\(\mathrm{CR}_{i}^{\sigma}=x_{i}\times\sigma_{i}\)</span> only when <span class="math inline">\(\rho_{i,p}(\mathbf{x})=1\)</span>. That is, an asset’s contribution to portfolio volatility is equal to its standalone contribution only when its return is perfectly correlated with the portfolio return.</li>
 <li>If all assets are perfectly correlated (i.e., <span class="math inline">\(\rho_{ij}=1\)</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>) then all asset contributions to portfolio volatility are equal their standalone contributions, <span class="math inline">\(x_{i}\times\sigma_{i}\)</span>, and <span class="math inline">\(\sigma_{p}(\mathbf{x})=x_{1}\sigma_{1}+x_{2}\sigma_{2}+\cdots+x_{N}\sigma_{N}\)</span>. This is the risk decomposition that would occur if there are no diversification effects.</li>
 </ol>
-<p>The derivation of <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.19</span></a> is straightforward. Recall, the vector of asset marginal contributions to portfolio volatility is given by <span class="math display">\[
+</div>
+</div>
+<p>The derivation of <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.20</span></a> is straightforward. Recall, the vector of asset marginal contributions to portfolio volatility is given by <span class="math display">\[
 \frac{\partial\sigma_{p}(\mathbf{x})}{\partial\mathbf{x}}=\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})}
 \]</span> Now, <span class="math display">\[
 \boldsymbol{\Sigma} \mathbf{x}=\left(\begin{array}{cccc}
@@ -864,18 +886,18 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 &amp; = &amp; \mathrm{cov}(R_{1},x_{1}R_{1})+\mathrm{cov}(R_{1},x_{1}R_{1})+\cdots+\mathrm{cov}(R_{1},x_{n}R_{n})\\
 &amp; = &amp; x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}\\
 &amp; = &amp; \sigma_{1,p}(\mathbf{x})
-\end{eqnarray*}\]</span> Then I can re-write <a href="#eq-RiskBudgetVolMCR2">Equation&nbsp;<span>13.18</span></a> for <span class="math inline">\(i=1\)</span> as <span id="eq-RiskBudgetMCR1"><span class="math display">\[
+\end{eqnarray*}\]</span> Then I can re-write <a href="#eq-RiskBudgetVolMCR2">Equation&nbsp;<span>13.19</span></a> for <span class="math inline">\(i=1\)</span> as <span id="eq-RiskBudgetMCR1"><span class="math display">\[
 \mathrm{MCR}_{1}^{\sigma}=\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{1}}{\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{p}(\mathbf{x})}
-\tag{13.21}\]</span></span></p>
+\tag{13.22}\]</span></span></p>
 <p>Define the correlation between the return on asset 1 and the return on the portfoio as <span id="eq-RiskBudgetCorrelation"><span class="math display">\[
 \rho_{1,p}(\mathbf{x}) = \mathrm{corr}(R_{1},R_{p}(\mathbf{x}))=\frac{\mathrm{cov}(R_{1},R_{p}(\mathbf{x}))}{\sigma_{1}\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{1}\sigma_{p}(\mathbf{x})}
-\tag{13.22}\]</span></span> Then I can write <span id="eq-RiskBudgetCovariance"><span class="math display">\[
+\tag{13.23}\]</span></span> Then I can write <span id="eq-RiskBudgetCovariance"><span class="math display">\[
 \sigma_{1,p}(\mathbf{x})=\sigma_{1}\sigma_{p}(\mathbf{x})\rho_{1,p}(\mathbf{x})
-\tag{13.23}\]</span></span> Substituting <a href="#eq-RiskBudgetCovariance">Equation&nbsp;<span>13.23</span></a> into <a href="#eq-RiskBudgetMCR1">Equation&nbsp;<span>13.21</span></a> gives the <span class="math inline">\(\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{MCR}_{1}^{\sigma}\)</span> <span class="math display">\[
+\tag{13.24}\]</span></span> Substituting <a href="#eq-RiskBudgetCovariance">Equation&nbsp;<span>13.24</span></a> into <a href="#eq-RiskBudgetMCR1">Equation&nbsp;<span>13.22</span></a> gives the <span class="math inline">\(\sigma-\rho\)</span> decomposition for <span class="math inline">\(\mathrm{MCR}_{1}^{\sigma}\)</span> <span class="math display">\[
 \mathrm{MCR}_{1}^{\sigma}=\frac{\sigma_{1}\sigma_{p}(\mathbf{x})\rho_{1,p}(\mathbf{x})}{\sigma_{p}(\mathbf{x})}=\sigma_{1}\rho_{1,p}(\mathbf{x})
 \]</span></p>
 <div id="exm-adding-rho-to-the-portfolio-volatility-risk-report" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 13.6 (Adding <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span> to the portfolio volatility risk report) </strong></span>Once you have the volatility risk report, you can easily calculate <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span> from <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.19</span></a> using <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 13.6 (Adding <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span> to the portfolio volatility risk report) </strong></span>Once you have the volatility risk report, you can easily calculate <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span> from <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.20</span></a> using <span class="math display">\[
 \rho_{i,p}(\mathbf{x})=\frac{\mathrm{MCR}_{i}^{\sigma}}{\sigma_{i}}
 \]</span> For example, to calculate <span class="math inline">\(\rho_{i,p}(\mathbf{x})\)</span> for the volatility risk report for the equally weighted portfolio of Microsoft, Nordstrom, and Starbucks use:</p>
 <div class="cell">
@@ -892,11 +914,21 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 <p>Here you see that all assets are positively correlated with the portfolio, Microsoft has the smallest correlation (0.567), and Starbucks has the largest correlation (0.735). In this respect, Microsoft is most beneficial in terms of diversification and Starbucks is least beneficial. If all correlations were equal to one, then each asset MCR would be equal to its standalone volatility.</p>
 <p>The expanded portfolio risk report is:</p>
 <div class="cell">
-<pre><code>#&gt;      Dollar Weight   Vol   Rho    MCR     CR   PCR
-#&gt; MSFT  33333  0.333 0.100 0.567 0.0567 0.0189 0.249
-#&gt; NORD  33333  0.333 0.104 0.644 0.0672 0.0224 0.295
-#&gt; SBUX  33333  0.333 0.141 0.735 0.1037 0.0346 0.456
-#&gt; PORT 100000  1.000    NA    NA     NA 0.0759 1.000</code></pre>
+<details open="">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>riskReportVol.px <span class="ot">=</span> <span class="fu">cbind</span>(d, x, sig.vec, rho.x, MCR.vol.x, </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                         CR.vol.x, PCR.vol.x) </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>PORT <span class="ot">=</span> <span class="fu">c</span>(W0, <span class="dv">1</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fu">sum</span>(CR.vol.x), <span class="fu">sum</span>(PCR.vol.x)) </span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>riskReportVol.px <span class="ot">=</span> <span class="fu">rbind</span>(riskReportVol.px, PORT) </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(riskReportVol.px) <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Dollar"</span>, <span class="st">"Weight"</span>, <span class="st">"Vol"</span>, <span class="st">"Rho"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"MCR"</span>, <span class="st">"CR"</span>, <span class="st">"PCR"</span>) </span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>riskReportVol.px </span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Dollar Weight   Vol   Rho    MCR     CR   PCR</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MSFT  33333  0.333 0.100 0.567 0.0567 0.0189 0.249</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NORD  33333  0.333 0.104 0.644 0.0672 0.0224 0.295</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; SBUX  33333  0.333 0.141 0.735 0.1037 0.0346 0.456</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; PORT 100000  1.000    NA    NA     NA 0.0759 1.000</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -906,28 +938,39 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 <div id="prp-sigma-beta-decomposition" class="proposition theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 13.5 (<span class="math inline">\(\sigma-\beta\)</span> decomposition) </strong></span>The <span class="math inline">\(\sigma-\beta\)</span> decomposition for <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}\)</span> is <span id="eq-RiskBudgetMCbeta"><span class="math display">\[
 \mathrm{MCR}_{i}^{\sigma}=\beta_{i,p}(\mathbf{x})\sigma_{p}(\mathbf{x})
-\tag{13.24}\]</span></span> where <span id="eq-RiskBudgetBeta"><span class="math display">\[
+\tag{13.25}\]</span></span> where <span id="eq-RiskBudgetBeta"><span class="math display">\[
 \beta_{i,p}(\mathbf{x})=\frac{\mathrm{cov}(R_{i},R_{p}(\mathbf{x}))}{\mathrm{var}(R_{p}(\mathbf{x}))}=\frac{\mathrm{cov}(R_{i},R_{p}(\mathbf{x}))}{\sigma_{p}^{2}(\mathbf{x})}
-\tag{13.25}\]</span></span></p>
+\tag{13.26}\]</span></span></p>
 </div>
-<p>Here, <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> is called asset <span class="math inline">\(i\)</span>’s <em>beta to the portfolio</em>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> This decomposition follows directly from the <span class="math inline">\(\sigma-\rho\)</span> decomposition <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.19</span></a> since <span class="math display">\[
+<p>Here, <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> is called asset <span class="math inline">\(i\)</span>’s <em>beta to the portfolio</em>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> This decomposition follows directly from the <span class="math inline">\(\sigma-\rho\)</span> decomposition <a href="#eq-RiskBudgetMCRrho">Equation&nbsp;<span>13.20</span></a> since <span class="math display">\[
 \beta_{i,p}(\mathbf{x})=\frac{\mathrm{cov}(R_{i},R_{p}(\mathbf{x}))}{\sigma_{p}^{2}(\mathbf{x})}=\frac{\rho_{i,p}(\mathbf{x})\sigma_{i}\sigma_{p}(\mathbf{x})}{\sigma_{p}^{2}(\mathbf{x})}\Rightarrow\rho_{i,p}(x)=\frac{\beta_{i,p}(\mathbf{x})\sigma_{p}(\mathbf{x})}{\sigma_{i}}.
 \]</span> It follows that: <span id="eq-RiskBudgetXBetaRho"><span class="math display">\[
 \mathrm{CR}_{i}^{\sigma} = x_{i}\times\beta_{i,p}(\mathbf{x})\times\sigma_{p}(\mathbf{x})
-\tag{13.26}\]</span></span> <span id="eq-RiskBudgetXBeta"><span class="math display">\[
+\tag{13.27}\]</span></span> <span id="eq-RiskBudgetXBeta"><span class="math display">\[
 \mathrm{PCR}_{i}^{\sigma} = x_{i}\times\beta_{i,p}(\mathbf{x})
-\tag{13.27}\]</span></span></p>
-<p>Remarks:</p>
-<ul>
-<li>By construction, the beta of the portfolio is <span class="math inline">\(1\)</span> <span class="math display">\[
+\tag{13.28}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remarks:
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>By construction, the beta of the portfolio is <span class="math inline">\(1\)</span> <span class="math display">\[
 \beta_{p,p}(\mathbf{x})=\frac{\mathrm{cov}(R_{p}(\mathbf{x}),R_{p}(\mathbf{x}))}{\mathrm{var}(R_{p}(\mathbf{x}))}=\frac{\mathrm{var}(R_{p}(\mathbf{x}))}{\mathrm{var}(R_{p}(\mathbf{x}))}=1.
-\]</span></li>
-<li>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})=1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}=\sigma_{p}(\mathbf{x}),\mathrm{\,CR}_{i}^{\sigma}=x_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}=x_{i}\)</span>. In this case, an asset’s marginal contribution to portfolio volatility is portfolio volatility and its percent contribution to portfolio volatility is its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(x)=1\)</span> the asset has the same risk, in terms of volatility contribution, as the portfolio.</li>
-<li>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})&gt;1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}&gt;\sigma_{p}(\mathbf{x})\)</span>, <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}&gt;w_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}&gt;x_{i}\)</span>. In this case, the asset’s marginal contribution to portfolio volatility is more than portfolio volatility and its percent contribution to portfolio volatility is more than its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(\mathbf{x})&gt;1\)</span> the asset has more risk, in terms of volatility contribution, than the portfolio. That is, having the asset in the portfolio increases the portfolio volatility.</li>
-<li>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})&lt;1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}&lt;\sigma_{p}(\mathbf{x})\)</span>, <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}&lt;x_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}&lt;x_{i}\)</span>. In this case, the asset’s marginal contribution to portfolio volatility is less than portfolio volatility and its percent contribution to portfolio volatility is less than its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(\mathbf{x})&lt;1\)</span> the asset has less risk, in terms of volatility contribution, than the portfolio. That is, having the asset in the portfolio decreases the portfolio volatility.</li>
-</ul>
+\]</span></p></li>
+<li><p>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})=1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}=\sigma_{p}(\mathbf{x}),\mathrm{\,CR}_{i}^{\sigma}=x_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}=x_{i}\)</span>. In this case, an asset’s marginal contribution to portfolio volatility is portfolio volatility and its percent contribution to portfolio volatility is its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(x)=1\)</span> the asset has the same risk, in terms of volatility contribution, as the portfolio.</p></li>
+<li><p>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})&gt;1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}&gt;\sigma_{p}(\mathbf{x})\)</span>, <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}&gt;w_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}&gt;x_{i}\)</span>. In this case, the asset’s marginal contribution to portfolio volatility is more than portfolio volatility and its percent contribution to portfolio volatility is more than its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(\mathbf{x})&gt;1\)</span> the asset has more risk, in terms of volatility contribution, than the portfolio. That is, having the asset in the portfolio increases the portfolio volatility.</p></li>
+<li><p>When <span class="math inline">\(\beta_{i,p}(\mathbf{x})&lt;1\)</span>, <span class="math inline">\(\mathrm{MCR}_{i}^{\sigma}&lt;\sigma_{p}(\mathbf{x})\)</span>, <span class="math inline">\(\mathrm{CR}_{i}^{\sigma}&lt;x_{i}\sigma_{p}(\mathbf{x})\)</span>, and <span class="math inline">\(\mathrm{PCR}_{i}^{\sigma}&lt;x_{i}\)</span>. In this case, the asset’s marginal contribution to portfolio volatility is less than portfolio volatility and its percent contribution to portfolio volatility is less than its allocation weight. Intuitively, when <span class="math inline">\(\beta_{i,p}(\mathbf{x})&lt;1\)</span> the asset has less risk, in terms of volatility contribution, than the portfolio. That is, having the asset in the portfolio decreases the portfolio volatility.</p></li>
+</ol>
+</div>
+</div>
 <div id="exm-adding-beta-to-the-portfolio-volatility-risk-report" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 13.7 (Adding <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> to the portfolio volatility risk report) </strong></span>Once you have the volatility risk report, you can easily calculate <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> from <a href="#eq-RiskBudgetMCbeta">Equation&nbsp;<span>13.24</span></a> using <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 13.7 (Adding <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> to the portfolio volatility risk report) </strong></span>Once you have the volatility risk report, you can easily calculate <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> from <a href="#eq-RiskBudgetMCbeta">Equation&nbsp;<span>13.25</span></a> using <span class="math display">\[
 \beta_{i,p}(\mathbf{x})=\frac{\mathrm{MCR}_{i}^{\sigma}}{\sigma_{p}(\mathbf{x})}
 \]</span> For example, to calculate <span class="math inline">\(\beta_{i,p}(\mathbf{x})\)</span> for the volatility risk report for the equally weighted portfolio of Microsoft, Nordstrom, and Starbucks use:</p>
 <div class="cell">
@@ -963,7 +1006,7 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-portfolio-risk-introcompfin" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 13.8 (Portfolio risk report using the introcompfinr function risk_report) </strong></span>Given <code>portfolio</code> object created with the <strong>introcompfinr</strong> function <code>get_portfolio()</code>, you can create a portfolio volatility risk report using the <strong>introcompfinr</strong> function <code>risk_report()</code> as follows:</p>
+<p><span class="theorem-title"><strong>Example 13.8 (Portfolio risk report using the introcompfinr function risk_report) </strong></span>Given a <code>portfolio</code> object created with the <strong>introcompfinr</strong> function <code>get_portfolio()</code>, you can create a portfolio volatility risk report using the <strong>introcompfinr</strong> function <code>risk_report()</code> as follows:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -992,7 +1035,7 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 </ul>
 <p>Volatility risk budgets for optimized portfolios have some interesting properties. For example, consider the global minimum variance portfolio allowing for short sales. In <a href="11-PortfolioTheoryMatrix-new.html"><span>Chapter&nbsp;11</span></a> I showed that <span class="math display">\[
 \mathbf{m}=\frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
-\]</span> Plugging this portfolio weight vector into <a href="#eq-RiskBudgeVolMCRvector">Equation&nbsp;<span>13.6</span></a> gives <span class="math display">\[
+\]</span> Plugging this portfolio weight vector into <a href="#eq-RiskBudgeVolMCRvector">Equation&nbsp;<span>13.7</span></a> gives <span class="math display">\[
 \frac{\partial\sigma_{p}(\mathbf{m})}{\partial\mathbf{m}}=\frac{\boldsymbol{\Sigma} \mathbf{m}}{\sigma_{p}(\mathbf{m})}=\frac{\boldsymbol{\Sigma}\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\sigma_{p}(\mathbf{m})\times\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}=\left(\frac{1}{\sigma_{p}(\mathbf{m})\times\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}\right)\times\mathbf{1}=c\times\mathbf{1}
 \]</span> which is a constant <span class="math inline">\(c\)</span> times the one vector where <span class="math display">\[
 c=\frac{1}{\sigma_{p}(\mathbf{m})\times\mathbf{1}^{\prime}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
