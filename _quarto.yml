@@ -21,7 +21,7 @@ book:
     - 12-portfolioTheoryNoShortSales-new.qmd
     - 13-riskBudgeting-new.qmd
     - 14-statisticalAnalysisPortfolios-new.qmd
-    - 15-singleIndexModel-new.qmd
+    - 14-singleIndexModel-new.qmd
     - 16-singleIndexModelEstimation-new.qmd
     - references.qmd
 
