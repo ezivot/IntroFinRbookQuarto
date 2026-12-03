@@ -1,30 +1,15 @@
 # Single Index Model {#sec-Single-Index-Model}
 
-Updated: December 1, 2026
+Updated: December 2, 2026
 
 Copyright © Eric Zivot 2026
 
 
 ## Introduction
 
-The GWN model I have been using to describe assets returns is very simple. The model, however, does not explain what drives asset returns beyond the random arrival of news. In this chapter, I introduce an extension of the GWN model called the *single index model* which provides more information about the economic forces that drive asset returns^[This model is also called the *single factor model* or the *market model*.]. In this model, a part of asset returns are driven by a proxy variable for general market forces. This proxy variable is common to all assets but each asset can have a different exposure to it. 
+The GWN model I have been using to describe assets returns is very simple. The GWN model, however, does not explain what drives asset returns beyond the random arrival of news. In this chapter, I introduce an extension of the GWN model called the *single index model* which provides more information about the economic forces that drive asset returns^[This model is also called the *single factor model* or the *market model*.]. In this model, one part of asset returns is driven by a proxy variable for general market forces. This proxy variable is common to all assets but each asset can have a different exposure to it. Another part of asset returns is unique to each asset and is independent of market forces. Based on the assumption that asset returns and the market proxy are jointly normally distributed the form of the SI model becomes a simple linear regression model. 
 
-Notes:
-
-1. For consistency follow the chapter format of the GWN model
-2. Give the model in excess return form - stress the interpretation and linkage later on to the CAPM and general factor models
-
-Additional topics
-
-1. Monte Carlo Simulation and scenario analysis
-2. Single Index Model and Portfolio Theory
-    a.  portfolio optimization using SI covariance matrix   
-        i.  always pd, reduces number of estimated components in matrix.
-        ii.  Compare results with sample covariance matrix - in estimation chapter
-    b.  Risk analysis of asset and portfolios: factor risk reports
-
-The R packages used in this chapter are **corrplot**, **introcompfinr**, **xts**, and
-**PerformanceAnalytics**. 
+The R packages used in this chapter are **corrplot**, **introcompfinr**, **xts**, and **PerformanceAnalytics**. 
 
 ```{r}
 #| include: false
@@ -200,20 +185,14 @@ on each stock increase in a linear way.
 ## William Sharpe's SI Model {#sec-Sharpe-si-model}
 \index{William Sharpe's SI model}
 
--  What is SI model used for? Extension of the GWN model to capture the stylized fact of a common component in the returns of many assets.
-    -  Provides an explanation as to why assets are correlated with each other: share an exposure to a common source. 
-    -  Provides a simplification of the covariance matrix of a large number of asset returns. 
-    -  Provides additional intuition about risk reduction through diversification. 
--  Example of a factor model for asset returns. Factor models are used heavily in academic theories of asset pricing and in industry for explaining asset returns, portfolio construction and risk analysis. Sharpe's SI model is the most widely used. 
--  Motivate by showing positive correlation between individual asset returns and market index (sp500)
--  Mostly used for simple returns; but can be used for cc returns for risk analysis.
+The SI model has its origins in Harry Markowitz's development of portfolio theory, see [@markowitz-1959], and was more formally introduced by William Sharpe in his Ph.D. dissertation and published as [@sharpe1963simplified]. Many readers will recognize the SI model as a simple linear regression model relating an asset's return to the return of the market index portfolio. 
 
 ::: {#def-single-index-model .definition name="Single index model"}
 Let $R_{it}$ denote the simple return on asset $i$ over the investment
 horizon between times $t-1$ and $t$. Let $R_{Mt}$ denote the simple
 return on a well diversified market index portfolio, such as the S\&P
 500 index. The *single index (SI) model*\index{Single index model} for $R_{it}$ has the
-form:^[The single index model is also called the* market model* or the
+form:^[The single index model is also called the *market model* or the
 *single factor model*.\index{Single factor model}]
 
 $$
@@ -503,6 +482,10 @@ In the SI model, once you observe the market return two important things
 happen: (1) an asset's return variance reduces to its asset specific
 variance; and (2) asset returns become uncorrelated.
 
+### The SI model and joint normality of $R_{it}$ and $R_{Mt}$
+
+TBA - show how the linear form of the SI model arises from the conditional distribution of Returns given the market return
+
 ### SI model and portfolios
 \index{SI model}
 A nice feature of the SI model for asset returns is that its structure also holds
@@ -598,17 +581,11 @@ Asset specific risk, which is uncorrelated across assets, gets diversified
 away whereas market risk, which is common to all assets, does not
 get diversified away. 
 
--  (Relate to average covariance calculation from portfolio theory chapter). 
--  Related to asset R2 discussed earlier. R2 of an asset shows the portion of risk that cannot be diversified away when forming portfolios.
-
 
 ## The SI model in matrix notation {#sec-si-model-matrix}
 
--  Need to emphasize that the SI model covariance matrix is always positive definite. This is an important result because it allows for the mean-variance analysis of very large portfolios. 
+Consider the SI model @eq-SI-SIreturn for $i=1,\ldots,N$ assets. Stacking @eq-SI-SIreturn from $i=1,\ldots,N$ gives the SI model in matrix notation:
 
-
-For $i=1,\ldots,N$ assets, stacking @eq-SI-SIreturn gives
-the SI model in matrix notation
 $$
 \left(\begin{array}{c}
 R_{1t}\\
@@ -632,6 +609,9 @@ or
 $$
 \mathbf{R}_{t}=\boldsymbol{\beta}_{0}+\boldsymbol{\beta}_{M} R_{Mt}+\boldsymbol{\varepsilon}_{t}.
 $$ {#eq-SI-SImatrix}
+
+::: {#prp-SI-properties-matrix name="Unconditional return properties of SI model in matrix form"}
+
 The unconditional statistical properties of returns @eq-SI-SImean,
 @eq-SI-SIvariance, @eq-SI-SIcovariance and @eq-SI-SIdistribution
 can be re-expressed using matrix notation as follows:
@@ -654,6 +634,7 @@ where
 \end{array}\right)\\
  & = & \mathrm{diag}(\sigma_{\varepsilon,1}^{2},\sigma_{\varepsilon,1}^{2},\ldots,\sigma_{\varepsilon,N}^{2}).\nonumber 
 \end{eqnarray}
+:::
 
 The derivation of the SI model covariance matrix @eq-SI-SImatrixVariance
 is
@@ -740,7 +721,7 @@ and $\varepsilon_{p,t}=\mathbf{x}^{\prime}\boldsymbol{\varepsilon}_{t}$.
 
 1. Reduces the number of free parameters to estimate
 2. Give conditions for which the covariance matrix is positive definite and full rank
-3. solves the problem of less than full return covariance matrix. 
+3. solves the problem of less than full rank return covariance matrix. 
 4. Does not provide an alternative way to estimate expected returns
 
 ## Monte Carlo Simulation of the SI Model {#sec-si-model-monte-carlo}
@@ -869,6 +850,4 @@ Derive equations @eq-SI-SImean - @eq-SI-SIcorrelation.
 :::
 
 
-{Ruppert} Ruppert, D.A.. \textit{Statistics and Data Analysis for Financial Engineering}, Springer-Verlag. 
 
-{MartinSchererYollin}Martin, R.D., Scherer, B., and Yollin, G. (2016). 
