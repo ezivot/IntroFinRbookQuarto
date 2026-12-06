@@ -1,6 +1,6 @@
 # Estimation of the Single Index Model {#sec-EstimationSingle-Index-Model}
 
-Updated: September 19, 2026
+Updated: December 5, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -56,13 +56,8 @@ in parentheses): Boeing (BA), Nordstrom (JWN), Microsoft (MSFT), Starbucks
 
 ```{r}
 #| echo: true
-baPrices = to.monthly(baDailyPrices, OHLC=FALSE) 
-jwnPrices = to.monthly(jwnDailyPrices, OHLC=FALSE) 
-msftPrices = to.monthly(msftDailyPrices, OHLC=FALSE) 
-sbuxPrices = to.monthly(sbuxDailyPrices, OHLC=FALSE) 
-sp500Prices = to.monthly(sp500DailyPrices, OHLC=FALSE) 
-siPrices = merge(baPrices, jwnPrices, msftPrices, 
-                 sbuxPrices, sp500Prices)
+siPrices = to.monthly(merge(baDailyPrices, jwnDailyPrices, msftDailyPrices, 
+                 sbuxDailyPrices, sp500DailyPrices), OHLC=FALSE)
 ```
 
 The data sample is from January, 1998 through May, 2012 and returns
@@ -70,8 +65,7 @@ are simple returns:
 
 ```{r}
 #| echo: true
-smpl = "1998-01::2012-05" 
-siPrices = siPrices[smpl] 
+siPrices = siPrices["1998-01::2012-05"] 
 siRetS = na.omit(Return.calculate(siPrices, method="simple")) 
 ```
 
@@ -230,7 +224,10 @@ the S\&P 500 index illustrated in Figure xxx. In the figure, the black
 line is a fitted line with initial guess $\hat{\beta}_{BA,0}=0$ and
 $\hat{\beta}_{BA,M}=0.5.$ The differences between the observed returns
 (blue dots) and the values on the fitted line are the estimated errors
-$\hat{\varepsilon}_{BA,t}=r_{BA,t}-\hat{\beta}_{BA,0}-\hat{\beta}_{BA,M}r_{Mt}=r_{BA,t}-0-0.5\times R_{Mt}.$
+
+$$
+\hat{\varepsilon}_{BA,t}=r_{BA,t}-\hat{\beta}_{BA,0}-\hat{\beta}_{BA,M}r_{Mt}=r_{BA,t}-0-0.5\times R_{Mt}.
+$$
 Some estimated errors are big and some are small. The overall fit
 of the line can be measured using a statistic based on all $t=1,\ldots,T$
 of the estimated errors. A natural choice is the sum of the errors
@@ -256,88 +253,48 @@ can be determined using simple calculus. The first order conditions
 for a minimum are:
 $$
 0 =\frac{\partial\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})}{\partial\hat{\beta}_{i,0}}=-2\sum_{t=1}^{T}(r_{it}-\hat{\beta}_{i,0}-\hat{\beta}_{i,M}r_{Mt})=-2\sum_{t=1}^{T}\hat{\varepsilon}_{it},
-$$ {#eq-SI-normalEqn1}
+$$ 
+
 $$
 0 =\frac{\partial\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})}{\partial\hat{\beta}_{i,M}}=-2\sum_{t=1}^{T}(r_{it}-\hat{\beta}_{i,0}-\hat{\beta}_{i,M}r_{Mt})r_{Mt}=-2\sum_{t=1}^{T}\hat{\varepsilon}_{it}r_{Mt}.
+$$ 
+These are two linear equations in two unknowns which can be re-expressed as
+$$
+\hat{\beta}_{i,0}T+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt} = \sum_{t=1}^{T}r_{it},
+$$ {#eq-SI-normalEqn1}
+
+$$
+\hat{\beta}_{i,0}\sum_{t=1}^{T}r_{Mt}+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt}^{2} = \sum_{t=1}^{T}r_{it}r_{Mt}.
 $$ {#eq-SI-normalEqn2}
-These are two linear equations in two unknowns which can be re-expressed
-as
-\begin{eqnarray*}
-\hat{\beta}_{i,0}T+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt} & = & \sum_{t=1}^{T}r_{it},\\
-\hat{\beta}_{i,0}\sum_{t=1}^{T}r_{Mt}+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt}^{2} & = & \sum_{t=1}^{T}r_{it}r_{Mt}.
-\end{eqnarray*}
-Using matrix algebra, we can write these equations as:
+
+Using @eq-SI-normalEqn1 you can solve for $\hat{\beta}_{i,0}$
+
 $$
-\left(\begin{array}{cc}
-T & \sum_{t=1}^{T}r_{Mt}\\
-\sum_{t=1}^{T}r_{Mt} & \sum_{t=1}^{T}r_{Mt}^{2}
-\end{array}\right)\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right)=\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right),
-$$ {#eq-SI-matrixSystem}
-which is of the form $\mathbf{Ax}=\mathbf{b}$ with 
+\hat{\beta}_{i,0} = \frac{1}{T}\sum_{t=1}^{T}r_{it}-\hat{\beta}_{i,M}\frac{1}{T}\sum_{t=1}^{T}r_{Mt} = \hat{\mu}_i-\hat{\beta}_{i,M}\hat{\mu}_M.
 $$
-\mathbf{A}=\left(\begin{array}{cc}
-T & \sum_{t=1}^{T}r_{Mt}\\
-\sum_{t=1}^{T}r_{Mt} & \sum_{t=1}^{T}r_{Mt}^{2}
-\end{array}\right),\,\mathbf{x}=\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right),\,\mathbf{b}=\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right).
+which is identical to @eq-SI-pluginAlpha.
+
+Plugging in @eq-SI-normalEqn1 for $\hat{\beta}_{i,0}$ in @eq-SI-normalEqn2 then gives
+
 $$
-Hence, we can determine $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$
-by solving $\mathbf{x}=\mathbf{A}^{-1}\mathbf{b}.$ Now,^[The matrix $\mathbf{A}$ is invertible provided $\mathrm{det}(A)\neq0.$
-This requires the sample variance of $R_{Mt}$ to be non-zero. ]
-\begin{eqnarray*}
-\mathbf{A}^{-1} & = & \frac{1}{\mathrm{det}(\mathbf{A})}\left(\begin{array}{cc}
-\sum_{t=1}^{T}r_{Mt}^{2} & -\sum_{t=1}^{T}r_{Mt}\\
--\sum_{t=1}^{T}r_{Mt} & T
-\end{array}\right),\\
-\mathrm{det}(\mathbf{A}) & = & T\sum_{t=1}^{T}r_{Mt}^{2}-\left(\sum_{t=1}^{T}r_{Mt}\right)^{2}=T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2},\\
-\hat{\mu}_{M} & = & \frac{1}{T}\sum_{t=1}^{T}r_{Mt}.
-\end{eqnarray*}
-Consequently,
+\hat{\beta}_{i,M}\left(\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M \sum_{t=1}^T r_{Mt} \right) = \sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i\sum_{t=1}^{T}r_{Mt}
 $$
-\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right)=\frac{1}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}}\left(\begin{array}{cc}
-\sum_{t=1}^{T}r_{Mt}^{2} & -\sum_{t=1}^{T}r_{Mt}\\
--\sum_{t=1}^{T}r_{Mt} & T
-\end{array}\right)\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right)
-$$ {#eq-SI-ls-solution}
-and so
+Solving for $\hat{\beta}_{i,M}$ gives
 $$
-\hat{\beta}_{i,0} = \frac{\sum_{t=1}^{T}r_{Mt}^{2}\sum_{t=1}^{T}r_{it}-\sum_{t=1}^{T}r_{Mt}^{2}\sum_{t=1}^{T}r_{it}r_{Mt}}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}},
-$$ {#eq-SI-ls-alpha}
+\begin{aligned}
+\hat{\beta}_{i,M} &= \frac{\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i\sum_{t=1}^{T}r_{Mt}}{\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M \sum_{t=1}^T r_{Mt}} =
+ \frac{T^{-1}\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i T^{-1} \sum_{t=1}^{T}r_{Mt}}{T^{-1}\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M T^{-1}\sum_{t=1}^T r_{Mt}} \\
+&= \frac{\hat{\sigma}_{iM}}{\hat{\sigma}_M^2}
+\end{aligned}
 $$
-\hat{\beta}_{i,M} = \frac{T\sum_{t=1}^{T}r_{it}r_{Mt}-\sum_{t=1}^{T}r_{Mt}\sum_{t=1}^{T}r_{it}}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}}.
-$$ {#eq-SI-ls-beta}
-After a little bit of algebra (see end-of-chapter exercises) it can
-be shown that
-\begin{eqnarray*}
-\hat{\beta}_{i,0} & = & \hat{\mu}_{i}-\hat{\beta}_{i}\hat{\mu}_{M},\\
-\hat{\beta}_{i,M} & = & \frac{\hat{\sigma}_{iM}}{\hat{\sigma}_{M}^{2}},
-\end{eqnarray*}
-which are plug-in estimates for $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$
-determined earlier. Hence, the least squares estimates of $\hat{\beta}_{i,0}$
-and $\hat{\beta}_{i,M}$ are identical to the plug-in estimates.
+which is equivalent to @eq-SI-pluginBeta. Hence, the least squares estimates of $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$ are identical to the plug-in estimates.
 
 The solution for the least squares estimates in @eq-SI-ls-solution
 has an elegant representation using matrix algebra. To see this, define
 the $T\times1$ vectors $\mathbf{r}_{i}=(r_{i1},\ldots,r_{iT})^{\prime}$,
 $\mathbf{r}_{M}=(r_{M1},\ldots,r_{MT})^{\prime}$ and $\mathbf{1}=(1,\ldots,1)^{\prime}$.
-Then we can re-write @eq-SI-matrixSystem as
+Then we can write @eq-SI-normalEqn1 and @eq-SI-normalEqn2 in matrix form as
+
 $$
 \left(\begin{array}{cc}
 \mathbf{1}^{\prime}\mathbf{1} & \mathbf{1}^{\prime}\mathbf{r}_{M}\\
@@ -355,7 +312,7 @@ $$
 \mathbf{X}^{\prime}\mathbf{X}\hat{\boldsymbol{\beta}}_{i}=\mathbf{X}^{\prime}\mathbf{r}_{i}
 $$ {#eq-SI-normalEquationsMatrix}
 where $\mathbf{X}=(\begin{array}{cc}
-\mathbf{1} & \mathbf{r}_{M})\end{array}$is a $T\times2$ matrix and $\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}$.
+\mathbf{1} & \mathbf{r}_{M})\end{array}$ is a $T\times2$ matrix and $\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}$ is a $2\times 1$ vector.
 Provided $\mathbf{X}^{\prime}\mathbf{X}$ is invertible, solving @eq-SI-normalEquationsMatrix
 for $\hat{\boldsymbol{\beta}}_{i}$ gives the least squares estimates
 in matrix form:
@@ -372,6 +329,31 @@ In the context of least squares estimation, the estimate $\hat{\sigma}_{\varepsi
 is called the *standard error of the regression*\index{Standard error} and measures
 the typical magnitude of $\hat{\varepsilon}_{t}$ (difference between
 observed return and fitted regression line). 
+
+::: {#exm-computing-least-squares-estimators-matrix .example name="Computing least squares estimators for SI model parameters"}
+
+In R, the matrix algebra solution @eq-SI-ls-solution-matrix can be used to compute the least squares estimates for Boeing as follows^[I use the `coredata()` function from the **xts** package to extract the matrix data from the `xts` object `siRetS`.]:
+```{r}
+#| echo: true
+Xmat = cbind(1, coredata(siRetS[, "SP500"]))
+R_BA = coredata(siRetS[, "BA"])
+bhat_BA = solve(t(Xmat) %*% Xmat) %*% t(Xmat) %*% R_BA
+rownames(bhat_BA) = c("beta0", "betaM")
+bhat_BA
+```
+You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define $ \mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]$ as the $T \times 4$ matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by
+$$
+\hat{\mathbf{B}} = (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}.
+$$
+In R, the computation of $\hat{\mathbf{B}}$ is done as follows:
+```{r}
+#| echo: true
+Rmat = coredata(siRetS[, assetNames])
+Bhat = solve(t(Xmat) %*% Xmat) %*% t(Xmat) %*% Rmat
+rownames(Bhat) = c("beta0", "betaM")
+Bhat
+```
+
 
 ### Simple linear regression in R
 
@@ -403,7 +385,7 @@ E[\hat{\beta}_{i,0}] & = & \beta_{i,0},\\
 E[\hat{\beta}_{i,M}] & = & \beta_{i,M},\\
 E[\hat{\sigma}_{\varepsilon,i}^{2}] & = & \sigma_{\varepsilon,i}^{2}.
 \end{eqnarray*}
-To shows that $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$ are unbiased,
+To show that $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$ are unbiased,
 it is useful to consider the SI model for asset $i$ in matrix form
 for $t=1,\ldots,T$:
 $$
@@ -420,7 +402,7 @@ for $\boldsymbol{\beta}_{i}$ is
 Pluging in $\mathbf{R}_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}$
 gives 
 \begin{eqnarray*}
-\hat{\boldsymbol{\beta}}_{i} & = & (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\gamma_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\gamma_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
+\hat{\boldsymbol{\beta}}_{i} & = & (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\boldsymbol{\beta}}_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\boldsymbol{\beta}}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
  & = & \boldsymbol{\beta}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}.
 \end{eqnarray*}
 Then
@@ -479,6 +461,12 @@ approximately normally distributed:
 where $\widehat{\mathrm{se}}(\hat{\beta}_{i,0})$ and $\widehat{\mathrm{se}}(\hat{\beta}_{i,M})$
 are given by @eq-SI-se-alphahat and @eq-SI-se-betahat,
 respectively.
+
+## Portfolio theory and the single index model
+
+* Give examples of portfolio optimization using the SI covariance matrix and compare with sample covariance matrix
+
+* Emphasize the advantages of using the SI covariance matrix: always positive definite, reduces number of estimated components in matrix.
 
 ## Further Reading: Single Index Model
 
