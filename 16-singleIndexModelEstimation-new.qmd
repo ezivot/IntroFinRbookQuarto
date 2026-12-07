@@ -284,6 +284,7 @@ $$
 \begin{aligned}
 \hat{\beta}_{i,M} &= \frac{\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i\sum_{t=1}^{T}r_{Mt}}{\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M \sum_{t=1}^T r_{Mt}} =
  \frac{T^{-1}\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i T^{-1} \sum_{t=1}^{T}r_{Mt}}{T^{-1}\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M T^{-1}\sum_{t=1}^T r_{Mt}} \\
+ &= \frac{T^{-1}\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i \hat{\mu}_M}{T^{-1}\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M^2}\\
 &= \frac{\hat{\sigma}_{iM}}{\hat{\sigma}_M^2}
 \end{aligned}
 $$
@@ -341,11 +342,11 @@ bhat_BA = solve(t(Xmat) %*% Xmat) %*% t(Xmat) %*% R_BA
 rownames(bhat_BA) = c("beta0", "betaM")
 bhat_BA
 ```
-You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define $ \mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]$ as the $T \times 4$ matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by
+You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define $ \mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]$ as the $T \times 4$ matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by:
 $$
 \hat{\mathbf{B}} = (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}.
 $$
-In R, the computation of $\hat{\mathbf{B}}$ is done as follows:
+where $\hat{\mathbf{B}} = [\hat{\boldsymbol{\beta}}_{BA}, \hat{\boldsymbol{\beta}}_{JWN}, \hat{\boldsymbol{\beta}}_{MSFT}, \hat{\boldsymbol{\beta}}_{SBUX}]$ is a $2 \times 4$ matrix containing the intercept and market beta for each asset. In R, the computation of $\hat{\mathbf{B}}$ is done as follows:
 ```{r}
 #| echo: true
 Rmat = coredata(siRetS[, assetNames])
