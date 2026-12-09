@@ -2,7 +2,7 @@
 
 # Return Calculations {#Return-Calculations}
 
-Updated: September 1, 2026
+Updated: December 8, 2026
 Copyright © Eric Zivot 2026
 
 Asset returns are the fundamental object of study in this book and in this chapter 
@@ -38,9 +38,9 @@ suppressPackageStartupMessages(library(methods))
 
 ## The Time Value of Money {#sec-TimeValueMoney}
 
-In this section I review basic time value of money calculations. The
-concepts of future value, present value and the compounding of interest
-are defined and discussed.
+In this section I review basic time value of money calculations. I
+define and discuss the concepts of future value, present value and the
+compounding of interest.
 
 ### Future value, present value and simple interest
 
@@ -66,11 +66,11 @@ $\$V(1+R)(1+R)=\$V(1+R)^{2},$ and so on.
 Consider putting \$1,000 in an interest checking account that pays a
 simple annual percentage rate of 3%. The future value after $n=1,5$ and
 10 years is, respectively, \begin{align*}
-FV_{1} & =\$1,000\cdot(1.03)^{1}=\$,1030,\\
+FV_{1} & =\$1,000\cdot(1.03)^{1}=\$1,030,\\
 FV_{5} & =\$1,000\cdot(1.03)^{5}=\$1,159.27,\\
 FV_{10} & =\$1,000\cdot(1.03)^{10}=\$1,343.92.
 \end{align*} Over the first year, \$30 in interest is accrued; over
-three years, \$159.27 in interest is accrued; over five years, \$343.92
+five years, \$159.27 in interest is accrued; over ten years, \$343.92
 in interest is accrued. These calculations are easy to perform in R:
 :::
 
@@ -174,7 +174,7 @@ end of one year ($n=1)$ for different values of $m$ is calculated below.
 
 V = 1000 
 R = 0.1 
-m = c(1, 2, 4, 356, 10000) 
+m = c(1, 2, 4, 365, 10000) 
 FV = V*(1 + R/m)^(m) 
 print(cbind(m, FV), digits=7)
 ```
@@ -212,17 +212,21 @@ rates, effective annual rates and continuously compounded rates. Suppose
 an investment pays a periodic interest rate of 2% each quarter. This
 gives rise to a simple annual rate of 8% (2% $\times$ 4 quarters). At
 the end of the year, \$1,000 invested accrues to:
-$$\$1000\cdot\left(1+\frac{0.08}{4}\right)^{4\cdot1}=\$1082.40.$$
-Here, compounding the periodic rate 2% for 4 quarters produces \$82.20 of interest 
+$$
+\$1,000\cdot\left(1+\frac{0.08}{4}\right)^{4\cdot1}=\$1082.43.
+$$
+Here, compounding the periodic rate 2% for 4 quarters produces \$82.43 of interest 
 on a \$1,000 investment. What simple interest rate $R_A$, compounded once per year, 
 would produce the same amount of interest? This *effective annual rate*,\index{Effective annual rate} 
 $R_{A}$, is determined by the relationship:
-$$\$1,000\cdot(1+R_{A})=\$1,082.40.$$
+$$
+\$1,000\cdot(1+R_{A})=\$1,082.43.
+$$
 Solving for $R_{A}$ gives:
 $$
-R_{A}=\frac{\$1,082.40}{\$1,000}-1=0.0824,
+R_{A}=\frac{\$1,082.43}{\$1,000}-1=0.0824,
 $$
-or $R_{A}=8.24\%.$ Here, the effective annual rate 8.4% is the simple interest rate with
+or $R_{A}=8.24\%.$ Here, the effective annual rate 8.24% is the simple interest rate with
 annual compounding that gives the same future value as the simple rate 8% compounded 
 four times per year. The effective annual rate is greater than the simple annual to account 
 for the payment of interest on interest. 
@@ -281,8 +285,8 @@ print(exp(R) - 1, digits=7)
 
 ::: {#exm-example0105 .example name="Determine continuously compounded rate from effective annual rate"}
 Suppose an investment pays a periodic interest rate of 5% every six
-months ($m=2,R/2=0.05$). In the market this would be quoted as having an
-annual percentage rate, $R_{A}$, of 10%. An investment of \$100 yields
+months ($m=2,R/2=0.05$). In the market this would be quoted as having a simple
+annual rate, $R$, of 10%. An investment of \$100 yields
 $\$100\cdot(1.05)^{2}=\$110.25$ after one year. The effective annual
 rate, $R_{A}$, is then 10.25%. To find the continuously compounded
 simple rate that gives the same future value as investing at the
@@ -395,7 +399,7 @@ www.etf.com.
 A *derivative security* is an asset whose value is derived from the
 behavior of other underlying assets such as bonds, stocks, ETFs, etc.
 Common derivative securities are forwards, futures, options and swaps.
-I will not consider derivative securities is this book.
+I will not consider derivative securities in this book.
 
 Information and historical price data on many publicly traded assets is
 freely available at https://finance.yahoo.com/.
@@ -426,7 +430,7 @@ $t-1$. Then the one-month *simple net return*\index{Simple net return}
 on an investment in the asset between months $t-1$ and $t$ is defined
 as: 
 $$
-R_{t}=\frac{P_{t}-P_{t-1}}{P_{t-1}}=\Delta P_{t}.
+R_{t}=\frac{P_{t}-P_{t-1}}{P_{t-1}}=\%\Delta P_{t}.
 $$ {#eq-simple-net-return} 
 Writing $(P_{t}-P_{t-1})/P_{t-1}=P_{t}/P_{t-1}-1$, 
 the *simple gross return*\index{Simple gross return} is defined as:
@@ -620,11 +624,13 @@ Consider a one-month investment in Microsoft stock. Suppose you buy the
 stock in month $t-1$ at $P_{t-1}=\$85$ and sell the stock the next month
 for $P_{t}=\$90$. Further assume that Microsoft pays a \$1 dividend
 between months $t-1$ and $t$. The capital gain, dividend yield and total
-return are then: \begin{align*}
+return are then: 
+\begin{align*}
 R_{t} & =\frac{\$90+\$1-\$85}{\$85}=\frac{\$90-\$85}{\$85}+\frac{\$1}{\$85}\\
  & =0.0588+0.0118\\
- & =0.0707.
-\end{align*} The one-month investment in Microsoft yields a 7.07% per
+ & =0.0706.
+\end{align*} 
+The one-month investment in Microsoft yields a 7.06% per
 month total return. The capital gain component is $5.88\%$ and the
 dividend yield component is 1.18%
 
@@ -734,8 +740,8 @@ minus the tax rate.
 Let $V_{t}=\$100$, $R_{t}=0.05$, and $\tau=0.20$. Then the after tax
 return is
 $$R_{t}^{Atax} = (0.05)(1-0.20) = (0.05)(0.80) = 0.04.  $$
-The amount paid in taxes is $\$1000\times(0.05)\times(0.2)=\$10$, and
-the after tax profit is $\$50 - \$10 = \$40$.
+The amount paid in taxes is $\$100\times(0.05)\times(0.2)=\$1$, and
+the after tax profit is $\$5 - \$1 = \$4$ (4\% of \$100).
 \hfill{}$\blacksquare$
 :::
 
@@ -844,7 +850,7 @@ In the first example, the one-month return, $R_{t}$, on Microsoft stock
 was 5.88%. If you assume that you can get this return for 12 months then
 the annualized return is: $R_{A}=(1.0588)^{12}-1=1.9850-1=0.9850,$ 
 or 98.50% per year. Pretty good! However, this is likely to be highly
-inaccurate since getting 5\% every month for a year is highly unlikely
+inaccurate since getting 5.88\% every month for a year is highly unlikely
 for a risky stock like Microsoft.
 
 \hfill{}$\blacksquare$
@@ -857,7 +863,7 @@ next six two-month periods, then the gross and net annual returns are:
 1+R_{A} & =(1+R(2))^{6},\\
 R_{A} & =(1+R(2))^{6}-1.
 \end{align*} Here the annual gross return is defined as the two-month
-return compounded for 6 months.
+return compounded for 6 two-month periods.
 
 ::: {#exm-example0112 .example name="Compute annualized return from two-month return"}
 Suppose the two-month return, $R_{t}(2),$ on Microsoft stock is 12.5%.
@@ -870,7 +876,7 @@ year.
 \hfill{}$\blacksquare$
 :::
 
-::: {#exm-example0112b .example name="Compute annualized return from 6 two-month returns"}
+::: {#exm-example0112b .example name="Compute annualized return from two-year return"}
 Suppose your investment horizon is two years. That is, you start your investment 
 at month $t-24$ and cash out at month $t$. The two-year gross return is 
 then $1+R_{t}(24)=P_{t}/P_{t-24}$. What is the annual return on this two-year 
@@ -945,7 +951,7 @@ compound two-month return using $\bar{R}^{Geo}=-0.134$ is equal to
 $R(2)=-0.25.$
 
 While the arithmetic average return may not be the most appropriate
-measure of actual average investment performance, you shall see in the
+measure of actual average investment performance, you will see in the
 following chapters that it is a useful estimate of expected performance.
 
 ### Continuously compounded returns
@@ -971,7 +977,7 @@ e^{r_{t}}=1+R_{t}=\frac{P_{t}}{P_{t-1}}.
 $$
 Rearranging and solving for $P_{t}$ gives 
 $$
-P_{t}=P_{t-1}e^{r_{t}}=P_{t-t}(1+R_{t}),
+P_{t}=P_{t-1}e^{r_{t}}=P_{t-1}(1+R_{t}),
 $$
 so that $r_{t}$ is the continuously compounded growth rate in prices between
 months $t-1$ and $t$. This is to be contrasted with $R_{t}$, which is
@@ -988,7 +994,7 @@ can be computed simply by taking the first difference of the natural logarithms 
 monthly prices.
 
 [^01-returncalculations-new-2]: The continuously compounded return is
-    always defined since asset prices, $P_{t}$, are always non-negative.
+    always defined since asset prices, $P_{t}$, are always strictly positive.
     Properties of logarithms and exponentials are discussed in the
     appendix to this chapter.
 
@@ -1008,8 +1014,10 @@ $$
 f(x)=f(x_{0})+f^{\prime}(x_{0})(x-x_{0})+\mathrm{remainder},
 $$ {#eq-taylor-series}
 where $f^{\prime}(x_{0})$ denotes the derivative of $f(x)$ evaluated at
-$x_{0}$. Let $f(x)=\mathrm{ln}(1+x)$ and set $x_{0}=0$. Then
+$x_{0}$. Let $f(x)=\mathrm{ln}(1+x)$ and set $x_{0}=0$. Then $f(0)=\mathrm{ln}(1)=0$ and
+$f^{\prime}(x)=1/(1+x)$, so $f^{\prime}(0)=1$, and
 $$
+\mathrm{ln}(1+x)=f(0)+f^{\prime}(0)(x-0)+\mathrm{remainder}=x+\mathrm{remainder}.
 $$
 Using the first order Taylor series approximation @eq-taylor-series, the remainder 
 term is small when $x\approx0$ and $\mathrm{ln}(1+x)\approx x$ when $x\approx0.$
@@ -1062,7 +1070,7 @@ For asset return modeling and statistical analysis it is often more
 convenient to use continuously compounded returns than simple returns.
 One reason is that continuously compounded returns take values on the
 entire real line, $-\infty < r_{t} < \infty$, whereas simple returns are
-only defined for values larger than -1, $-1 \le R_{t} < \infty$. Another
+only defined for values greater than or equal to -1, $-1 \le R_{t} < \infty$. Another
 reason is due to the additivity property of multi-period continuously
 compounded returns discussed in the next sub-section.
 
@@ -1182,12 +1190,12 @@ $R_{t}=0.0588$, the monthly inflation rate is $\pi_{t}=0.01$, and the
 real simple return is $R_{t}^{\textrm{Real}}=0.0483.$ Using
 @eq-cc-return-real, the real continuously compounded return is: 
 $$
-r\_{t}^{^\textrm{Real}}=\ln(1+R\_{t}{\textrm{Real}})=\ln(1.0483)=0.047.
+r_{t}^{^\textrm{Real}}=\ln(1+R_{t}^{\textrm{Real}})=\ln(1.0483)=0.047.
 $$ 
 Equivalently, using (@eq-cc-return-real-2) the real return may also
 be computed as: 
 $$
-r_{t}^{\textrm{Real}}=r_{t}-\pi_{t}{c}=\ln(1.0588)-\ln(1.01)=0.047.
+r_{t}^{\textrm{Real}}=r_{t}-\pi_{t}^{c}=\ln(1.0588)-\ln(1.01)=0.047.
 $$
 
 \hfill{}$\blacksquare$
@@ -1198,7 +1206,7 @@ $$
 Using @eq-afterTaxReturn, the continuously compounded return adjusted
 for taxes is 
 $$
-r_{t}^{Atax} = ln \left(R_{t}(1-\tau) \right) = ln(R_{t}) + ln(1-\tau) = r_{t} + ln(1-\tau)
+r_{t}^{Atax} = ln \left(1+ R_{t}(1-\tau) \right) = ln(1 + (e^{r_t} - 1)(1-\tau)) \approx r_t(1-\tau)
 $$
 
 #### Return on a foreign investment
@@ -1264,7 +1272,7 @@ $$
 \index{Portfolio returns} Consider an investment in two assets named
 asset $A$ and asset $B$ (e.g. Amazon and Boeing stock). Let $V_{A}$ and
 $V_{B}$ denote the dollar amounts invested in assets A and B,
-respectively. you call such an investment in multiple assets a
+respectively. I call such an investment in multiple assets a
 *portfolio*. The total dollar amount invested in the portfolio is
 $V_p = V_A + V_B$. The shares of dollars invested in assets $A$ and $B$
 are:
@@ -1289,7 +1297,7 @@ $$
 The rate of return on a portfolio can be represented as a share weighted
 average of the rates of returns on the assets in the portfolio. To see
 this, let $R_{A}$ and $R_{B}$ denote the simple one-period returns on
-assets $A$ and $B$. You want to determine the simple one-period return on
+assets $A$ and $B$. I want to determine the simple one-period return on
 the portfolio defined by $(x_{A},x_{B})$ and initial wealth $V_p$. To do
 this, note that at the end of the holding period, the investments in
 assets $A$ and $B$ are worth $V_p \times x_{A}(1+R_{A})$ and
@@ -1342,11 +1350,11 @@ The one-month rate of return on the portfolio is then:
 $$
 R_{p,t}=(0.7391)(0.0588)+(0.2609)(-0.0667)=0.02609,
 $$
-The contributions of assets $A$ and $B$ to the portfolio return are: 
+The contributions of Microsoft and Starbucks to the portfolio return are: 
 $$
-x_{A}R_{A} = (0.7391)(0.0588) = 0.0435, ~ x_{B}R_{B} = (0.2609)(-0.0667) = -0.0174.
+x_{\textrm{msft}}R_{\textrm{msft}} = (0.7391)(0.0588) = 0.0435, ~ x_{\textrm{sbux}}R_{\textrm{sbux}} = (0.2609)(-0.0667) = -0.0174.
 $$ 
-Asset $A$ contributes positively and asset $B$ contributes negatively
+Microsoft contributes positively and Starbucks contributes negatively
 to the portfolio return. The portfolio value at the end of month $t$ is:
 $$
 V_{t}=V_{t-1}(1+R_{p,t})=\$1,150\times(1.02609)=\$1,180 
@@ -1388,8 +1396,11 @@ where $R_{i,t}$ is the one-period simple return on asset
 $i$. Asset $i$'s contribution to the portfolio return is
 $$
 \mathrm{ctr}_{i,p} = x_{i}R_{i,t}.
-$$ {#eq-portfolio-contribution} and
-$$\sum_{i=i}^n \mathrm{ctr}_{i,p} = \sum_{i=i}^n x_{i}R_{i,t} = R_{p,t}.$$
+$$ {#eq-portfolio-contribution} 
+and
+$$
+\sum_{i=1}^n \mathrm{ctr}_{i,p} = \sum_{i=1}^n x_{i}R_{i,t} = R_{p,t}.
+$$
 
 ### Multiperiod portfolio returns and rebalancing
 
@@ -1648,7 +1659,7 @@ At the end-of-month $t-1$, for the rebalanced portfolio you have
 \begin{align}
 V_{A,t-1} &= V_{A,t-2}\times (1 + R_{A,t-1}) = 625 \times (1 - 0.1429) = 535.69 \\
 V_{B,t-1} &= V_{B,t-2}\times (1 + R_{B,t-1}) = 625 \times (1 + 0.0909) = 681.81 \\
-V_{p,t-1} &= V_{A,t-2} + V_{B,t-2} = 535.69 + 681.81 = 1217.50 \\
+V_{p,t-1} &= V_{A,t-1} + V_{B,t-1} = 535.69 + 681.81 = 1217.50 \\
 x_{A,t-1} &= \frac{V_{A,t-1}}{V_{p,t-1}} = \frac{535.69}{1217.50} = 0.44 \\
 x_{B,t-1} &= \frac{V_{B,t-1}}{V_{p,t-1}} = \frac{681.81}{1217.50} = 0.56 
 \end{align} The end-of-month portfolio weights are $x_{A,t-1} = 0.44$
@@ -1662,7 +1673,7 @@ Finally, at the end-of-month $t$, for the rebalanced portfolio you have
 \begin{align}
 V_{A,t} &= V_{A,t-1}\times (1 + R_{A,t}) = 608.75 \times (1 + 0.1667) = 710.23 \\
 V_{B,t} &= V_{B,t-1}\times (1 + R_{B,t}) = 608.75 \times (1 - 0.3333) = 405.85 \\
-V_{p,t} &= V_{A,t-1} + V_{B,t-1} = 710.23 + 405.85 = 1116.08 \\
+V_{p,t} &= V_{A,t} + V_{B,t} = 710.23 + 405.85 = 1116.08 \\
 x_{A,t} &= \frac{V_{A,t}}{V_{p,t}} = \frac{710.23}{1116.08} = 0.64 \\
 x_{B,t} &= \frac{V_{B,t}}{V_{p,t}} = \frac{405.85}{1116.08} = 0.36 
 \end{align} The end-of-month portfolio weights are $x_{A,t} = 0.64$ and
@@ -1761,7 +1772,7 @@ $x_{\textrm{msft}}=0.25$, $x_{\textrm{sbux}}=0.75$,
 $R_{\textrm{msft},t}=0.0588$, $R_{\textrm{sbux},t}=-0.0503$ and
 $R_{p,t}=-0.02302$. Using (@eq-cc-portfolio-return), the continuously
 compounded portfolio return is: $r_{p,t}=\ln(1-0.02302)=\ln(0.977)=-0.02329.$ Using
-$r_{\textrm{msft},t}=\ln(1+0.0588)=0.0572$ and
+$r_{\textrm{msft},t}=\ln(1+0.0588)=0.0571$ and
 $r_{\textrm{sbux},t}=\ln(1-0.0503)=-0.05161,$ notice that: 
 $x_{\textrm{msft}}r_{\textrm{msft}}+x_{\textrm{sbux}}r_{\textrm{sbux}}=-0.02442\neq r_{p,t}$
 
@@ -1776,9 +1787,9 @@ returns and not continuously compounded returns.
 
 ## Return Calculations with Data in R {#sec-ReturnCalculationsR}
 
-This section discusses representing time series data in R using `xts`
-objects, the calculation of returns from historical prices in R, as well
-as the graphical display of prices and returns.
+In this section I discuss representing time series data in R using `xts`
+objects, calculating returns from historical prices in R, and
+displaying prices and returns graphically.
 
 ### Representing time series data using `xts` objects
 
@@ -1795,8 +1806,8 @@ are available as the `xts` objects `msftDailyPrices` and
     the split ratio associated with any stock splits.
 
 [^01-returncalculations-new-6]: See the Appendix Working with Time
-    Series Data in R for an overview of `xts` objects and Zivot (2016)
-    for a comprehensive coverage.
+    Series Data in R for an overview of `xts` objects and my book Zivot (2016)
+    for comprehensive coverage.
 
 ```{r}
 #| echo: true
@@ -2233,8 +2244,8 @@ two or more assets, plot the simple multi-period cumulative returns of
 each asset on the same graph. This type of graph, sometimes called an
 *equity curve*, shows how a one dollar investment amount in each asset
 grows over time. Better performing assets have higher equity curves. For
-simple returns, the *k*-period returns are
-$R_{t}(k)=\prod\limits _{j=0}^{k-1}(1+R_{t-j})$ and represent the growth
+simple returns, the *k*-period gross returns are
+$1+ R_{t}(k)=\prod\limits _{j=0}^{k-1}(1+R_{t-j})$ and represent the growth
 of one dollar invested for $k$ periods. For continuously compounded
 returns, the *k*-period returns are
 $r_{t}(k)=\sum\limits _{j=0}^{k-1}r_{t-j}$. However, this continuously
@@ -2412,8 +2423,8 @@ the portfolio return.
 
 ### Downloading financial data from the internet
 
-The data for the examples in this book, available in the
-**introcompFinr** package, were downloaded from
+I downloaded the data for the examples in this book, available in the
+**introcompfinr** package, from
 [finance.yahoo.com](https://finance.yahoo.com/) using the `getSymbols()`
 function from the \index{quantmod} **quantmod** package.
 
@@ -2445,15 +2456,15 @@ head(GOOG, 3)
 
 ## Further Reading: Return Calculations
 
-This chapter describes basic asset return calculations with an emphasis
-on equity calculations. Similar material is covered in Chapter 2 of
+In this chapter I described basic asset return calculations with an emphasis
+on equity returns. Similar material is covered in Chapter 2 of
 [@RuppertMatteson-2015]. Comprehensive coverage of general return
 calculations is given in [@Bacon-2008] and [@CCF-2009]. The virtues of
 portfolio rebalancing are discussed in [@Ang-2014] and [@Qian-2019].
 
-This chapter introduced you to the R packages **PerformanceAnalytics**,
-**quantmod**, and **xts** for working with financial time series. It is
-recommended to read the vignettes included in each of these packages.
+In this chapter I introduced you to the R packages **PerformanceAnalytics**,
+**quantmod**, and **xts** for working with financial time series. I
+recommend that you read the vignettes included in each of these packages.
 Jeff Ryan's original [quantmod page](http://www.quantmod.com/), while a
 bit outdated, has many useful examples of working with **quantmod** and
 **xts**. A good [online
@@ -2473,7 +2484,7 @@ comprehensive R archive network (CRAN).
 The computation of continuously compounded returns requires the use of
 natural logarithms. The natural logarithm function, $\ln(\cdot),$ is the
 inverse of the exponential function, $e^{(\cdot)}=\exp(\cdot),$ where
-$e^{1}=2.718.$ That is, $\ln(x)$ is defined such that $x=\ln(e^{x}).$
+$e^{1}=2.718.$ That is, $\ln(x)$ is defined such that $x=e^{\ln(x)}).$
 @fig-logexp plots $e^{x}$ and $\ln(x)$. Notice that $e^{x}$
 is always positive and increasing in $x$. $\ln(x)$ is monotonically
 increasing in $x$ and is only defined for $x>0.$ Also note that
@@ -2690,10 +2701,12 @@ financial crisis.
     the two investments?
 3.  Are the simple and continuously compounded returns close to each
     other?
-4.  Suppose you invested \$1,000 in each asset at the end of January,
-5.  How much would each investment be worth at the end of January, 2015?
-6.  What is the compound annual return on the two 5 year investments?
-7.  At the end of January, 2010, suppose you have $\$1,000$ to invest in
+
+Suppose you invested \$1,000 in each asset at the end of January,
+
+4.  How much would each investment be worth at the end of January, 2015?
+5.  What is the compound annual return on the two 5 year investments?
+6.  At the end of January, 2010, suppose you have $\$1,000$ to invest in
     VFINX and AAPL over the next 60 months (5 years). Suppose you
     purchase $\$400$ worth of VFINX and the remainder in AAPL. What are
     the portfolio weights in the two assets? Using the results from
