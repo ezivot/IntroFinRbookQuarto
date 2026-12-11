@@ -1,12 +1,12 @@
 # Matrix Algebra Review {#sec-Matrix-Algebra-Review}
 
-Updated: September 3, 2026
+Updated: December 11, 2026
 
 Copyright © Eric Zivot 2026
  
-This chapter reviews some basic matrix algebra concepts that we will
+This chapter reviews some basic matrix algebra concepts that I will
 use throughout the book. Many of the formulas that involve multiple
-variables that we derive in the book can be simplified using matrix
+variables that I derive in the book can be simplified using matrix
 algebra. This aids in understanding general concepts. For example,
 portfolio risk and return calculations for portfolios with more than
 two assets is easy to express using matrix algebra. If returns are
@@ -280,7 +280,7 @@ object with dimension $1\times n$.
 
 ## Basic Matrix Operations {#sec-Basic-Matrix-Operations}
 
-In this section we review the basic matrix operations of addition,
+In this section I review the basic matrix operations of addition,
 subtraction, scalar multiplication and multiplication.
 
 ### Addition and subtraction
@@ -356,7 +356,7 @@ matD
 ### Scalar multiplication
 \index{Scalar multiplication}
 
-Here we refer to the multiplication of a matrix by a scalar number.
+Here I refer to the multiplication of a matrix by a scalar number.
 This is also an element-by-element operation. For example, let $c=2$
 and, 
 $$
@@ -509,7 +509,7 @@ $$
 $$
 
 ::: {#exm-matrix-multiplication-in-r .example name="Matrix multiplication in R"}
-In R, matrix multiplication is performed with the `% * %`
+In R, matrix multiplication is performed with the `%*%`
 operator. For example:
 
 ```{r}
@@ -677,7 +677,7 @@ $$
 
 ::: {#exm-creating-a-diagonal-matrix-in-r .example name="Creating a diagonal matrix in R"}
 Diagonal matrices can be created with the `diag()` function.
-To create a $3\times3$ diagonal matrix with $\mbox{d}=(1,2,3)$ along
+To create a $3\times3$ diagonal matrix with $\mathbf{d}=(1,2,3)$ along
 the main diagonal, use
 
 ```{r}
@@ -748,12 +748,12 @@ x_{n}
 $$
 Last, consider the sum of cross products, 
 $$
-\sum_{k=1}^{n}x_{k}y_{k}=x_{1}y_{1}+\cdots x_{n}y_{n}.
+\sum_{k=1}^{n}x_{k}y_{k}=x_{1}y_{1}+\cdots + x_{n}y_{n}.
 $$
 This sum can be compactly represented by, 
 $$
 \mathbf{x}^{\prime}\mathbf{y}=\left[\begin{array}{ccc}
-x_{1} & \ldots & x_{n}:\end{array}\right]\cdot\left[\begin{array}{c}
+x_{1} & \ldots & x_{n} \end{array}\right]\cdot\left[\begin{array}{c}
 y_{1}\\
 \vdots\\
 y_{n}
@@ -819,7 +819,7 @@ $$ {#eq-eq2}
 As shown in @fig-MatrixReview2eqns, equations @eq-eq1
 and @eq-eq2 represent two straight lines which intersect at
 the point $x=2/3$ and $y=1/3$. This point of intersection is determined
-by solving for the values of $x$ and $y$ such that $x+y=2x-y$^[Soving for $x$ gives $x=2y$. Substituting this value into the equation
+by solving for the values of $x$ and $y$ such that $x+y=2x-y$^[Solving for $x$ gives $x=2y$. Substituting this value into the equation
 $x+y=1$ gives $2y+y=1$ and solving for $y$ gives $y=1/3$. Solving
 for $x$ then gives $x=2/3$.]
 
@@ -871,7 +871,7 @@ $$
 
 If there was a $(2\times2)$ matrix $\mathbf{B},$ with elements $b_{ij}$,
 such that $\mathbf{B\cdot A=I}_{2},$ where $\mathbf{I}_{2}$ is the
-$(2\times2)$ identity matrix, then we could *solve* for the
+$(2\times2)$ identity matrix, then you could *solve* for the
 elements in $\mathbf{z}$ as follows. In the equation $\mathbf{A\cdot z=b}$,
 pre-multiply both sides by $\mathbf{B}$ to give: 
 $$
@@ -900,27 +900,27 @@ $$
 If such a matrix $\mathbf{B}$ exists it is called the *inverse*
 of $\mathbf{A}$ and is denoted $\mathbf{A}^{-1}$. Intuitively, the
 inverse matrix $\mathbf{A}^{-1}$ plays a similar role as the inverse
-of a number. Suppose $a$ is a number; e.g., $a=2$. Then we know
+of a number. Suppose $a$ is a number; e.g., $a=2$. Then you know
 that $(1/a)\cdot a=a^{-1}a=1$. Similarly, in matrix algebra $\mathbf{A}^{-1}\mathbf{A=I}_{2}$
 where $\mathbf{I}_{2}$ is the identity matrix. Now, consider solving
 the equation $a\cdot x=b$. By simple division we have that $x=(1/a)\cdot b=a^{-1}\cdot b$.
-Similarly, in matrix algebra, if we want to solve the system of linear
+Similarly, in matrix algebra, if you want to solve the system of linear
 equations $\mathbf{Ax=b}$ we pre-multiply by $\mathbf{A}^{-1}$ and
 get the solution $\mathbf{x=A}^{-1}\mathbf{b}$. 
 
 
-Using $\mathbf{B=A}^{-1}$, we may express the solution for $\mathbf{z}$
+Using $\mathbf{B=A}^{-1}$, you may express the solution for $\mathbf{z}$
 as: 
 $$
 \mathbf{z=A}^{-1}\mathbf{b}.
 $$
-As long as we can determine the elements in $\mathbf{A}^{-1}$ then
-we can solve for the values of $x$ and $y$ in the vector $\mathbf{z}$.
+As long as you can determine the elements in $\mathbf{A}^{-1}$ then
+you can solve for the values of $x$ and $y$ in the vector $\mathbf{z}$.
 The system of linear equations has a solution as long as the two lines
-intersect, so we can determine the elements in $\mathbf{A}^{-1}$
+intersect, so you can determine the elements in $\mathbf{A}^{-1}$
 provided the two lines are not parallel. If the two lines are parallel,
 then one of the equations is a multiple of the other. In this case,
-we say that $\mathbf{A}$ is *not invertible*. \index{Invertible matrix}
+$\mathbf{A}$ is said to be *not invertible*. \index{Invertible matrix}
 
 
 There are general numerical algorithms for finding the elements of
@@ -943,7 +943,7 @@ a_{22} & -a_{12}\\
 $$ {#eq-inverse-of-a-2x2-matrix}
 where $\det(\mathbf{A})=a_{11}a_{22}-a_{21}a_{12}$ denotes the determinant\index{Matrix Determinant}
 of $\mathbf{A}$ and is assumed to be not equal to zero. By brute
-force matrix multiplication we can verify this formula: 
+force matrix multiplication you can verify this formula: 
 $$
 \begin{aligned}
 \mathbf{A}^{-1}\mathbf{A} & =\frac{1}{a_{11}a_{22}-a_{21}a_{12}}\left[\begin{array}{cc}
@@ -971,8 +971,8 @@ a_{22}a_{11}-a_{12}a_{21} & 0\\
 \end{array}\right].
 \end{aligned}
 $$
-Let's apply the above rule to find the inverse of $\mathbf{A}$ in
-our example linear system @eq-eq1 and  @eq-eq2: 
+Apply the above rule to find the inverse of $\mathbf{A}$ in
+the example linear system @eq-eq1 and  @eq-eq2: 
 $$
 \mathbf{A}^{-1}=\frac{1}{-1-2}\left[\begin{array}{cc}
 -1 & -1\\
@@ -995,7 +995,7 @@ $$
 0 & 1
 \end{array}\right].
 $$
-Our solution for $\mathbf{z}$ is then, 
+The solution for $\mathbf{z}$ is then, 
 $$
 \begin{aligned}
 \mathbf{z} & =\mathbf{A}^{-1}\mathbf{b}\\
@@ -1028,7 +1028,7 @@ matA = matrix(c(1,1,2,-1), 2, 2, byrow=TRUE)
 vecB = c(1,1)
 ```
 
-First we solve for $\mathbf{A}^{-1}$:^[Notice that the calculations in R do not show $\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}$
+First solve for $\mathbf{A}^{-1}$:^[Notice that the calculations in R do not show $\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}$
 exactly. The (1,2) element of $\mathbf{A}^{-1}\mathbf{A}$ is -5.552e-17,
 which for all practical purposes is zero. However, due to the limitations
 of machine calculations the result is not exactly zero.]
@@ -1041,7 +1041,7 @@ matA.inv%*%matA
 matA%*%matA.inv
 ```
 
-Then we solve the system $\mathbf{z}=\mathbf{A}^{-1}\mathbf{b}$:
+Then solve the system $\mathbf{z}=\mathbf{A}^{-1}\mathbf{b}$:
 
 ```{r}
 #| echo: true
@@ -1052,8 +1052,8 @@ z
 \hfill{}$\blacksquare$
 :::
 
-In general, if we have $n$ linear equations in $n$ unknown variables
-we may write the system of equations as 
+In general, if you have $n$ linear equations in $n$ unknown variables
+you may write the system of equations as 
 $$
 \begin{aligned}
 a_{11}x_{1}+a_{12}x_{2}+\cdots+a_{1n}x_{n} & =b_{1}\\
@@ -1062,7 +1062,7 @@ a_{21}x_{1}+a_{22}x_{2}+\cdots+a_{2n}x_{n} & =b_{2}\\
 a_{n1}x_{1}+a_{n2}x_{2}+\cdots+a_{nn}x_{n} & =b_{n}
 \end{aligned}
 $$
-which we may then express in matrix form as 
+which you may then express in matrix form as 
 $$
 \left[\begin{array}{cccc}
 a_{11} & a_{12} & \cdots & a_{1n}\\
@@ -1091,7 +1091,7 @@ $$
 $$
 where $\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}_n$ and $\mathbf{I}_{n}$ is the $(n\times n)$
 identity matrix. If the number of equations is greater than two, then
-we generally use numerical algorithms to find the elements in $\mathbf{A}^{-1}$.
+you generally use numerical algorithms to find the elements in $\mathbf{A}^{-1}$.
 
 ### Rank of a matrix
 \index{Matrix Rank}
@@ -1110,7 +1110,7 @@ a_{n1} & a_{n2} & \ldots & a_{nm}
 \mathbf{a}_{1} & \mathbf{a}_{2} & \ldots & \mathbf{a}_{m}\end{array}\right].
 $$
 Two vectors $\mathbf{a}_{1}$ and $\mathbf{a}_{2}$ are linearly independent
-if $c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}=0$ implies that $c_{1}=c_{2}=0$.
+if $c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}=\mathbf{0}$ implies that $c_{1}=c_{2}=0$.
 A set of vectors $\mathbf{a}_{1},\mathbf{a}_{2},\ldots,\mathbf{a}_{m}$
 are linearly independent if $c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}+\cdots+c_{m}\mathbf{a}_{m}=0$
 implies that $c_{1}=c_{2}=\cdots=c_{m}=0$. That is, no vector $\mathbf{a}_{i}$
@@ -1126,7 +1126,7 @@ number of linearly independent rows, and is given by $\mathrm{rank}(\mathbf{A}^{
 :::
 
 It turns out that the column rank and row rank of a matrix are the
-same. Hence, $\mathrm{rank}(\mathbf{A})$$=\mathrm{rank}(\mathbf{A}^{\prime})\leq\mathrm{min}(m,n)$.
+same. Hence, $\mathrm{rank}(\mathbf{A})=\mathrm{rank}(\mathbf{A}^{\prime})\leq\mathrm{min}(m,n)$.
 If $\mathrm{rank}(\mathbf{A})=m$ then $\mathbf{A}$ is called *full column rank*, and if $\mathrm{rank}(\mathbf{A})=n$ then $\mathbf{A}$
 is called *full row rank*. If $\mathbf{A}$ is not full rank
 then it is called *reduced rank*. 
@@ -1173,7 +1173,7 @@ a_{21} & a_{22} & \ldots & a_{2m}\\
 a_{n1} & a_{n2} & \ldots & a_{nm}
 \end{array}\right].
 $$
-In some situations we might want to partition $\mathbf{A}$ into sub-matrices
+In some situations you might want to partition $\mathbf{A}$ into sub-matrices
 containing sub-blocks of the elements of $\mathbf{A}$: 
 $$
 \mathbf{A}=\left[\begin{array}{cc}
@@ -1255,7 +1255,7 @@ $$
 \end{array}\right].
 $$
 If all of the sub-matrices of $\mathbf{A}$ and $\mathbf{B}$ are
-comformable then
+conformable then
 $$
 \mathbf{AB}=\left[\begin{array}{cc}
 \mathbf{A}_{11} & \mathbf{A}_{12}\\
@@ -1281,25 +1281,24 @@ $$
 $$
 Notice the interchange of the two off-diagonal blocks. 
 
-A partitioned matrix $\mathbf{A}$ with appropriate invertible sub-matrices
-$\mathbf{A}_{11}$ and $\mathbf{A}_{22}$ has a partitioned inverse
+A partitioned matrix $\mathbf{A}$ has a partitioned inverse
 of the form 
 $$
 \mathbf{A}^{-1}=\left[\begin{array}{cc}
 \mathbf{A}_{11} & \mathbf{A}_{12}\\
 \mathbf{A}_{21} & \mathbf{A}_{22}
 \end{array}\right]^{-1}=\left[\begin{array}{cc}
-\mathbf{A}_{11}^{-1}+\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & -\mathbf{A}_{11}\mathbf{A}_{12}\mathbf{C}^{-1}\\
+\mathbf{A}_{11}^{-1}+\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & -\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\\
 -\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & \mathbf{C}^{-1}
 \end{array}\right],
 $$
-where $\mathbf{C}=\mathbf{A}_{22}-\mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}$.
+where $\mathbf{C}=\mathbf{A}_{22}-\mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}$. This inverse requires the sub-matrices $\mathbf{A}_{11}$ and $\mathbf{C}$ to be invertible.
 This formula can be verified by direct calculation.
 
 ## Positive Definite Matrices {#sec-Positive-Definite-Matrices}
 
 ::: {#def-positive-definite-matrix name="Positive definite matrix"}
-Let $\mathbf{A}$ be an $n\times n$ symmetrix matrix. The matrix
+Let $\mathbf{A}$ be an $n\times n$ symmetric matrix. The matrix
 $\mathbf{A}$ is *positive definite*\index{Positive definite} if for any $n\times1$ vector
 $\mathbf{x\neq0}$
 $$
@@ -1319,7 +1318,7 @@ $$
 $$
 :::
 
-Hence, if $\mathbf{A}$ is positive semi-definite then there exists
+Hence, if $\mathbf{A}$ is positive semi-definite then there may exist
 some $n\times1$ vector $\mathbf{x}$ such that $\mathbf{Ax}=\mathbf{0}$,
 which implies that $\mathbf{A}$ does not have full rank $n$.
 
@@ -1330,8 +1329,8 @@ square root factorization of a positive number $a:$
 $$
 a=\sqrt{a}\times\sqrt{a}=a^{1/2}\times a^{1/2}.
 $$
-That is, we can factorize any positive number into the product of
-its square root. It turns out we can do a similar factorization for
+That is, you can factorize any positive number into the product of
+its square root. It turns out you can do a similar factorization for
 a positive definite and symmetric matrix.
 
 ::: {#prp-cholesky-factorization name="Cholesky factorization"}
@@ -1344,7 +1343,7 @@ where $\mathbf{C}$ is an $n\times n$ upper triangular matrix with
 non-negative diagonal elements called the *Cholesky factor*\index{Cholesky factorization} of
 $\mathbf{A}$. This factorization is also called a *matrix square root factorization*
 by defining the square root matrix $\mathbf{A}^{1/2}=\mathbf{C}$.
-Then we can write $\mathbf{A}=\mathbf{A}^{1/2\prime}\mathbf{A}^{1/2}$.
+Then you can write $\mathbf{A}=\mathbf{A}^{1/2\prime}\mathbf{A}^{1/2}$.
 ^[The Cholesky factorization is one way of defining the matrix square
 root, where the square root matrix is upper triangular. Other matrix
 square factorizations exist where the square root matrix is not necessarily
@@ -1394,7 +1393,7 @@ so that the two variables are perfectly correlated. Then
 chol(Rho, pivot=TRUE)
 ```
 
-Here, we see that one of the diagonal elements of the Cholesky factor
+Here, you see that one of the diagonal elements of the Cholesky factor
 is zero and that the correlation matrix is rank deficient.
 
 \hfill{}$\blacksquare$
@@ -1402,9 +1401,9 @@ is zero and that the correlation matrix is rank deficient.
 
 ## Multivariate Probability Distributions Using Matrix Algebra {#sec-Multivariate-Probability-Distributions-Using-Matrix-Algebra}
 
-In this section, we show how matrix algebra can be used to simplify
+In this section, I show how matrix algebra can be used to simplify
 many of the messy expressions concerning expectations and covariances
-between multiple random variables, and we show how certain multivariate
+between multiple random variables, and I show how certain multivariate
 probability distributions (e.g., the multivariate normal distribution)
 can be expressed using matrix algebra.
 
@@ -1451,7 +1450,7 @@ $$
 \end{array}\right) .
 $$ {#eq-vector-covariance-matrix}
 
-For the case $n=2$, we have by direct calculation 
+For the case $n=2$, you get by direct calculation 
 $$
 \begin{aligned}
 E[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}] & =E\left[\left(\begin{array}{l}
@@ -1545,7 +1544,7 @@ $$
 \mathrm{var}(Y)=\mathrm{var}(\mathbf{a}^{\prime}\mathbf{X}) = E[(\mathbf{a}^{\prime}\mathbf{X}-\mathbf{a}^{\prime}\boldsymbol{\mu})^{2}]
 =E[(\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu}))^{2}]
 $$ {#eq-variance-linear-combination}
-since $Y=\mathbf{a}^{\prime}\mathbf{X}$ is a scalar. Now we use a
+since $Y=\mathbf{a}^{\prime}\mathbf{X}$ is a scalar. Now you can use a
 trick from matrix algebra. If $z$ is a scalar (think of $z=2$) then
 $z^{\prime}z=z\cdot z^{\prime}=z^{2}$. Let $z=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})$
 and so $z\cdot z^{\prime}=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{a}$.
@@ -1566,7 +1565,7 @@ $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$. Let $\mathbf{a}=
 and $\mathbf{b}=(b_{1},\ldots,b_{n})^{\prime}$ be $n\times1$ vectors
 of constants, and consider the random variable $Y=\mathbf{a}^{\prime}\mathbf{X}=a_{1}X_{1}+\cdots+a_{n}X_{n}$
 and $Z=\mathbf{b}^{\prime}\mathbf{X}=b_{1}X_{1}+\cdots+b_{n}X_{n}$.
-From the definition of covariance we have: 
+From the definition of covariance you have: 
 $$
 \mathrm{cov}(Y,Z)=E[(Y-E[Y])(Z-E[Z])]
 $$
@@ -1575,13 +1574,13 @@ $$
 \begin{aligned}
 \mathrm{cov}(\mathbf{a}^{\prime}\mathbf{X,b}^{\prime}\mathbf{X}) & =E[(\mathbf{a}^{\prime}\mathbf{X}-\mathbf{a}^{\prime}\boldsymbol{\mu})(\mathbf{b}^{\prime}\mathbf{X-b}^{\prime}\boldsymbol{\mu})] \\
  & =E[\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})] \\
- & =E[\mathbf{a}^{\prime}(\mathbf{X}-\mu)(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{b}]  \\
- & =\mathbf{a}^{\prime}E[(\mathbf{X}\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}]\mathbf{b}  \\
+ & =E[\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{b}]  \\
+ & =\mathbf{a}^{\prime}E[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}]\mathbf{b}  \\
  & =\mathbf{a}^{\prime}\boldsymbol{\Sigma} \mathbf{b}.
 \end{aligned}
 $$ {#eq-variance-two-linear-combinations}
 Since $\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})$ and $\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})$
-are scalars, we can use the trick: 
+are scalars, you can use the trick: 
 $$
 \mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})=
 \mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}\boldsymbol{\mu})^{\prime}\mathbf{b}.
@@ -1593,7 +1592,7 @@ Consider the $n\times 1$ random vector $\mathbf{X}$ with mean vector
 $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$. Let $\mathbf{A}$
 be an $m\times n$ matrix. Then the $m\times 1$ random vector $\mathbf{Y}=\mathbf{AX}$
 represents $m$ linear functions of $\mathbf{X}$. By the linearity
-of expectation, we have $E[\mathbf{Y}]=\mathbf{A}E[\mathbf{X}]=\mathbf{A}\boldsymbol{\mu}.$
+of expectation, you have $E[\mathbf{Y}]=\mathbf{A}E[\mathbf{X}]=\mathbf{A}\boldsymbol{\mu}.$
 The $m\times m$ covariance matrix of $\mathbf{Y}$ is given by
 $$
 \begin{aligned}
@@ -1610,7 +1609,7 @@ $$ {#eq-variance-vector-linear-combinations}
 
 Consider $n$ random variables $X_{1},\ldots,X_{n}$ and assume they
 are jointly normally distributed. Define the $n\times1$ vectors $\mathbf{X}=(X_{1},\ldots,X_{n})^{\prime}$,
-$\mathbf{x}=(x_{1},\ldots,x_{n})^{\prime}$ and $\mu=(\mu_{1},\ldots,\mu_{n})^{\prime}$,
+$\mathbf{x}=(x_{1},\ldots,x_{n})^{\prime}$ and $\boldsymbol{\mu}=(\mu_{1},\ldots,\mu_{n})^{\prime}$,
 and the $n\times n$ covariance matrix: 
 $$
 \boldsymbol{\Sigma}=\left(\begin{array}{cccc}
@@ -1626,7 +1625,7 @@ with mean vector $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$.
 The pdf of the multivariate normal distribution can be compactly expressed
 as: 
 \begin{align*}
-f(\mathbf{x}) & =\frac{1}{2\pi^{n/2}\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}\\
+f(\mathbf{x}) & =\frac{1}{(2\pi)^{n/2}\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}\\
  & =(2\pi)^{-n/2}\det(\boldsymbol{\Sigma})^{-1/2}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}.
 \end{align*}
 
@@ -1634,7 +1633,7 @@ f(\mathbf{x}) & =\frac{1}{2\pi^{n/2}\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}
 Let $\mathbf{Z}=(Z_{1},\ldots,Z_{n})^{\prime}$ denote a vector of
 $n$ iid standard normal random variables. Then $\mathbf{Z}\sim N(\mathbf{0},\,\mathbf{I}_{n})$
 where $\mathbf{I}_{n}$ denotes the $n-$dimensional identity matrix.
-Given $\mathbf{Z}$, we would like to create a random vector $\mathbf{X}$
+Given $\mathbf{Z}$, you would like to create a random vector $\mathbf{X}$
 such that $\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).$ Let
 $\boldsymbol{\Sigma}^{1/2}$ denote the upper triangular Cholesky factor of $\boldsymbol{\Sigma}$
 such that $\boldsymbol{\Sigma}=\boldsymbol{\Sigma}^{1/2 \prime}\boldsymbol{\Sigma}^{1/2}.$
@@ -1644,8 +1643,8 @@ $$
 $$
 Then 
 \begin{eqnarray*}
-E[\mathbf{X}] & = & \boldsymbol{\mu}+\boldsymbol{\Sigma}^{1/2}E[\mathbf{Z}]=\boldsymbol{\mu},\\
-\mathrm{var}(\mathbf{X}) & = & \mathrm{var}\left(\boldsymbol{\Sigma}^{1/2}\mathbf{Z}\right)=\boldsymbol{\Sigma}^{1/2 \prime}\mathrm{var}(\mathbf{Z})\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}^{1/2 \prime}\mathbf{I}_{n}\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}.
+E[\mathbf{X}] & = & \boldsymbol{\mu}+\boldsymbol{\Sigma}^{1/2\prime}E[\mathbf{Z}]=\boldsymbol{\mu},\\
+\mathrm{var}(\mathbf{X}) & = & \mathrm{var}\left(\boldsymbol{\Sigma}^{1/2\prime}\mathbf{Z}\right)=\boldsymbol{\Sigma}^{1/2 \prime}\mathrm{var}(\mathbf{Z})\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}^{1/2 \prime}\mathbf{I}_{n}\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}.
 \end{eqnarray*}
 Hence, $\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).$ 
 
@@ -1653,14 +1652,14 @@ Hence, $\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).$
 :::
 
 ::: {#exm-simulating-multivariate-normal-random-vectors-in-r .example name="Simulating multivariate normal random vectors in R"}
-Here, we illustrate how to simulate $\mathbf{X} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ where $\boldsymbol{\mu} = (1,1)^{\prime}$ and
+Here, I illustrate how to simulate $\mathbf{X} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ where $\boldsymbol{\mu} = (1,1)^{\prime}$ and
 $$
 \boldsymbol{\Sigma} = \left(\begin{array}{ll}
 1 & 1\\
 1 & 4
 \end{array}\right)
 $$
-First, specify the mean vector and covariance matrix for the the bivariate normal distribution:
+First, specify the mean vector and covariance matrix for the bivariate normal distribution:
 ```{r}
 mu.vec = c(1,1)
 sigma.1 = 1
@@ -1725,7 +1724,7 @@ terms and six covariance terms. Hence, with three assets there are
 twice as many covariance terms than variance terms contributing to
 portfolio variance. Even with three assets, the algebra representing
 the portfolio characteristics @eq-Rpx - @eq-var-px
-is cumbersome. We can greatly simplify the portfolio algebra using
+is cumbersome. You can greatly simplify the portfolio algebra using
 matrix notation. 
 
 
@@ -1746,7 +1745,7 @@ The probability distribution of the random return vector $\mathbf{R}$
 is simply the joint distribution of the elements of $\mathbf{R}$.
 Here all returns are jointly normally distributed and this joint distribution
 is completely characterized by the means, variances and covariances
-of the returns. We can easily express these values using matrix notation
+of the returns. You can easily express these values using matrix notation
 as follows. The $3\times1$ vector of portfolio expected values is:
 $$
 E[\mathbf{R}]=E\left[\left(\begin{array}{c}
@@ -1794,7 +1793,7 @@ R_{C}
 $$
 Similarly, the expected return on the portfolio is: 
 \begin{align*}
-\mu_{p,x} & =E[\mathbf{x}^{\prime}\mathbf{R]=x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\mu\\
+\mu_{p,x} & =E[\mathbf{x}^{\prime}\mathbf{R}] = \mathbf{x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\boldsymbol{\mu}\\
  & =(x_{A},x_{B},x_{C})\cdot\left(\begin{array}{c}
 \mu_{A}\\
 \mu_{B}\\
@@ -1817,7 +1816,7 @@ x_{C}
 Finally, the condition that the portfolio weights sum to one can be
 expressed as: 
 $$
-\mathbf{x}^{\prime}\mathbf{1}=(x_{A},x_{B},x_{B})\cdot\left(\begin{array}{c}
+\mathbf{x}^{\prime}\mathbf{1}=(x_{A},x_{B},x_{C})\cdot\left(\begin{array}{c}
 1\\
 1\\
 1
@@ -1832,13 +1831,13 @@ The return on this portfolio is:
 $$
 R_{p,y}=\mathbf{y}^{\prime}\mathbf{R}=y_{A}R_{A}+y_{B}R_{B}+y_{C}R_{C}.
 $$
-We often need to compute the covariance between the return on portfolio
+You often need to compute the covariance between the return on portfolio
 $\mathbf{x}$ and the return on portfolio $\mathbf{y}$, $\mathrm{cov}(R_{p,x},R_{p,y})$.
 This can be easily expressed using matrix algebra: 
 $$
 \begin{aligned}
 \sigma_{xy} & =\mathrm{cov}(R_{p,x},R_{p,y})=\mathrm{cov}(\mathbf{x}^{\prime}\mathbf{R},\mathbf{y}^{\prime}\mathbf{R})\\
- & =E[(\mathbf{x}^{\prime}\mathbf{R}-\mathbf{x}^{\prime}\boldsymbol{\mu}])(\mathbf{y}^{\prime}\mathbf{R}-\mathbf{y}^{\prime}\boldsymbol{\mu})]=E[\mathbf{x}^{\prime}(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}\mathbf{y}]\\
+ & =E[(\mathbf{x}^{\prime}\mathbf{R}-\mathbf{x}^{\prime}\boldsymbol{\mu})(\mathbf{y}^{\prime}\mathbf{R}-\mathbf{y}^{\prime}\boldsymbol{\mu})]=E[\mathbf{x}^{\prime}(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}\mathbf{y}]\\
  & =\mathbf{x}^{\prime}E[(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}]\mathbf{y}=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{y}.
 \end{aligned}
 $$
@@ -1876,7 +1875,7 @@ $$
 $$ {#eq-matrix-deriv-1}
 $$
 \begin{aligned}
-\underset{n\times1}{\frac{\partial}{\partial\mathbf{x}}}\mathbf{Ax} & =\left(\begin{array}{c}
+\underset{n\times n}{\frac{\partial}{\partial\mathbf{x}}}\mathbf{Ax} & =\left(\begin{array}{c}
 \frac{\partial}{\partial x_{1}}\left(\mathbf{Ax}\right)^{\prime}\\
 \vdots\\
 \frac{\partial}{\partial x_{n}}\left(\mathbf{Ax}\right)^{\prime}
@@ -1893,7 +1892,7 @@ $$
 \end{aligned}
 $$ {#eq-matrix-deriv-3}
 
-We will demonstrate these results with simple examples. Let, 
+I will demonstrate these results with simple examples. Let, 
 $$
 \mathbf{A}=\left(\begin{array}{cc}
 a & b\\
@@ -1950,7 +1949,7 @@ a & b\\
 b & c
 \end{array}\right)=\mathbf{A.}
 $$
-Finally, consider @eq-matrix-deriv-3. We have, 
+Finally, consider @eq-matrix-deriv-3. You have, 
 $$
 \mathbf{x}^{\prime}\mathbf{Ax}=\left(\begin{array}{cc}
 x_{1} & x_{2}\end{array}\right)\left(\begin{array}{cc}
@@ -1990,7 +1989,7 @@ $$
 $$
 and approximates how much portfolio volatility changes when the allocation
 to asset *i* increases by a small amount. Using the chain rule
-and matrix derivatives we can compute the entire vector of asset marginal
+and matrix derivatives you can compute the entire vector of asset marginal
 contributions at once: 
 
 $$
@@ -2008,7 +2007,7 @@ row of $\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}}$.
 
 ::: {#exm-finding-the-global-minimum-variance-portfolio .example name="Finding the global minimum variance portfolio"}
 Let $\mathbf{R}$ denote an $n\times1$ random vector of asset returns
-with $E[\mathbf{R}]=\mu$ and $\mathrm{var}(\mathbf{R})=\boldsymbol{\Sigma}$.
+with $E[\mathbf{R}]=\boldsymbol{\mu}$ and $\mathrm{var}(\mathbf{R})=\boldsymbol{\Sigma}$.
 The global minimum variance portfolio (see Chapter @sec-Introduction-to-Portfolio-Theory, @sec-Efficient-portfolios-with-two-risky-assets)
 $\mathbf{m}$ solves the constrained minimization problem: 
 $$
@@ -2121,9 +2120,9 @@ $$
 0.04\\
 0.02
 \end{array}\right],\,\Sigma=\left[\begin{array}{ccc}
-0.10 & 0.30 & 0.10\\
-0.30 & 0.15 & -0.20\\
-0.10 & -0.20 & 0.08
+0.10 & 0.03 & 0.01\\
+0.03 & 0.15 & -0.02\\
+0.01 & -0.02 & 0.08
 \end{array}\right].
 $$
 Use R to answer the following questions.
