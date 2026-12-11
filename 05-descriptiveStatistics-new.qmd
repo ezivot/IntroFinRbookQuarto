@@ -1,6 +1,6 @@
 # Descriptive Statistics for Financial Data {#sec-Descriptive-Statistics-for-Financial-Data}
 
-Updated: September 4, 2026
+Updated: December 11, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -798,7 +798,6 @@ par(mfrow=c(1,1))
 distribution with 3 degrees-of-freedom which has fatter tails than the normal distribution.
 Notice how the normal QQ-plot deviates from the straight line for both large and small quantiles of the normal
 distribution. This S-shape tells us that both extremely small and extremely large empirical quantiles (on the vertical axis) are larger (in absolute value) than the corresponding theoretical quantiles of the normal distribution. 
-:::
 
 ```{r}
 #| label: fig-DSqqplotrightskew

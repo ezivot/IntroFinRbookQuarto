@@ -1,6 +1,7 @@
 # Review of Random Variables {#sec-Review-of-Random-Variables}
 
-Updated: September 1, 2026
+Updated: December 11, 2026
+
 Copyright © Eric Zivot 2026
 
 In this chapter I give a review of probability concepts that are necessary for
@@ -332,9 +333,9 @@ or another, are given in tables in almost every introductory statistics
 book and standard statistical software can be used to find these areas.
 Some useful approximate results are: 
 \begin{align*}
-\Pr(-1 & \leq X\leq1)\approx0.67,\\
+\Pr(-1 & \leq X\leq1)\approx0.68,\\
 \Pr(-2 & \leq X\leq2)\approx0.95,\\
-\Pr(-3 & \leq X\leq3)\approx0.99.
+\Pr(-3 & \leq X\leq3)\approx0.997.
 \end{align*}
 
 
@@ -376,7 +377,7 @@ x<-0.3\\
 0\leq x<0.1\\
 0.1\leq x<0.2\\
 0.2\leq x<0.5\\
-x>0.5
+x \geq 0.5
 \end{array}
 $$
 and is illustrated in @fig-figProbReviewDiscreteCDF.
@@ -402,7 +403,7 @@ axis(1, at=x.vals)
 The cdf for the uniform distribution over $[a,b]$ can be determined
 analytically: 
 \begin{align*}
-F_{X}(x) & =\Pr(X<x)=\int_{-\infty}^{x}f(t)~dt\\
+F_{X}(x) & =\Pr(X\leq x)=\int_{-\infty}^{x}f(t)~dt\\
  & =\frac{1}{b-a}\int_{a}^{x}~dt=\frac{1}{b-a}[t]_{a}^{x}=\frac{x-a}{b-a}.
 \end{align*}
 You can determine the pdf of $X$ directly from the cdf via, 
@@ -476,7 +477,7 @@ q_{0.05}=F_{X}^{-1}(.05),q_{0.5}=F_{X}^{-1}(.5).
 $$
 The inverse cdf $F_{X}^{-1}$ is sometimes called the *quantile function*\index{Quantile function}.
 
-::: {#exm-example208 name="Quantiles from a uniform distribution"}
+::: {#exm-example208b name="Quantiles from a uniform distribution"}
 Let $X\sim U[a,b]$ where $b>a$. Recall, the cdf of $X$ is given
 by: 
 $$
@@ -745,13 +746,15 @@ $$ {#eq-expected-value-cts}
 
 ::: {#exm-example215 name="Expected value of a uniform random variable"} 
 Suppose $X$ has a uniform distribution over the interval $[a,b]$.
-Then, 
-\begin{align*}
+Then,
+$$
+\begin{aligned}
 E[X] & =\frac{1}{b-a}\int_{a}^{b}x~dx=\frac{1}{b-a}\left[\frac{1}{2}x^{2}\right]_{a}^{b}\\
  & =\frac{1}{2(b-a)}\left[b^{2}-a^{2}\right]\\
  & =\frac{(b-a)(b+a)}{2(b-a)}=\frac{b+a}{2}.
-\end{align*}
-If $b=-1$ and $a=1$, then $E[X]=0$.
+\end{aligned}
+$$
+If $a=-1$ and $b=1$, then $E[X]=0$.
 \hfill{}$\blacksquare$
 :::
 
@@ -887,9 +890,9 @@ normal distribution, areas under the general normal curve cannot be
 computed analytically. Using numerical approximations, it can be shown
 that: 
 \begin{align*}
-\Pr(\mu_{X}-\sigma_{X} & <X<\mu_{X}+\sigma_{X})\approx0.67,\\
+\Pr(\mu_{X}-\sigma_{X} & <X<\mu_{X}+\sigma_{X})\approx0.68,\\
 \Pr(\mu_{X}-2\sigma_{X} & <X<\mu_{X}+2\sigma_{X})\approx0.95,\\
-\Pr(\mu_{X}-3\sigma_{X} & <X<\mu_{X}+3\sigma_{X})\approx0.99.
+\Pr(\mu_{X}-3\sigma_{X} & <X<\mu_{X}+3\sigma_{X})\approx0.997.
 \end{align*}
 Hence, for a general normal random variable about 95\% of the time
 you expect to see values within $\pm$ 2 standard deviations from its
@@ -1041,7 +1044,7 @@ from calculus and is given by:
 $$
 f(y)=\frac{1}{y\sigma_{X}\sqrt{2\pi}}e^{-\frac{(\ln y-\mu_{X})^{2}}{2\sigma_{X}^{2}}}.
 $$ {#eq-lognormal-density}
-Due to the exponential transformation, $Y$ is only defined for non-negative
+Due to the exponential transformation, $Y$ is only defined for positive
 values. It can be shown that: 
 $$
 \begin{aligned}
@@ -1053,7 +1056,7 @@ $$ {#eq-log-normal-moments}
 ::: {#exm-example225 name="Log-normal distribution for simple returns"}
 Let $r_{t}=\ln(P_{t}/P_{t-1})$ denote the continuously compounded
 monthly return on an asset and assume that $r_{t}\sim N(0.05,(0.50)^{2})$.
-That is, $\mu_{r}=0.05$ and $\sigma_{r}=0.50$. Let $R_{t}=(P_{t}-P_{t-1})/P_{t}$
+That is, $\mu_{r}=0.05$ and $\sigma_{r}=0.50$. Let $R_{t}=(P_{t}-P_{t-1})/P_{t-1}$
 denote the simple monthly return. The relationship between $r_{t}$
 and $R_{t}$ is given by $r_{t}=\ln(1+R_{t})$ and $1+R_{t}=e^{r_{t}}$.
 Since $r_{t}$ is normally distributed, $1+R_{t}$ is log-normally
@@ -1061,10 +1064,12 @@ distributed. Notice that the distribution of $1+R_{t}$ is only defined
 for positive values of $1+R_{t}$. This is appropriate since the smallest
 value that $R_{t}$ can take on is $-1$. Using @eq-log-normal-moments,
 the mean and variance for $1+R_{t}$ are given by: 
-\begin{align*}
+$$
+\begin{aligned}
 \mu_{1+R} & =e^{0.05+(0.5)^{2}/2}=1.191\\
-\sigma_{1+R}^{2} & =e^{2(0.05)+(0.5)^{2}}(e^{(0.5)^{2}}-1)=0.563
-\end{align*}
+\sigma_{1+R}^{2} & =e^{2(0.05)+(0.5)^{2}}(e^{(0.5)^{2}}-1)=0.403
+\end{aligned}
+$$
 The pdfs for $r_{t}$ and $R_{t}$ are shown in @fig-figNormalLognormal.
 \hfill{}$\blacksquare$
 :::
@@ -1155,7 +1160,7 @@ $\mu_{X}=0.1$ and $\sigma_{X}=0.141$, it follows that:
 Suppose $X$ has a general normal distribution with mean $\mu_{X}$
 and variance $\sigma_{X}^{2}$. Then it can be shown that: 
 $$
-\mathrm{skew}(X)=\int_{-\infty}^{\infty}\frac{(x-\mu_{X})^{3}}{\sigma_{X}^{3}}\cdot\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{1}{2\sigma_{X}^{2}}\left(x-\mu_{X}\right)^{2}}~dx=0.
+\mathrm{skew}(X)=\int_{-\infty}^{\infty}\frac{(x-\mu_{X})^{3}}{\sigma_{X}^{3}}\cdot\frac{1}{\sqrt{2\pi\sigma_{X}^{2}}}e^{-\frac{1}{2\sigma_{X}^{2}}\left(x-\mu_{X}\right)^{2}}~dx=0.
 $$
 This result is expected since the normal distribution is symmetric
 about it's mean value $\mu_{X}$.
@@ -1236,7 +1241,7 @@ that for a normal; if excess kurtosis is less than zero, then kurtosis
 is less than that for a normal.
 
 #### The Student's t Distribution
-\index{Studnet's t distribution}
+\index{Student's t distribution}
 The kurtosis of a random variable gives information on the tail thickness
 of its distribution. The normal distribution, with kurtosis equal
 to three, gives a benchmark for the tail thickness of symmetric distributions.
@@ -1257,7 +1262,7 @@ E[X] & =0,~v>1\\
 \end{align*}
 The parameter $v$ controls the scale and tail thickness of the distribution.
 If $v$ is close to four, then the kurtosis is large and the tails
-are thick. If $v<4$, then $\mathrm{kurt}(X)=\infty$. As $v\rightarrow\infty$
+are thick. If $v\leq4$, then $\mathrm{kurt}(X)=\infty$.y$. As $v\rightarrow\infty$
 the Student's t pdf approaches that of a standard normal random variable
 and $\mathrm{kurt}(X)=3$. @fig-ProbReviewStudentT
 shows plots of the Student's t density for various values of $v$.
@@ -1311,11 +1316,13 @@ $$
 Y=g(X)=aX+b.
 $$
 Then the following results hold: 
-\begin{align*}
+$$
+\begin{aligned}
 \mu_{Y} & =E[Y]=a\cdot E[X]+b=a\cdot\mu_{X}+b,\\
-\sigma_{Y}^{2} & =\mathrm{var}(Y)=a^{2}\mathrm{var}(X)=a^{2}\sigma_{X}^{2},\\
-\sigma_{Y} & =\mathrm{sd}(Y)=a\cdot\mathrm{sd}(X)=a\cdot\sigma_{X}.
-\end{align*}
+\sigma_{Y}^{2} & =\mathrm{var}(Y)=a^{2}\cdot \mathrm{var}(X)=a^{2}\cdot \sigma_{X}^{2},\\
+\sigma_{Y} & =\mathrm{sd}(Y)=\lvert a\rvert \cdot \mathrm{sd}(X)=\lvert a \rvert \cdot\sigma_{X}.
+\end{aligned}
+$$
 The first result shows that expectation is a linear operation. That
 is, 
 $$
@@ -1437,8 +1444,8 @@ $Z_{v}$ is called a *standardized Student's t*\index{Standardized Student's t}
 random variable with $v$ degrees of freedom since $E[Z_{v}]=0$ and $\mathrm{var}(Z_{v})=\left(\frac{v-2}{v}\right)\mathrm{var}(X)=\left(\frac{v-2}{v}\right)\left(\frac{v}{v-2}\right)=1$.
 Then
 \begin{eqnarray*}
-E[Y] & = & \mu+\sigma E[Z]=\mu,\\
-\mathrm{var}(Y) & = & \sigma^{2}\mathrm{var}(Z)=\sigma^{2}.
+E[Y] & = & \mu+\sigma E[Z_{v}]=\mu,\\
+\mathrm{var}(Y) & = & \sigma^{2}\mathrm{var}(Z_{v})=\sigma^{2}.
 \end{eqnarray*}
 
 I use the notation $Y \sim t_{v}(\mu, \sigma^{2})$ to denote that $Y$ has a 
@@ -1448,7 +1455,7 @@ I use the notation $Y \sim t_{v}(\mu, \sigma^{2})$ to denote that $Y$ has a
 
 ::: {#exm-example236 name="Location scale return model for asset returns"}
 Let $r$ denote the monthly continuously compounded return on an asset with
-$E[r]=\mu$ and $\mathrm{var}(R)=\sigma^{2}$. If $r$ has a normal distribution or a 
+$E[r]=\mu_{r}$ and $\mathrm{var}(r)=\sigma_{r}^{2}$. If $r$ has a normal distribution or a 
 general Student's t distribution, then $r$ can be expressed as: 
 $$
 r=\mu_{r}+\sigma_{r}\cdot\varepsilon,
@@ -1519,31 +1526,34 @@ $$
 Question (iii) can be answered in two equivalent ways. First, use
 $R\sim N(0.05,(0.10)^{2})$ and solve for the 5\% quantile of Microsoft
 Stock using @eq-normal-quantile^[Using R, $z_{.05}=\mathrm{qnorm}(0.05)=-1.645$.]:
-\begin{align*}
+
+$$
+\begin{aligned}
 \Pr(R & <q_{.05}^{R})=0.05\\
- & \Rightarrow q_{.05}^{R}=\mu_{R}+\sigma_{R}\cdot z_{.05}=0.05+0.10\cdot(-1.645)=-0.114.
-\end{align*}
-That is, with 5\% probability the return on Microsoft stock is -11.4\%
-or less. Now, if the return on Microsoft stock is -11.4\% the loss
+ & \Rightarrow q_{.05}^{R}=\mu_{R}+\sigma_{R}\cdot z_{.05}=0.05+0.10\cdot(-1.645)=-0.1145.
+\end{aligned}
+$$
+That is, with 5\% probability the return on Microsoft stock is -11.45\%
+or less. Now, if the return on Microsoft stock is -11.45\% the loss
 in investment value that occurs with 5\% probability is
 $$
-\mathrm{VaR}_{0.05} = W_{0}\cdot q_{.05}^{R} = \$10,000\cdot(0.114)= -\$1,144.
+W_{0}\cdot q_{.05}^{R} = \$10,000\cdot(-0.1145)= -\$1,145.
 $$
-Since losses are typically reported as positive numbers, $\mathrm{VaR}_{0.05} = \$1,144$
+Since losses are typically reported as positive numbers, $\mathrm{VaR}_{0.05} = -W_{0}\cdot q_{.05}^{R} = \$1,145$
 is the 5\% VaR over the next month on the \$10,000 investment in Microsoft
 stock. 
 
 For the second method, use $W_{1}$ ~ $N(\$10,500,(\$1,000)^{2})$
 and solve for the $5\%$ quantile of end-of-month wealth directly:
 $$
-\Pr(W_{1}<q_{.05}^{W_{1}})=0.05\Rightarrow q_{.05}^{W_{1}}=\$8,856.
+\Pr(W_{1}<q_{.05}^{W_{1}})=0.05\Rightarrow q_{.05}^{W_{1}}=\$8,855.
 $$
-This corresponds to a loss of investment value of \$10,000-\$8,856=\$1,144.
+This corresponds to a loss of investment value of \$10,000-\$8,855=\$1,145.
 Hence, if $W_{0}$ represents the initial wealth and $q_{.05}^{W_{1}}$
 is the 5\% quantile of the distribution of $W_{1}$ then the 5\% VaR
 is: 
 $$
-\textrm{ VaR}_{.05}=W_{0}-q_{.05}^{W_{1}}=\$10,000-\$8,856=\$1,144.
+\textrm{ VaR}_{.05}=W_{0}-q_{.05}^{W_{1}}=\$10,000-\$8,855=\$1,145.
 $$
 
 The following is the usual definition of VaR.
@@ -1566,7 +1576,7 @@ number (hence the multiplication by minus one as $q_{\alpha}^{R} < 0$ for small 
 
 The above calculations illustrate how to calculate VaR using
 the normal distribution for simple returns. However, as argued in
-Example 31, the normal distribution may not be appropriate for characterizing
+@exm-example223, the normal distribution may not be appropriate for characterizing
 the distribution of simple returns and may be more appropriate for
 characterizing the distribution of continuously compounded returns.
 Let $R$ denote the simple monthly return, let $r=\ln(1+R)$ denote
@@ -1652,7 +1662,7 @@ $S_{X}$ and $S_{Y}$, respectively. The likelihood that $X$ and
 $Y$ takes values in the joint sample space $S_{XY}=S_{X}\times S_{Y}$ (Cartesian 
 product of the individual sample spaces) is determined by the *joint probability distribution* $p(x,y)=\Pr(X=x,Y=y).$ The function $p(x,y)$ satisfies: 
 
--  (i) $p(x,y)>0$ for $x,y\in S_{XY}$; 
+-  (i) $p(x,y)\geq0$ for $x,y\in S_{XY}$; 
 -  (ii) $p(x,y)=0$ for $x,y\notin S_{XY}$; 
 -  (iii) $\sum_{x,y\in S_{XY}}p(x,y)=\sum_{x\in S_{X}}\sum_{y\in S_{Y}}p(x,y)=1$. 
 
@@ -1700,7 +1710,7 @@ What is $\Pr(X=0)$ regardless of the value of $Y$? Now $X$ can
 occur if $Y=0$ or if $Y=1$ and since these two events are mutually
 exclusive you get: 
 $$
-\Pr(X=0)=\Pr(X=0,Y=0)+\Pr(X=0,Y=1)=0+1/8=1/8.
+\Pr(X=0)=\Pr(X=0,Y=0)+\Pr(X=0,Y=1)=1/8+0=1/8.
 $$
 Notice that this probability is equal to the horizontal (row) sum
 of the probabilities in the table at $X=0$. You can find $\Pr(Y=1)$
@@ -1742,8 +1752,7 @@ For random variables in Table @tbl-bivariateDistn, suppose
 you know that the random variable $Y$ takes on the value $Y=0$. How
 does this knowledge affect the likelihood that $X$ takes on the values
 0, 1, 2 or 3? For example, what is the probability that $X=0$ *given that* 
-you know $Y=0$? To find this probability, you can use Bayes' law \index{Bayes' law}
-and compute the *conditional probability*:\index{Conditional probability}
+you know $Y=0$? To find this probability, you can use the definition of *conditional probability*:\index{Conditional probability}
 $$
 \Pr(X=0|Y=0)=\frac{\Pr(X=0,Y=0)}{\Pr(Y=0)}=\frac{1/8}{4/8}=1/4.
 $$
@@ -1761,7 +1770,7 @@ $$
 Notice that $\Pr(Y=0|X=0)=1>\Pr(Y=0)=1/2$. That is, knowledge that
 $X=0$ makes it certain that $Y=0$. 
 
-::: {#dfn-conditional-distribution name="Conditional distribution"}
+::: {#def-conditional-distribution name="Conditional distribution"}
 The conditional probability that $X=x$ given that $Y=y$
 (provided $\Pr(Y=y)\neq0)$ is, 
 $$
@@ -1791,7 +1800,7 @@ and the conditional distribution of $X|Y=1$ is centered at $x=2$.
 +---+------------+--------------+--------------+
 |1  |3/8         |4/8           |2/8           |
 +---+------------+--------------+--------------+
-|2  |3/8         |4/8           |4/8           |
+|2  |3/8         |2/8           |4/8           |
 +---+------------+--------------+--------------+
 |3  |1/8         |0             |2/8           |
 +---+------------+--------------+--------------+
@@ -1850,7 +1859,7 @@ For the random variables in Table @tbl-bivariateDistn, you can derive the follow
 \begin{align*}
 E[X|Y & =0]=0\cdot1/4+1\cdot1/2+2\cdot1/4+3\cdot0=1,\\
 E[X|Y & =1]=0\cdot0+1\cdot1/4+2\cdot1/2+3\cdot1/4=2,\\
-\mathrm{var}(X|Y & =0)=(0-1)^{2}\cdot1/4+(1-1)^{2}\cdot1/2+(2-1)^{2}\cdot1/2+(3-1)^{2}\cdot0=1/2,\\
+\mathrm{var}(X|Y & =0)=(0-1)^{2}\cdot1/4+(1-1)^{2}\cdot1/2+(2-1)^{2}\cdot1/4+(3-1)^{2}\cdot0=1/2,\\
 \mathrm{var}(X|Y & =1)=(0-2)^{2}\cdot0+(1-2)^{2}\cdot1/4+(2-2)^{2}\cdot1/2+(3-2)^{2}\cdot1/4=1/2.
 \end{align*}
 Compare these values to $E[X]=3/2$ and $\mathrm{var}(X)=3/4$. Notice that $\mathrm{var}(X|Y) = 1/2 < \mathrm{var}(X)=3/4$ so that conditioning on information reduces
@@ -1960,12 +1969,12 @@ E[Y] & = \sum_{x \in S_{X}} E[Y|X=x]\cdot \Pr(X=x)\\
 \end{align*}
 This result is known as the *law of iterated expectations* or the *law of total expectations*. 
 
-::: {#prp-law-of-iterated-expectations names="Law of iterated expectations"}
+::: {#prp-law-of-iterated-expectations name="Law of iterated expectations"}
 For two random variables $X$ and $Y$ (discrete or continuous) it can be shown that: 
 $$
 \begin{aligned}
 E[X] & =E[E[X|Y]],\\
-E[Y] & =E[E[Y|X]],\nonumber 
+E[Y] & =E[E[Y|X]],
 \end{aligned}
 $$ {#eq-law-of-iterated-expectations}
 where the expectation on the first line is taken with respect to the random 
@@ -1992,10 +2001,10 @@ you need to find the volume under the probability surface over the
 grid where the intervals $[x_{1},x_{2}]$ and $[y_{1},y_{2}]$ overlap.
 Finding this volume requries solving the double integral: 
 $$
-\Pr(x_{1}\leq X\leq x_{2},y_{1}\leq Y\leq y_{2})=\int_{x_{1}}^{x_{2}}\int_{y_{1}}^{y_{2}}f(x,y)~dx~dy.
+\Pr(x_{1}\leq X\leq x_{2},y_{1}\leq Y\leq y_{2})=\int_{x_{1}}^{x_{2}}\int_{y_{1}}^{y_{2}}f(x,y)~dy~dx.
 $$
 
-::: {#exm-example243 name="Standard bivariate normal distribution"}
+::: {#exm-example243b name="Standard bivariate normal distribution"}
 A *standard bivariate normal*\index{Standard bivariate normal distribution} pdf for $X$ and $Y$ has the form: 
 $$
 f(x,y)=\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})},~-\infty\leq x,~y\leq\infty
@@ -2046,15 +2055,19 @@ $$
 f(y|x)=\frac{f(x,y)}{f(x)}.
 $$ {#eq-conditional-y-continuous}
 The conditional means are computed as 
-\begin{align}
-\mu_{X|Y=y} & =E[X|Y=y]=\int x\cdot p(x|y)~dx,\\
-\mu_{Y|X=x} & =E[Y|X=x]=\int y\cdot p(y|x)~dy,
-\end{align}
-and the conditional variances are computed as, 
-\begin{align}
-\sigma_{X|Y=y}^{2} & =\mathrm{var}(X|Y=y)=\int(x-\mu_{X|Y=y})^{2}p(x|y)~dx,\\
-\sigma_{Y|X=x}^{2} & =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}p(y|x)~dy.
-\end{align}
+$$
+\begin{aligned}
+\mu_{X|Y=y} & =E[X|Y=y]=\int x f(x|y)~dx,\\
+\mu_{Y|X=x} & =E[Y|X=x]=\int y f(y|x)~dy,
+\end{aligned}
+$$
+and the conditional variances are computed as
+$$
+\begin{aligned}
+\sigma_{Y|X=x}^{2} & =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}f(y|x)~dy,\\
+\sigma_{Y|X=x}^{2} & =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}f(y|x)~dy. 
+\end{aligned}
+$$
 
 ::: {#exm-example244 name="Conditional and marginal distributions from bivariate standard normal"}
 Suppose $X$ and $Y$ are distributed bivariate standard normal. To
@@ -2067,12 +2080,14 @@ Hence, the marginal distribution of $X$ is standard normal. Similiar
 calculations show that the marginal distribution of $Y$ is also standard
 normal. To find the conditional distribution of $X|Y=y$ use @eq-conditional-x-continuous
 and solve: 
-\begin{align*}
-f(x|y) & =\frac{f(x,y)}{f(x)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}}{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}}\\
+$$
+\begin{aligned}
+f(x|y) & =\frac{f(x,y)}{f(y)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}}{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}}\\
  & =\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^{2}+y^{2})+\frac{1}{2}y^{2}}\\
  & =\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\\
  & =f(x)
-\end{align*}
+\end{aligned}
+$$
 So, for the standard bivariate normal distribution $f(x|y)=f(x)$
 which does not depend on $y$. Similar calculations show that $f(y|x)=f(y)$.
 \hfill{}$\blacksquare$
@@ -2098,7 +2113,7 @@ are independent random variables if and only if (iff):
 \end{align*}
 :::
 
-::: {#exm-example244 name="Check independence of bivariate discrete random variables"}
+::: {#exm-example244b name="Check independence of bivariate discrete random variables"}
 For the data in Table @tbl-bivariateDistn, you know that
 $\Pr(X=0|Y=0)=1/4\neq\Pr(X=0)=1/8$ so $X$ and $Y$ are not independent.
 \hfill{}$\blacksquare$
@@ -2246,11 +2261,13 @@ and $\mathrm{var}(Y)=\sigma_{Y}^{2}$.
 ::: {#def-covariance name="Covariance"}
 The covariance between two random variables X
 and Y is given by: 
-\begin{align*}
+$$
+\begin{aligned}
 \sigma_{XY} & =\mathrm{cov}(X,Y)=E[(X-\mu_{X})(Y-\mu_{Y})]\\
  & =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}(x-\mu_{X})(y-\mu_{Y})\Pr(X=x,Y=y)\textrm{ for discrete } X, Y ,\\
- & =\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}(x-\mu_{X})(y-\mu_{Y})p(x,y)~dx~dy\textrm{ for continuous } X, Y.
-\end{align*}
+ & =\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}(x-\mu_{X})(y-\mu_{Y})f(x,y)~dx~dy\textrm{ for continuous } X, Y.
+\end{aligned}
+$$
 :::
 
 ::: {#def-correlation name="Correlation"}
@@ -2334,7 +2351,7 @@ For the data in Table @tbl-bivariateDistn, you get:
 \begin{gather*}
 \sigma_{XY}=\mathrm{cov}(X,Y)=(0-3/2)(0-1/2)\cdot1/8+(0-3/2)(1-1/2)\cdot0\\
 +\cdots+(3-3/2)(1-1/2)\cdot1/8=1/4\\
-\rho_{XY}=\mathrm{cor}(X,Y)=\frac{1/4}{\sqrt{(3/4)\cdot(1/2)}}=0.577
+\rho_{XY}=\mathrm{cor}(X,Y)=\frac{1/4}{\sqrt{(3/4)\cdot(1/4)}}=0.577
 \end{gather*}
 
 \hfill{}$\blacksquare$
@@ -2384,17 +2401,17 @@ or nonlinear, between $X$ and $Y$. However, the lack of a linear
 relationship between $X$ and $Y$ does not preclude a nonlinear relationship.
 
 The last result illustrates an important property of the normal distribution:
-lack of covariance implies independence. 
+for jointly normal random variables, lack of covariance implies independence. 
 
 
 Some important properties of $\mathrm{cor}(X,Y)$ are: 
 
-::: {#prp-correlation-properties names="Properties of correlation"}
+::: {#prp-correlation-properties name="Properties of correlation"}
 1.  $-1\leq\rho_{XY}\leq1$ 
 2.  If $\rho_{XY}=1$ then $X$ and $Y$ are perfectly positively linearly related. That is, $Y=aX+b$ where $a>0$. 
 3.  If $\rho_{XY}=-1$ then $X$ and $Y$ are perfectly negatively linearly related. That is, $Y=aX+b$ where $a<0$. 
 4.  If $\rho_{XY}=0$ then $X$ and $Y$ are not linearly related but may be nonlinearly related. 
-5.  $\mathrm{cor}(aX,bY)=\mathrm{cor}(X,Y)$ if $a>0$ and $b>0$; $\mathrm{cor}(X,Y)=-\mathrm{cor}(X,Y)$ if $a>0,b<0$ or $a<0,b>0$. 
+5.  $\mathrm{cor}(aX,bY)=\mathrm{cor}(X,Y)$ if $a$ and $b$ have the same sign ($a,b>0$ or $a,b<0$); $\mathrm{cor}(aX,bY)=-\mathrm{cor}(X,Y)$ if $a>0,b<0$ or $a<0,b>0$. 
 :::
 
 **TBD: discuss the results briefly**
@@ -2413,7 +2430,8 @@ where $E[X]=\mu_{X}$, $E[Y]=\mu_{Y}$, $\mathrm{sd}(X)=\sigma_{X}$,
 $\mathrm{sd}(Y)=\sigma_{Y}$, and $\rho_{XY}=\mathrm{cor}(X,Y)$.
 The correlation coefficient $\rho_{XY}$ describes the dependence
 between $X$ and $Y$. If $\rho_{XY}=0$ then the pdf collapses to
-the pdf of the standard bivariate normal distribution. In this case, $X$ and $Y$
+the product of the two marginal normal pdfs (and to the standard bivariate normal pdf
+if $\mu_{X}=\mu_{Y}=0$ and $\sigma_{X}=\sigma_{Y}=1$). In this case, $X$ and $Y$
 are independent random variables since $f(x,y)=f(x)f(y).$
 
 It can be shown that the marginal distributions of $X$ and $Y$ are
@@ -2426,13 +2444,13 @@ and $f(y|x)$ are also normal with means given by:
 \end{align*}
 where, 
 \begin{align*}
-\alpha_{X} & =\mu_{X}-\beta_{X}\mu_{X},~\beta_{X}=\sigma_{XY}/\sigma_{Y}^{2},\\
+\alpha_{X} & =\mu_{X}-\beta_{X}\mu_{Y},~\beta_{X}=\sigma_{XY}/\sigma_{Y}^{2},\\
 \alpha_{Y} & =\mu_{Y}-\beta_{Y}\mu_{X},~\beta_{Y}=\sigma_{XY}/\sigma_{X}^{2},
 \end{align*}
 and variances given by, 
 \begin{align*}
 \sigma_{X|Y=y}^{2} & =\sigma_{X}^{2}-\sigma_{XY}^{2}/\sigma_{Y}^{2},\\
-\sigma_{X|Y=y}^{2} & =\sigma_{Y}^{2}-\sigma_{XY}^{2}/\sigma_{X}^{2}.
+\sigma_{Y|X=x}^{2} & =\sigma_{Y}^{2}-\sigma_{XY}^{2}/\sigma_{X}^{2}.
 \end{align*}
 Notice that the conditional means (regression functions) are linear functions of $x$ and
 $y$, respectively.
@@ -2443,7 +2461,7 @@ is a bit messy. You can greatly simplify the formula by using matrix
 algebra. Define the $2\times1$ vectors $\mathbf{x}=(x,y)^{\prime}$
 and $\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime},$ and the $2\times2$
 matrix: 
-$$
+$$$\boldsymbol{\mu}=(\mu_{X},\mu_{Y})^{\prime},$
 \boldsymbol{\Sigma}=\left(\begin{array}{cc}
 \sigma_{X}^{2} & \sigma_{XY}\\
 \sigma_{XY} & \sigma_{Y}^{2}
@@ -2523,8 +2541,7 @@ To create the 3D plot of the joint pdf, I use the `persp()` function:
 ```{r}
 #| label: fig-ProbReviewBivariateNormal
 #| echo: true
-#| fig-cap: Bivariate normal pdf with $\mu_{X}=\mu_{Y}=0$, $\sigma_{X}\sigma_{Y}=1$ and
-#|   $\rho=0.5$.
+#| fig-cap: 'Bivariate normal pdf with $\mu_{X}=\mu_{Y}=0$, $\sigma_{X}=\sigma_{Y}=1$ and $\rho=0.5$.'
 #| out-width: 80%
 #| fig-asp: 0.75
 #| fig-align: center
@@ -2564,13 +2581,15 @@ a linear operator. That is, variance, in general, is not additive.
 
 It is instructive to go through the derivation of these results. Let
 $X$ and $Y$ be discrete random variables. Then, 
-\begin{align*}
-E[aX+bY] & =\sum_{x\in S_{X}}\sum_{y\in S_{y}}(ax+by)\Pr (X=x,Y=y)\\
- & =\sum_{x\in S_{X}}\sum_{y\in S_{y}}ax\Pr(X=x,Y=y)+\sum_{x\in S_{X}}\sum_{y\in S_{y}}bx\Pr(X=x,Y=y)\\
- & =a\sum_{x\in S_{X}}x\sum_{y\in S_{y}}\Pr(X=x,Y=y)+b\sum_{y\in S_{y}}y\sum_{x\in S_{X}}\Pr(X=x,Y=y)\\
- & =a\sum_{x\in S_{X}}x\Pr(X=x)+b\sum_{y\in S_{y}}y\Pr(Y=y)\\
+$$
+\begin{aligned}
+E[aX+bY] & =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}(ax+by)\Pr (X=x,Y=y)\\
+ & =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}ax\Pr(X=x,Y=y)+\sum_{x\in S_{X}}\sum_{y\in S_{Y}}by\Pr(X=x,Y=y)\\
+ & =a\sum_{x\in S_{X}}x\sum_{y\in S_{Y}}\Pr(X=x,Y=y)+b\sum_{y\in S_{Y}}y\sum_{x\in S_{X}}\Pr(X=x,Y=y)\\
+ & =a\sum_{x\in S_{X}}x\Pr(X=x)+b\sum_{y\in S_{Y}}y\Pr(Y=y)\\
  & =aE[X]+bE[Y]=a\mu_{X}+b\mu_{Y}.
-\end{align*}
+\end{aligned}
+$$
 The result for continuous random variables is similar. Effectively,
 the summations are replaced by integrals and the joint probabilities
 are replaced by the joint pdf. 
@@ -2611,7 +2630,7 @@ variable. The proof of the result relies on the change of variables
 theorem from calculus and is omitted. Not all random variables have
 the nice property that their distributions are closed under addition.
 
-::: {#exm-example248 name="Portfolio of two assets"}
+::: {#exm-example248b name="Portfolio of two assets"}
 Consider a portfolio of two stocks $A$ (Amazon) and $B$ (Boeing)
 with investment shares $x_{A}$ and $x_{B}$ with $x_{A}+x_{B}=1$.
 Let $R_{A}$ and $R_{B}$ denote the simple monthly returns on these
@@ -2721,10 +2740,12 @@ are also useful concepts when dealing with more than two random variables.
 For $N$ random variables $X_{1},X_{2},\ldots,X_{N}$, with mean values
 $\mu_{i}=E[X_{i}]$ and variances $\sigma_{i}^{2}=\mathrm{var}(X_{i})$,
 the pairwise covariances and correlations are defined as: 
-\begin{align*}
-\mathrm{cov}(X_{i},X_{j}) & =\sigma_{ij}=E[(X_{i}-\mu_{i})(X_{j}-\mu_{i})],\\
-\mathrm{cov}(X_{i},X_{j}) & =\rho_{ij}=\frac{\sigma_{ij}}{\sigma_{i}\sigma_{j}},
-\end{align*}
+$$
+\begin{aligned}
+\mathrm{cov}(X_{i},X_{j}) & =\sigma_{ij}=E[(X_{i}-\mu_{i})(X_{j}-\mu_{j})],\\
+\mathrm{cor}(X_{i},X_{j}) & =\rho_{ij}=\frac{\sigma_{ij}}{\sigma_{i}\sigma_{j}},
+\end{aligned}
+$$
 for $i\neq j$. There are $N(N-1)/2$ pairwise covariances and correlations.
 Often, these values are summarized using matrix algebra in an $N\times N$
 covariance matrix $\boldsymbol{\Sigma}$ and an $N\times N$ correlation
@@ -2778,11 +2799,11 @@ $$ {#eq-mean-linear-combination}
 $$
 \begin{aligned}
 \sigma_{Z}^{2} & =\mathrm{var}(Z)=a_{1}^{2}\sigma_{1}^{2}+a_{2}^{2}\sigma_{2}^{2}+\cdots+a_{N}^{2}\sigma_{N}^{2}\\
- & +2a_{1}a_{2}\sigma_{12}+2a_{1}a_{3}\sigma_{13}+\cdots+a_{1}a_{N}\sigma_{1N}\nonumber \\
- & +2a_{2}a_{3}\sigma_{23}+2a_{2}a_{4}\sigma_{24}+\cdots+a_{2}a_{N}\sigma_{2N}\nonumber \\
+ & +2a_{1}a_{2}\sigma_{12}+2a_{1}a_{3}\sigma_{13}+\cdots+2a_{1}a_{N}\sigma_{1N}\nonumber \\
+ & +2a_{2}a_{3}\sigma_{23}+2a_{2}a_{4}\sigma_{24}+\cdots+2a_{2}a_{N}\sigma_{2N}\nonumber \\
  & +\cdots+\nonumber \\
  & +2a_{N-1}a_{N}\sigma_{(N-1)N}\nonumber \\
- & =\sum_{i=1}^{N}a_{i}^{2}\sigma_{i}^{2}+2\sum_{i=1}^{N}\sum_{j\neq i}a_{i}a_{j}\sigma_{ij}.\nonumber 
+ & =\sum_{i=1}^{N}a_{i}^{2}\sigma_{i}^{2}+\sum_{i=1}^{N}\sum_{j\neq i}a_{i}a_{j}\sigma_{ij}.\nonumber 
 \end{aligned}
 $$ {#eq-variance-linear-combination}
 :::
@@ -2879,7 +2900,7 @@ in R.
 ::: {#exr-exercise1}
 Suppose $X$ is a normally distributed random variable with mean $0.05$
 and variance $(0.10)^{2}.$ That is, $X\sim N(0.05,\,(0,10)^{2})$.
-Use the `pnorm()` and `qnorm()` functions in R to compute
+Use the `pnorm()` and `qnorm()` functions in R to co(0.10)^{2})$
 the following:
 
 1.  $\Pr(X\geq0.10)$, $\Pr(X\leq-0.10)$.
@@ -2928,7 +2949,7 @@ Let $R_{t}$ denote the simple monthly return and assume $R_{t}\sim iid\,N(\mu,\s
 Consider the 2-period return $R_{t}(2)=(1+R_{t})(1+R_{t-1})-1$.
 
 1.  Assuming that $\mathrm{cov}(R_{t},R_{t-1})=0,$ show that $E[R_{t}R_{t-1}]=\mu^{2}.$ Hint: use $\mathrm{cov}(R_{t},R_{t-1})=E[R_{t}R_{t-1}]-E[R_{t}]E[R_{t-1}]$.
-2.  Show that $E[R_{t}(2)]=(1+\mu^{2})-1$.
+2.  Show that $E[R_{t}(2)]=(1+\mu)^2-1$.
 3.  Is $R_{t}(2)$ normally distributed? Justify your answer.
 :::
 
@@ -2968,7 +2989,7 @@ and $Z$ is independent of $X$. The Student's t distribution is similar
 to the standard normal except that it has fatter tails.
 
 1.  On the same graph, plot the probability curves of chi-squared distributed random variables with 1, 2, 5 and 10 degrees of freedom. Use different colors and line styles for each curve. Hint: In R the density of the chi-square distribution is computed using the function `dchisq()`.
-2.  On the same graph, plot the probability curves of Student's t distributed random variables with 1, 2, 5 and 10 degrees of freedom. Also include the probability curve for the standard normal distribution. Use different colors and line styles for each curve. Hint: In R the density of the chi-square distribution is computed using the function `dt()`.
+2.  On the same graph, plot the probability curves of Student's t distributed random variables with 1, 2, 5 and 10 degrees of freedom. Also include the probability curve for the standard normal distribution. Use different colors and line styles for each curve. Hint: In R the density of the Student's t distribution is computed using the function `dt()`.
 :::
 
 ::: {#exr-exercise11}
@@ -2997,9 +3018,9 @@ Let $X$ and $Y$ be distributed bivariate normal with $\mu_{X}=0.05$,
 $\mu_{Y}=0.025$, $\sigma_{X}=0.10$, and $\sigma_{Y}=0.05$.
 
 1.  Using R package **mvtnorm** function `rmvnorm()`, simulate 100 observations from the bivariate normal distribution with $\rho_{XY}=0.9$. Using the `plot()` function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function `pmvnorm()`, compute the joint probability
-$Pr(X\leq,\,Y\leq0)$.
-2.  Using R package **mvtnorm** function `rmvnorm()`, simulate 100 observations from the bivariate normal distribution with $\rho_{XY}=-0.9$. Using the `plot()` function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function `pmvnorm()`, compute the joint probability $Pr(X\leq,\,Y\leq0)$.
-3.  Using R package **mvtnorm** function `rmvnorm()`, simulate 100 observations from the bivariate normal distribution with $\rho_{XY}=0$. Using the `plot()` function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function `pmvnorm()`, compute the joint probability $Pr(X\leq,\,Y\leq0)$.
+$\Pr(X\leq0,\,Y\leq0)$.
+2.  Using R package **mvtnorm** function `rmvnorm()`, simulate 100 observations from the bivariate normal distribution with $\rho_{XY}=-0.9$. Using the `plot()` function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function `pmvnorm()`, compute the joint probability $\Pr(X\leq0,\,Y\leq0)$.
+3.  Using R package **mvtnorm** function `rmvnorm()`, simulate 100 observations from the bivariate normal distribution with $\rho_{XY}=0$. Using the `plot()` function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function `pmvnorm()`, compute the joint probability $\Pr(X\leq0,\,Y\leq0)$.
 :::
 
 
