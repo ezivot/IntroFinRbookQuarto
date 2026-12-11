@@ -135,7 +135,7 @@ points(r.msft, prob.vals, pch=16, cex=2, col="blue")
 axis(1, at=r.msft)
 ```
 
-This distribution is presented in @fig-ProbRevMsftDiscreteDistn. The shape of the distribution is revealing. The center and most likely value is at
+I present this distribution in @fig-ProbRevMsftDiscreteDistn. The shape of the distribution is revealing. The center and most likely value is at
 $0.1$ and the distribution is symmetric about this value (has the same shape to the 
 left and to the right). Most of the probability is concentrated between $0$ and $0.2$
 and there is very little probability associated with very large or small returns. 
@@ -290,7 +290,7 @@ intervals but not at distinct points.
 The normal or Gaussian distribution is perhaps the most famous and
 most useful continuous distribution in all of statistics. The shape
 of the normal distribution is the familiar "bell curve".
-As you shall see, it can be used to describe the probabilistic behavior
+As you will see, it can be used to describe the probabilistic behavior
 of stock returns although other distributions may be more appropriate.
 
 If a random variable $X$ follows a *standard normal distribution*
@@ -1690,7 +1690,7 @@ that the sum of all the entries in the table sum to unity.
 
 #### Marginal Distributions
 \index{Marginal distributions}
-The joint probability distribution tells us the probability of $X$ and
+The joint probability distribution tells you the probability of $X$ and
 $Y$ occurring together. What if you only want to know about the probability
 of $X$ occurring, or the probability of $Y$ occurring?
 
@@ -1887,11 +1887,11 @@ where $\varepsilon=Y-E[Y|X]$ is called the *regression error*.
 For the random variables in Table @tbl-bivariateDistn,
 the regression line is plotted in @fig-figProbReviewDiscreteRegression.
 Notice that there is a linear relationship between $E[Y|X=x]$ and
-$x$. When such a linear relationship exists you call the regression
+$x$. When such a linear relationship exists I call the regression
 function a *linear regression*. Linearity of the regression function,
 however, is not guaranteed. It may be the case that there is a non-linear
 (e.g., quadratic) relationship between $E[Y|X=x]$ and $x$. In this
-case, you call the regression function a *non-linear regression*\index{Non-linear regression}.
+case, I call the regression function a *non-linear regression*\index{Non-linear regression}.
 \hfill{}$\blacksquare$
 :::
 
@@ -2146,7 +2146,7 @@ f(x,y)=f(x)f(y)
 $$
 :::
 
-This result is extremely useful in practice because it gives us an easy way to compute the joint pdf for two independent random variables: you simply compute the product of the marginal distributions.
+This result is extremely useful in practice because it gives you an easy way to compute the joint pdf for two independent random variables: you simply compute the product of the marginal distributions.
 
 ::: {#exm-example245 name="Constructing the bivariate standard normal distribution"}
 Let $X\sim N(0,1)$, $Y\sim N(0,1)$ and let $X$ and $Y$ be independent.
@@ -2439,7 +2439,7 @@ $y$, respectively.
 
 ::: {#exm-example247 name="Expressing the bivariate normal distribution using matrix algebra"}
 The formula for the bivariate normal distribution @eq-bivariate-normal
-is a bit messy. you can greatly simplify the formula by using matrix
+is a bit messy. You can greatly simplify the formula by using matrix
 algebra. Define the $2\times1$ vectors $\mathbf{x}=(x,y)^{\prime}$
 and $\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime},$ and the $2\times2$
 matrix: 
@@ -2756,7 +2756,7 @@ These matrices are formally defined in chapter @sec-Matrix-Algebra-Review.
 Many of the results for manipulating a collection of random variables
 generalize in a straightforward way to the case of more than two random
 variables. The details of the generalizations are not important for
-our purposes. However, the following results will be used repeatedly
+this book. However, the following results will be used repeatedly
 throughout the book. 
 
 ::: {#prp-linear-combination name="Linear combination of random variables"}
@@ -2860,12 +2860,12 @@ of random variables.
 
 ## Further Reading: Review of Random Variables
 
-This material in this chapter is a selected survey of topics, with
+In this chapter I presented a selected survey of topics, with
 applications to finance, typically covered in an introductory probability
 and statistics course using calculus. A good textbook for such a course
 is [@degroot-2011]. Chapter 1 of [@carmona-2014] and
 the appendix of [@RuppertMatteson-2015] give a slightly more advanced
-review than is presented here. Two slightly more advanced books, oriented
+review than I present here. Two slightly more advanced books, oriented
 towards economics students, are [@amemiya-1994] and [@goldberger-1991].
 Good introductory treatments of probability and statistics using R
 include [@dalgaard-2002] and [@verzani-2005]. [@pfaff-2013] discusses
