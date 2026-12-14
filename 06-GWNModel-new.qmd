@@ -1,6 +1,6 @@
 # The Gaussian White Noise Return Model {#sec-The-Gaussian-White-Noise-Model}
 
-Updated: September 4, 2026
+Updated: December 13, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -13,18 +13,15 @@ and identically normally distributed. The model allows for the returns on differ
 to be contemporaneously correlated but does not allow for any lead-lag cross correlations. 
 The GWN model is widely used in finance. For example, it
 is used in risk analysis (e.g., for computing Value-at-Risk) for assets
-and portfolios, in mean-variance portfolio analysis, in the *Capital
-Asset Pricing Model* (CAPM), and in the *Black-Scholes* option pricing
-model. Although this model is very simple, it provides important intuition
-about the statistical behavior of asset returns and prices and serves
+and portfolios, in mean-variance portfolio analysis, in the *Capital Asset Pricing Model* (CAPM), 
+and in the *Black-Scholes* option pricing model. Although this model is very simple, it provides important intuition about the statistical behavior of asset returns and prices and serves
 as a benchmark against which more sophisticated models can be compared
 and evaluated. It allows me to discuss and develop several important
 econometric topics such as Monte Carlo simulation, estimation, bootstrapping,
-hypothesis testing, forecasting, and model evaluation that are discussed
-in later chapters.
+hypothesis testing, forecasting, and model evaluation that I discuss in later chapters.
 
 The outline of this chapter is as follows. In @sec-GWN-Model-Assumptions
-I review the assumptions of the GWN model and presents several equivalent
+I review the assumptions of the GWN model and present several equivalent
 specifications of the model. I also discuss the application of the model to continuously
 compounded returns, simple returns, and portfolios. In @sec-GWN-Monte-Carlo-Simulation
 I illustrate Monte Carlo simulation of the GWN model as a first-step reality check of the model.
@@ -56,7 +53,7 @@ for all times $t$.
 
 1. *Covariance stationarity and ergodicity*: $\{R_{i1},\ldots,R_{iT}\}=\{R_{it}\}_{t=1}^{T}$ is a covariance stationary and ergodic stochastic process with $E[R_{it}]=\mu_{i},$ $\mathrm{var}(R_{it})=\sigma_{i}^{2}$, $\mathrm{cov}(R_{it},R_{jt})=\sigma_{ij}$ and $\mathrm{cor}(R_{it},R_{jt})=\rho_{ij}$. 
 2. *Normality*: $R_{it}\sim N(\mu_{i},\sigma_{i}^{2})$ for all $i$ and $t$, and all joint distributions are normal.  
-3. *No serial correlation*: $\mathrm{cov}(R_{it},R_{js})=\mathrm{cor}(R_{it},R_{is})=0$ for $t\neq s$ and $i,j=1,\ldots,N$. 
+3. *No serial correlation*: $\mathrm{cov}(R_{it},R_{is})=\mathrm{cor}(R_{it},R_{is})=0$ for all $i$ and $t\neq s$.. 
 
 Assumption GWN states that in every time period asset returns are jointly
 (multivariate) normally distributed, that the means and the variances
@@ -72,7 +69,7 @@ $$
 $$
 In addition, under the normal distribution assumption lack of serial and cross lead-lag
 correlation implies time independence of returns. Clearly,
-these are very strong assumptions. However, they allow us to develop
+these are very strong assumptions. However, they allow me to develop
 a straightforward probabilistic model for asset returns as well as
 statistical tools for estimating the parameters of the model, testing
 hypotheses about the parameter values and assumptions.
@@ -158,7 +155,7 @@ asset $i$, $\varepsilon_{it}$, is allowed to be contemporaneously
 correlated with the random news variable affecting asset $j,$ $\varepsilon_{jt}$,
 to capture the idea that news about one asset may spill over and affect
 another asset. For example, if asset $i$ is Microsoft stock and asset
-$j$ is Apple Computer stock, then one interpretation of news in this
+$j$ is Apple Computer stock, then an interpretation of news in this
 context is general news about the computer industry and technology.
 Good news should lead to positive values of both $\varepsilon_{it}$
 and $\varepsilon_{jt}.$ Hence these variables will be positively
@@ -191,11 +188,11 @@ standard normal random distribution. Let $W_{0}$ be the initial amount
 of wealth to be invested from time $t-1$ to $t$. If $R_{it}$ is
 the simple return then, 
 $$
-\mathrm{VaR}_{\alpha}=W_{0}\times q_{\alpha}^{R_{i}} = W_{0}\times \left( \mu_{i}+\sigma_{i}\times q_{\alpha}^{Z} \right),
+\mathrm{VaR}_{\alpha}=-W_{0}\times q_{\alpha}^{R_{i}} = -W_{0}\times \left( \mu_{i}+\sigma_{i}\times q_{\alpha}^{Z} \right),
 $$
 whereas if $R_{it}$ is the continuously compounded return then, 
 $$
-\mathrm{VaR}_{\alpha}=W_{0}\times\left(e^{q_{\alpha}^{R_{i}}}-1\right) = W_{0}\times\left(e^{\mu_{i}+\sigma_{i}\times q_{\alpha}^{Z}}-1\right).
+\mathrm{VaR}_{\alpha}=-W_{0}\times\left(e^{q_{\alpha}^{R_{i}}}-1\right) = -W_{0}\times\left(e^{\mu_{i}+\sigma_{i}\times q_{\alpha}^{Z}}-1\right).
 $$
 
 
@@ -236,7 +233,7 @@ where $\mathbf{I}_{N}$ denotes the $N$-dimensional identity matrix.
 
 ### The GWN model for continuously compounded returns
 
-The GWN model is often used to describe continuously compounded (cc) returns defined as $R_{it}=\ln(P_{it}/P_{it-1})$ where $P_{it}$ is the price of asset $i$ at time $t$. An advantage of the GWN model for cc  returns is that the model aggregates to any time horizon because multi-period cc returns are additive. This is particularly convenient for investment risk analysis. The GWN model for cc returns also gives rise to the *random walk model* for the logarithm of asset prices. The normal distribution assumption of the GWN model for cc returns implies that single-period simple returns are log-normally distributed. 
+The GWN model is often used to describe continuously compounded (cc) returns defined as $R_{it}=\ln(P_{it}/P_{it-1})$ where $P_{it}$ is the price of asset $i$ at time $t$. An advantage of the GWN model for cc  returns is that the model aggregates to any time horizon because multi-period cc returns are additive. This is particularly convenient for investment risk analysis. The GWN model for cc returns also gives rise to the *random walk model* for the logarithm of asset prices. The normal distribution assumption of the GWN model for cc returns implies that single-period gross returns $1+R_{it}$ are log-normally distributed. 
 
 A disadvantage of the GWN model for cc returns is that the model has some limitations for the analysis of portfolios
 because the cc return on a portfolio of assets is not a weighted average of the cc returns on
@@ -303,9 +300,9 @@ horizons as summarized in the following Proposition.
 ::: {#prp-square-root-of-time-rule .proposition name="Square Root of Time Rule"}
 Let $R_{it}$ denote the cc return on asset $i$ 
 between times $t-1$ and $t$, where $t$ represents the general investment
-horizon, and let $R_{it}(k)=\sum_{j=0}^{k-1}R_{it-j}$ denote the
+horizon, and let $R_{it}(k)=\sum_{j=0}^{k-1}R_{it-j}$ denote the 
 $k$-period cc return. Then the GWN model for
-$R_{it}(k)$ has the form: 
+$R_{it}(k)$ for non-overlapping returns has the form: 
 
 $$
 R_{it}(k)=\mu_{i}(k)+\varepsilon_{it}(k), \varepsilon_{it}(k)\sim \mathrm{GWN}(0,\sigma_{i}^{2}(k)),
@@ -331,7 +328,7 @@ p_{it}=p_{it-1}+\mu_{i}+\varepsilon_{it}.
 $$ {#eq-GWN-rw-model}
 The representation in @eq-GWN-rw-model is known as the RW
 model for log-prices.^[The model @eq-GWN-rw-model is technically a random walk with
-drift $\mu_{i}$ A pure random walk has zero drift ($\mu_{i}=0$)]. It is a representation of the GWN model in terms of log-prices.
+drift $\mu_{i}$. A pure random walk has zero drift ($\mu_{i}=0$)]. It is a representation of the GWN model in terms of log-prices.
 
 In the RW model @eq-GWN-rw-model, $\mu_{i}$ represents the expected change in the log-price (cc return)
 between months $t-1$ and $t$, and $\varepsilon_{it}$ represents the unexpected change in the log-price. That is, 
@@ -391,8 +388,8 @@ $$
 $$
 Hence, the RW model implies that the stochastic process of log-prices
 $\{p_{it}\}$ is non-stationary because the variance of $p_{it}$
-increases with $t.$ Finally, because $\varepsilon_{it}\sim \mathrm{}(0,\sigma_{i}^{2})$
-it follows that (conditional on $p_{i0})$ $p_{iT}\sim N(p_{i0}+T\mu_{i},T\sigma_{i}^{2})$.
+increases with $t.$ Finally, because $\varepsilon_{it}\sim \mathrm{GWN}(0,\sigma_{i}^{2})$
+it follows that (conditional on $p_{i0}$) $p_{iT}\sim N(p_{i0}+T\mu_{i},T\sigma_{i}^{2})$.
 
 The term *random walk* was originally used to describe the unpredictable
 movements of a drunken sailor staggering down the street. The sailor
@@ -401,7 +398,7 @@ generally moves in the direction described by $\mu$ but randomly
 deviates from this direction after each step $t$ by an amount equal
 to $\varepsilon_{t}$. After $T$ steps the sailor ends up at position
 $p_{T}=p_{0}+\mu\cdot T+\sum_{t=1}^{T}\varepsilon_{t}$. The sailor
-is expected to be at location $\mu T$, but where he actually ends
+is expected to be at location $p_0 + \mu \cdot T$, but where he actually ends
 up depends on the accumulation of the random changes in direction
 $\sum_{t=1}^{T}\varepsilon_{t}$. Because $\mathrm{var}(p_{T})=\sigma^{2}T$,
 the uncertainty about where the sailor will be increases with each
@@ -411,8 +408,8 @@ The RW model for log-prices implies the following model for prices:
 $$
 P_{it}=e^{p_{it}}=P_{i0}e^{\mu_{i}\cdot t+\sum_{s=1}^{t}\varepsilon_{is}}=P_{i0}e^{\mu_{i}t}e^{\sum_{s=1}^{t}\varepsilon_{is}},
 $$
-where $p_{it}=p_{i0}+\mu_{i}t+$ $\sum_{s=1}^{t}\varepsilon_{s}.$ Since $P_{it}=e^{p_{it}}$,
-$P_{it} > 0$. The term $e^{\mu_{i}t}$ represents the expected exponential growth
+where $p_{it}=p_{i0}+\mu_{i}t+$ $\sum_{s=1}^{t}\varepsilon_{is}.$ Since $P_{it}=e^{p_{it}}$,
+$P_{it} > 0$. The term $e^{\mu_{i}t}$ represents the deterministic exponential growth
 rate in prices between times $0$ and time $t,$ and the term $e^{\sum_{s=1}^{t}\varepsilon_{is}}$
 represents the unexpected exponential growth in prices. Here, conditional
 on $P_{i0},$ $P_{it}$ is log-normally distributed because $p_{it}=\ln P_{it}$
@@ -432,7 +429,7 @@ of assets.
 
 Consider the GWN model in matrix form @eq-GWN-matrix for the
 $N\times1$ vector of simple returns $\mathbf{R}_{t}=(R_{1t},\ldots,R_{Nt})^{\prime}$.
-For a vector of portfolio weights $\mathbf{x}=(x_{1},\ldots,x_{N})$
+For a vector of portfolio weights $\mathbf{x}=(x_{1},\ldots,x_{N})'$
 such that $\mathbf{x}^{\prime}\mathbf{1}=\sum_{i=1}^{N}x_{i}=1,$
 the simple return on the portfolio is: 
 $$
@@ -441,7 +438,7 @@ $$
 Substituting in @eq-GWN-model gives the GWN model for the
 portfolio returns: 
 $$
-R_{pt}=\mathbf{x}^{\prime}\left(\boldsymbol{\mu}+\boldsymbol{\varepsilon}_{t}\right)=\mathbf{x}^{\prime}\boldsymbol{\mu} + \mathbf{x}^{\prime}\boldsymbol{\varepsilon}_{t}=\mu_{p}+\varepsilon_{pt}
+R_{pt}=\mathbf{x}^{\prime}\left(\boldsymbol{\mu}+\boldsymbol{\varepsilon}_{t}\right)=\mathbf{x}^{\prime}\boldsymbol{\mu} + \mathbf{x}^{\prime}\boldsymbol{\varepsilon}_{t}=\mu_{p}+\varepsilon_{pt},
 $$ {#eq-GWN-model-portfolio}
 where $\mu_{p}=\mathbf{x}^{\prime}\boldsymbol{\mu}=\sum_{i=1}^{N}x_{i}\mu_{i}$
 is the portfolio expected return, and $\varepsilon_{pt}=\mathbf{x}^{\prime}\boldsymbol{\varepsilon}_{t}=\sum_{i=1}^{N}x_{i}\varepsilon_{it}$
@@ -465,7 +462,8 @@ relationship to single period returns:
 \begin{align*}
 R_{t}(k) & =(1+R_{t})(1+R_{t-1})\times\cdots\times(1+R_{t-k+1})-1\\
  & =R_{t}+R_{t-1}+\cdots+R_{t-k+1}\\
- & +R_{t}R_{t-1}+R_{t}R_{t-2}+\cdots+R_{t-k+2}R_{t-k+1}.
+ & +R_{t}R_{t-1}+R_{t}R_{t-2}+\cdots+R_{t-k+2}R_{t-k+1} \\
+ & + \text{higher order cross products}.
 \end{align*}
 Even though single period returns are normally distributed in the
 GWN model, multi-period returns are not normally distributed because
@@ -482,7 +480,7 @@ where $\mu(k)=k\mu$ and $\varepsilon_{t}(k)=\sum_{j=0}^{k-1}\varepsilon_{t-j}$.
 Hence, the GWN model is approximately true for multi-period simple
 returns when single period simple returns are not too big. 
 
-Some exact returns can be derived for the mean and variance of multi-period
+Some exact results can be derived for the mean and variance of multi-period
 simple returns. For simplicity, let $k=2$ so that, 
 $$
 R_{t}(2)=(1+R_{t})(1+R_{t-1})-1=R_{t}+R_{t-1}+R_{t}R_{t-1}.
@@ -511,7 +509,7 @@ Now, $\mathrm{var}(\varepsilon_{t})=\mathrm{var}(\varepsilon_{t-1})=\sigma^{2}$
 and $\mathrm{cov}(\varepsilon_{t},\varepsilon_{t-1})=0.$ Next, note
 that, 
 $$
-\mathrm{var}(\varepsilon_{t}\varepsilon_{t-1})=E[\varepsilon_{t}^{2}\varepsilon_{t-1}^{2}]-\left(E[\varepsilon_{t}\varepsilon_{t-1}]\right)^{2}=E[\varepsilon_{t}^{2}]E[\varepsilon_{t-1}^{2}]-\left(E[\varepsilon_{t}]E[\varepsilon_{t-1}]\right)^{2}=2\sigma^{2}.
+\mathrm{var}(\varepsilon_{t}\varepsilon_{t-1})=E[\varepsilon_{t}^{2}\varepsilon_{t-1}^{2}]-\left(E[\varepsilon_{t}\varepsilon_{t-1}]\right)^{2}=E[\varepsilon_{t}^{2}]E[\varepsilon_{t-1}^{2}]-\left(E[\varepsilon_{t}]E[\varepsilon_{t-1}]\right)^{2}=\sigma^{4}.
 $$
 Finally, 
 \begin{align*}
@@ -535,7 +533,7 @@ P_{it} = P_{it-1}(1 + R_{it})
 $$
 Starting at $t=1$ and assuming $P_{i0} > 0$ is fixed, by recursive substitution you get
 $$
-P_{it} = P_{i0}(1+R_{i1})(1+R_{i2})\ldots (1+R_{it-1})
+P_{it} = P_{i0}(1+R_{i1})(1+R_{i2})\ldots (1+R_{it})
 $$
 Prices will be positive provided all returns are greater than $-1$. This model for 
 prices is not a RW model but behaves similarly to the RW model if all simple returns
@@ -551,7 +549,7 @@ legal.] Monte Carlo simulation of a model can be used as a *first step reality c
 do not look like the data that the model is supposed to describe,
 then serious doubt is cast on the model. However, if simulated data
 look reasonably close to the actual data then the first step reality check is 
-passed. Ideally, one should consider many simulated samples
+passed. Ideally, you should consider many simulated samples
 from the model because it is possible for a given simulated sample
 to look strange simply because of an unusual set of random numbers.
 
@@ -573,7 +571,8 @@ pseudo return data from the GWN model @eq-GWN-model for a
 single asset. The steps to create a Monte Carlo simulation from the
 GWN model are:
 
-**Monte Carlo Steps: Single Asset**
+::: {.callout-note}
+## Monte Carlo Steps: Single Asset
 
 1.  Fix values for the GWN model parameters $\mu$ and $\sigma$. 
 2.  Determine the number of simulated values, $T$, to create. 
@@ -581,13 +580,14 @@ GWN model are:
 4.  Create the simulated return data $\tilde{R}_{t}=\mu+\tilde{\varepsilon}_{t}$
 for $t=1,\ldots,T$. 
 
+:::
 
 ::: {#exm-microsoft-data-to-calibrate-univariate-monte-carlo-simulation-of-gwn-model .example name="Microsoft data to calibrate univariate Monte Carlo simulation of GWN model"}
 To motivate plausible values for $\mu$ and $\sigma$ in the simulation,
 @fig-CerModelMsftRetC shows the monthly continuously
 compounded (cc) returns on Microsoft stock over the period January 1998
 through May 2012. The data is the same as that used in Chapter @sec-Descriptive-Statistics-for-Financial-Data
-and is constructed from the **IntroCompFinR** `"xts"`
+and is constructed from the **introcompfinr** `"xts"`
 object `msftDailyPrices` as follows:
 
 ```{r}
@@ -731,7 +731,7 @@ four_panel_plot(sim.ret)
 The RW model for log-price based on the GWN model @eq-GWN-simulated-returns
 calibrated to Microsoft log prices is: 
 $$
-p_{t}=2.592+0.004\cdot t+\sum_{j=1}^{t}\varepsilon_{j},\varepsilon_{j}\sim\mathrm{GWN}(0,(0.10)^{2}).
+p_{t}=2.586+0.004\cdot t+\sum_{j=1}^{t}\varepsilon_{j},\varepsilon_{j}\sim\mathrm{GWN}(0,(0.10)^{2}).
 $$
 where $p_{0}=2.586=\ln(13.27)$ is the log of Microsoft Price at the end of January 1998. Given $p_{t}$, the price level is determined using $P_{t} = e^{p_{t}}$. A Monte Carlo simulation of this RW model with drift can be created
 in R using:
@@ -739,7 +739,7 @@ in R using:
 ```{r}
 #| echo: true
 
-p0 = 2.58
+p0 = 2.586
 sim.p = p0 + mu*seq(n.obs) + cumsum(sim.e)
 sim.p = c(p0, sim.p)
 sim.P = exp(sim.p)
@@ -749,7 +749,7 @@ sim.P = xts(sim.P, index(msftPrices))
 
 @fig-CerModelSimRW shows the simulated log prices and prices. The top
 panel shows the simulated log price, $\tilde{p}_{t}$, and the bottom panel shows the simulated price levels
-$\tilde{P}_{t}=e^{\tilde{p}_{t}}$ For comparison, @fig-CerModelMsftPrices
+$\tilde{P}_{t}=e^{\tilde{p}_{t}}$. For comparison, @fig-CerModelMsftPrices
 shows the actual log prices and price levels for Microsoft stock.
 Notice the similar behavior of the simulated random walk data and the
 actual data.
@@ -799,10 +799,10 @@ plot(dataToPlot, multi.panel=TRUE, main="Actual log prices and prices of Microso
 ```
 
 
-The previous examples show one Monte Carlo simulation from the GWN model for cc returns. The simulated returns were compared to the actual returns to do the first stage reality check. Here, the simulated returns looked similar to actual returns so the GWN model passed the first stage reality check. However, keep in mind that the simulated returns represent only *one random draw* of size $T$ from the GWN model for cc returns. It is possible that you can, by chance, get a strange set of simulated returns which would lead you to reject the first stage reality check even if the GWN model is a good model for actual returns. To guard against this possibility, you should always create many Monte Carlo simulations from the proposed model and use the typical behavior from the simulations to do the first step reality check. 
+The previous examples show one Monte Carlo simulation from the GWN model for cc returns. I compared the simulated returns to the actual returns to do the first stage reality check. Here, the simulated returns looked similar to actual returns so the GWN model passed the first stage reality check. However, keep in mind that the simulated returns represent only *one random draw* of size $T$ from the GWN model for cc returns. It is possible that, by chance, you get a strange set of simulated returns which would lead you to reject the first stage reality check even if the GWN model is a good model for actual returns. To guard against this possibility, you should always create many Monte Carlo simulations from the proposed model and use the typical behavior from the simulations to do the first step reality check. 
 
 ::: {#exm-creating-many-simulations-from-the-gwn-model .example name="Creating many simulations from the GWN model"}
-To create ten simulated samples of size $T=132$ from the GWN model for Microsoft 
+To create ten simulated samples of size $T=172$ from the GWN model for Microsoft 
 cc returns use:
 
 ```{r}
@@ -873,13 +873,16 @@ distribution. This follows from the matrix representation of the GWN
 model given in @eq-GWN-matrix. The steps required to create
 a multivariate Monte Carlo simulation are: 
 
-**Monte Carlo Steps: Multiple Assets**
+::: {.callout-note}
+## Monte Carlo Steps: Multiple Assets
 
 1.  Fix values for the $N\times 1$ mean vector $\boldsymbol{\mu}$ and the $N\times N$ covariance matrix $\boldsymbol{\Sigma}$. 
 2.  Determine the number of simulated values, $T,$ to create.  
 3.  Use a computer random number generator to simulate $T$ $iid$ values of the $N\times 1$ random vector $\boldsymbol{\varepsilon}_{t}$ from the multivariate normal distribution $N(\mathbf{0},\boldsymbol{\Sigma})$. Denote these simulated vectors as $\tilde{\varepsilon}_{1},\ldots,\tilde{\varepsilon}_{T}$. 
 4.  Create the $N\times 1$ simulated return vector $\mathbf{\tilde{R}}_{t}=\boldsymbol{\mu}+\tilde{\boldsymbol{\varepsilon}}_{t}$ for $t=1,\ldots,T$. 
 5. Repeat steps 1-4 to create multiple simulations (alternative realities).
+
+:::
 
 ::: {#exm-microsoft-starbucks-and-s-p-500-data-to-calibrate-multivariate-monte-carlo-simulation-of-gwn-model .example name="Microsoft Starbucks and S&P 500 data to calibrate multivariate Monte Carlo simulation of GWN model"}
 To motivate the parameters for a multivariate simulation of the GWN
@@ -935,10 +938,7 @@ All returns fluctuate around mean values close to zero. The volatilities
 of Microsoft and Starbucks are similar with typical magnitudes around
 0.10, or 10\%. The volatility of the S\&P 500 index is considerably
 smaller at about 0.05, or 5\%. The pairwise scatterplots show that
-all returns are positively related. The pairs (MSFT, SP500) and (SBUX,
-SP500) are the most correlated with sample correlation values around
-0.5. The pair (MSFT, SBUX) has a moderate positive correlation around
-0.3.
+all returns are positively related. The pairs (MSFT, SP500) and (SBUX,SP500) are the most correlated with sample correlation values of $0.62$ and $0.46$, respectively. The pair (MSFT, SBUX) has a mild positive correlation of 0.34.
 \hfill{}$\blacksquare$
 :::
 
@@ -967,9 +967,9 @@ R_{\textrm{msft},t}\\
 R_{\textrm{sbux},t}\\
 R_{\textrm{sp500},t}
 \end{array}\right),~\boldsymbol{\mu}=\left(\begin{array}{c}
-\mu_{\textrm{msft},t}\\
-\mu_{\textrm{sbux},t}\\
-\mu_{\textrm{sp500},t}
+\mu_{\textrm{msft}}\\
+\mu_{\textrm{sbux}}\\
+\mu_{\textrm{sp500}}
 \end{array}\right),\boldsymbol{\Sigma}=\left(\begin{array}{ccc}
 \sigma_{\textrm{msft}}^{2} & \sigma_{\textrm{msft},\textrm{sbux}} & \sigma_{\textrm{msft},\textrm{sp500}}\\
 \sigma_{\textrm{msft},\textrm{sbux}} & \sigma_{\textrm{sbux}}^{2} & \sigma_{\textrm{sbux},\textrm{sp500}}\\
@@ -977,8 +977,8 @@ R_{\textrm{sp500},t}
 \end{array}\right)
 $$
 The parameters $\boldsymbol{\mu}$ and $\boldsymbol{\Sigma}$ of the multivariate
-GWN model are set equal to the sample mean vector $\boldsymbol{\mu}$
-and sample covariance matrix $\boldsymbol{\Sigma}$:
+GWN model are set equal to the sample mean vector $\boldsymbol{\hat{\mu}}$
+and sample covariance matrix $\boldsymbol{\hat{\Sigma}}$:
 
 ```{r}
 #| echo: true
@@ -988,11 +988,10 @@ covMat = cov(gwnRetC)
 ```
 
 To create a Monte Carlo simulation from the GWN model calibrated to
-the month continuously returns on Microsoft, Starbucks and the S\&P
+the monthly continuously returns on Microsoft, Starbucks and the S\&P
 500 index use:^[`rmvnorm` returns a matrix of dimension `n.obs` by 3. The simulated
 news shocks for each asset are in the columns of `e.sim`. Transposing `e.sim`
-allows the mean vector to be added row-wise. Transposing again creates a column
-vector of simulated returns.]
+allows the mean vector to be added row-wise. Transposing again creates the $T\times 3$ matrix of simulated returns.]
 
 ```{r}
 #| echo: true
@@ -1071,7 +1070,7 @@ the standard normal distribution for the standardized news shock.
 However, many other standardized distributions that are additive (e.g., skew-normal,
 Student's t, skewed-t, etc.) can also be used as illustrated in [@JPR-2007], [@pfaff-2013], [@carmona-2014], and [@RuppertMatteson-2015].
 
-xxx gives as comprehensive non-technical description of the RW model for stock prices. 
+[@Malkiel-2023] gives as comprehensive non-technical description of the RW model for stock prices. 
 
 ## Exercises
 
@@ -1097,7 +1096,7 @@ S\&P 500 index over the 5 year period January 2009, through January
 1.  Daily adjusted closing prices on Amazon stock and the S\&P 500 index are in the **introcompfinr** `"xts"` objects `amznDailyPrices` and `sp500DailyPrices`, respectively. Using these prices, create monthly returns over the period January 2009, through January 2014.
 2.  Create a time plot showing the monthly returns on the two assets. Do the monthly returns from the two assets look like realizations from a covariance stationary stochastic process? Why or why not?
 3.  Compare and contrast the return characteristics of the two assets. In addition, comment on any common features, if any, of the two return series. 
-4.  Using the **introcompfinr** function `four_panel_plot()`, create graphical descriptive statistics for the monthly returns. Also, create the scatterplot between the two return series. Do the returns look normally distributed? Is there any evidence for linear time dependence? Do the return appear to contemporaneously correlated?
+4.  Using the **introcompfinr** function `four_panel_plot()`, create graphical descriptive statistics for the monthly returns. Also, create the scatterplot between the two return series. Do the returns look normally distributed? Is there any evidence for linear time dependence? Do the returns appear to contemporaneously correlated?
 5.  Compute sample descriptive statistics (mean, standard deviation, skewness,
 kurtosis, and correlation between Amazon and the S\&P 500 index).
 6. In the GWN model for simple returns prices do not follow a random walk but instead evolve over time

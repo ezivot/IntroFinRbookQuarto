@@ -14,10 +14,10 @@ for monthly and daily asset returns that will be used in later chapters
 to motivate probability models for asset returns. 
 
 This chapter is organized as follows. In @sec-Univariate-Descriptive-Statistic
-I introduce the example data and reviews graphical and numerical descriptive
+I introduce the example data and review graphical and numerical descriptive
 statistics for univariate data. Graphical descriptive statistics include
 time plots, histograms, QQ-plots and boxplots. Numerical statistics
-are the sample statistics associated with the analagous characteristics
+are the sample statistics associated with the analogous characteristics
 of univariate distributions reviewed in @sec-Review-of-Random-Variables. 
 In @sec-Time-Series-Descriptive I cover univariate time series descriptive 
 statistics including sample autocovariances, autocorrelations and the sample 
@@ -76,7 +76,7 @@ as well as the time dependence properties of $\{R_{t}\}$.
 I illustrate the descriptive statistical analysis of financial data
 using daily and monthly adjusted closing prices on Microsoft stock
 (ticker symbol `msft`) and the S\&P 500 index (ticker symbol
-`^gspc`) over the period January 2, 1998 and May
+`^gspc`) over the period January 2, 1998 through May
 31, 2012.^[An adjusted closing price is adjusted for dividend payments and stock
 splits. Any dividend payment received between closing dates are added
 to the close price. If a stock split occurs between the closing dates
@@ -86,7 +86,7 @@ is not a tradeable security. There are several mutual funds (e.g.,
 Vanguard's S\&P 500 fund with ticker VFINF) and exchange traded funds
 (e.g., State Street's SPDR S\&P 500 ETF with ticker SPY) which track
 the S\&P 500 index that are investable.]
-These data are obtained from (finance.yahoo.com) and are available
+These data are obtained from [finance.yahoo.com](https://finance.yahoo.com) and are available
 in the R package **introcompfinr.** I first use the daily and
 monthly data to illustrate descriptive statistical analysis and to
 establish a number of stylized facts about the distribution and time
@@ -406,7 +406,7 @@ hist(sp500DailyRetS, main="", col="cornflowerblue",
 
 The common bins for each histogram are specified using the optional argument 
 `breaks=msftHist$breaks` in the call to `hist()`. Using the same bins for all 
-histograms allows us to see more clearly that the distribution of monthly returns 
+histograms allows you to see more clearly that the distribution of monthly returns 
 is more spread out than the distributions for daily returns, and that the distribution of S\&P
 500 returns is more tightly concentrated around zero than the distribution
 of Microsoft returns.
@@ -797,7 +797,7 @@ par(mfrow=c(1,1))
 @fig-DSqqplotfat shows a normal QQ-plot for data simulated from a Student's t
 distribution with 3 degrees-of-freedom which has fatter tails than the normal distribution.
 Notice how the normal QQ-plot deviates from the straight line for both large and small quantiles of the normal
-distribution. This S-shape tells us that both extremely small and extremely large empirical quantiles (on the vertical axis) are larger (in absolute value) than the corresponding theoretical quantiles of the normal distribution. 
+distribution. This S-shape tells you that both extremely small and extremely large empirical quantiles (on the vertical axis) are larger (in absolute value) than the corresponding theoretical quantiles of the normal distribution. 
 
 ```{r}
 #| label: fig-DSqqplotrightskew
@@ -1912,7 +1912,7 @@ strong positive correlation of 0.614. Somewhat surprisingly, the rolling means f
 simulated GWN data also show substantial time variation over the sample. Since the true 
 mean of the simulated GWN data is constant, the variation observed in the rolling means 
 represents sampling uncertainty due to the small sample sizes of the rolling means. The 
-magnitude of the variation in the rolling mean estimates for the GWN data should make us 
+magnitude of the variation in the rolling mean estimates for the GWN data should make you 
 pause in concluding there is substantial change in the mean estimates of Microsoft 
 (and possibly the S\&P 500). However, the fact that the rolling estimates for Microsoft 
 and the S\&P 500 index behave as expected during the booms and busts strongly suggests 
@@ -1986,7 +1986,7 @@ S\&P 500 index places additional doubt on the covariance stationarity assumption
 :::
 
 To investigate time variation in the correlation between two asset
-returns, $\rho_{ij}$, one can compute the rolling covariances and correlations over fixed windows
+returns, $\rho_{ij}$, you can compute the rolling covariances and correlations over fixed windows
 of size $n<T$:
 $$
 \hat{\sigma}_{ij,t}(n)  =\frac{1}{n-1}\sum_{k=0}^{n-1}(r_{i,t-k}-\hat{\mu}_{i}(n))(r_{j,t-k}-\hat{\mu}_{j}(n)),
@@ -2056,7 +2056,7 @@ The rolling correlations between Microsoft and the S\&P 500 index show an intere
 \hfill{}$\blacksquare$
 :::
 
-It must be kept in mind that the rolling descriptive statistics are *informal diagnostics* for evaluating the assumption of covariance stationarity. As you have seen, there is considerably sampling variability in the rolling statistics due to the small window size which can make it difficult to untangle statistical noise from true changes in the underlying parameters. In @sec-Hypothesis-Testing I will consider formal statistical tests for constant parameters that can give better evidence for or against the assumption of covariance stationarity.
+Keep in mind that the rolling descriptive statistics are *informal diagnostics* for evaluating the assumption of covariance stationarity. As you have seen, there is considerably sampling variability in the rolling statistics due to the small window size which can make it difficult to untangle statistical noise from true changes in the underlying parameters. In @sec-Hypothesis-Testing I will consider formal statistical tests for constant parameters that can give better evidence for or against the assumption of covariance stationarity.
 
 ### Practical issues associated with rolling estimates
 
@@ -2075,22 +2075,30 @@ and the S\&P 500 index I observe a number of stylized facts that
 tend to be true for other individual assets and portfolios of assets.
 For monthly data I observe the following stylized facts: 
 
-1. M1. Prices appear to be random walk non-stationary and returns appear to be mostly covariance stationary. There is evidence that return volatility changes over time. 
-2. M2. Returns appear to be approximately normally distributed. There is some negative skewness and excess kurtosis. 
-3. M3. Assets that have high average returns tend to have high standard deviations (volatilities) and vice-versa. This is the *no free lunch* principle. 
-4. M4. Returns on individual assets (stocks) have higher standard deviations than returns on diversified portfolios of assets (stocks). 
-5. M5. Returns on different assets tend to be positively correlated. It is unusual for returns on different assets to be negatively correlated. 
-6. M6. Returns are approximately uncorrelated over time. That is, there is little evidence of linear time dependence in asset returns. 
-7. M7. Returns do not exhibit dynamic feedback. That is, there are no strong lead-lag effects between pairs of returns.
-8. M8  There is some informal evidence of non-constant volatilities and correlations, particularly during financial crisis periods.
+**M1**. Prices appear to be random walk non-stationary and returns appear to be mostly covariance stationary. There is evidence that return volatility changes over time. 
+
+**M2**. Returns appear to be approximately normally distributed. There is some negative skewness and excess kurtosis. 
+
+**M3**. Assets that have high average returns tend to have high standard deviations (volatilities) and vice-versa. This is the *no free lunch* principle. 
+
+**M4**. Returns on individual assets (stocks) have higher standard deviations than returns on diversified portfolios of assets (stocks). 
+
+**M5**. Returns on different assets tend to be positively correlated. It is unusual for returns on different assets to be negatively correlated. 
+
+**M6**. Returns are approximately uncorrelated over time. That is, there is little evidence of linear time dependence in asset returns. 
+
+**M7**. Returns do not exhibit dynamic feedback. That is, there are no strong lead-lag effects between pairs of returns.
+
+**M8**.  There is some informal evidence of non-constant volatilities and correlations, particularly during financial crisis periods.
 
 
 Daily returns have some features in common with monthly returns and
 some not. The common features are M1 and M3-M7 above. The stylized
 facts that are specific to daily returns are: 
 
-1. D2. Returns are not normally distributed. Empirical distributions have much fatter tails than the normal distribution (excess kurtosis). 
-2. D8. Returns are not independent over time. Absolute and squared returns are positively auto correlated and the correlation dies out very slowly. Volatility appears to be auto correlated and, hence, predictable. 
+**D2**. Returns are not normally distributed. Empirical distributions have much fatter tails than the normal distribution (excess kurtosis). 
+
+**D8**. Returns are not independent over time. Absolute and squared returns are positively autocorrelated and the correlation dies out very slowly. Volatility appears to be auto correlated and, hence, predictable. 
 
 
 These stylized facts of daily and monthly asset returns are the main
@@ -2100,11 +2108,9 @@ A bad model does not capture important stylized facts.
 
 ## Further Reading: Descriptive Statistics
 
-[@fama-1976] is the first book that provides a comprehensive descriptive
-statistical analysis of asset returns. Much of the material in this
-chapter, and this book, is motivated by Fama's book. Several recent
+In this chapter I present a discussion similar to that in [@fama-1976], which is the first book that provides a comprehensive descriptive statistical analysis of asset returns. Much of the material in this chapter, and this book, is motivated by Fama's book. Several recent
 textbooks discuss exploratory data analysis of finance time series.
-This discussion in this chapter is similar to that presented in [@carmona-2014], [@JPR-2007], [@RuppertMatteson-2015], [@tsay-2010], [@tsay-2014], and [@zivot-2016]. 
+The material in this chapter is similar to that presented in [@carmona-2014], [@JPR-2007], [@RuppertMatteson-2015], [@tsay-2010], [@tsay-2014], and [@zivot-2016]. 
 
 * Mention books by Carol Alexander
 
@@ -2170,14 +2176,14 @@ In this problem you will analyze the monthly simple
 returns on the Vanguard S\&P 500 index (VFINX) and Amazon stock (AMZN)
 over the 5-year period January 2010, through January 2015. For this
 period there are T=60 monthly returns. The monthly prices for VFINX
-are in the **IntroCompFinR** object `VangardPrices` and
-the daily prices for AMZN are in the **IntroCompFinR** object
+are in the **introcompfinr** object `VangardPrices` and
+the daily prices for AMZN are in the **introcompfinr** object
 `amznDailyPrices`. 
 
 1. Compute simple monthly returns on AMZN and VFINX and plot these returns together in a single plot. Do the monthly returns from the two assets look like realizations from a covariance stationary stochastic process? Why or why not?
 2. Compare and contrast the return characteristics of the two assets. In addition, comment on any common features, if any, of the two return series. 
 3. Plot the cumulative simple returns (equity curve) for each fund, which represents the growth of \$1 invested in each fund over the sample period, and plot these returns in the same graph. Which fund performed better over the sample? 
-4. Using the **IntroCompFinR** function `fourPanelPlot()`, create descriptive statistics plots for each asset. In addition, compute Based on statistics, do the returns on VFINX and AMZN look normally distributed? Is there any evidence of linear time dependence? Briefly justify your answer.
+4. Using the **introcompfinr** function `fourPanelPlot()`, create descriptive statistics plots for each asset. Do the returns on VFINX and AMZN look normally distributed? Is there any evidence of linear time dependence? Briefly justify your answer.
 5. Which asset appears to be riskier? Briefly justify your answer. 
 :::
 
@@ -2197,7 +2203,7 @@ TBD
 
 Loading data and computing returns
 
-Load the daily price data from **IntroCompFinR**, and create monthly returns over the period Jan 1998 through Dec 2014:
+Load the daily price data from **introcompfinr**, and create monthly returns over the period Jan 1998 through Dec 2014:
 
 ```{r}
 data(amznDailyPrices, baDailyPrices, costDailyPrices, jwnDailyPrices, sbuxDailyPrices)
@@ -2205,7 +2211,7 @@ fiveStocks = merge(amznDailyPrices, baDailyPrices, costDailyPrices, jwnDailyPric
 fiveStocks = to.monthly(fiveStocks, OHLC=FALSE)
 ```
 
-Let's look at the data
+I look at the data first:
 
 ```{r}
 head(fiveStocks, n=3)
@@ -2215,7 +2221,7 @@ head(fiveStocks, n=3)
 tail(fiveStocks, n=3)
 ```
 
-Next, let's compute monthly simple returns using the **PerformanceAnalytics** function `Return.Calculate()`
+Next, I compute monthly simple returns using the **PerformanceAnalytics** function `Return.calculate()`
 
 ```{r}
 fiveStocksRet = na.omit(Return.calculate(fiveStocks, method = "simple"))
@@ -2230,7 +2236,7 @@ Part I: Univariate Graphical Analysis
 
 2. Make a cumulative return plot (equity curve) showing the future value of $1 invested in each asset. Which assets gave the best and worst future values over the investment horizon? Hint: you can use the `cumprod()` function or the **PerformanceAnalytics** function `chart.CumReturns()`. 
 
-3. For each return series, make a four panel plot containing a histogram, boxplot, normal QQ-plot and SACF. Do the return series look normally distributed? Is there any evidence of time dependence? Briefly compare the return distributions. Hint: the `fourPanelPlot()` function only works on one asset at a time. So call the function for each asset. For example, `fourPanelPlot(fiveStocksRet[, "AMZN])`
+3. For each return series, make a four panel plot containing a histogram, boxplot, normal QQ-plot and SACF. Do the return series look normally distributed? Is there any evidence of time dependence? Briefly compare the return distributions. Hint: the `fourPanelPlot()` function only works on one asset at a time. So call the function for each asset. For example, `fourPanelPlot(fiveStocksRet[, "AMZN"])`.
 
 Part II: Univariate Numerical Summaries
 
