@@ -1,6 +1,6 @@
 # Estimating Functions of GWN Model Parameters {#sec-The-Bootstrap}
 
-Updated: October 27, 2026
+Updated: December 14, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -8,8 +8,7 @@ In the previous chapter, I considered estimation of the parameters of the GWN mo
 for asset returns and the construction of estimated standard errors and confidence intervals for the estimated parameters. In this chapter, I consider estimation of functions of the parameters of the GWN model, and the construction of estimated standard errors and confidence intervals for these estimates. This is an important topic as you are often more interested in a function of the GWN model parameters (e.g., $\mathrm{VaR}_{\alpha}$) than the GWN model parameters themselves. In order to do this, I introduce some new statistical tools including the analytic delta method based on asymptotic distribution theory, and two computer intensive resampling methods called the jackknife and the bootstrap. 
 
 The R packages I use in this chapter are **boot**, **bootstrap**, **car**, 
-**introcompfinr**, and **PerformanceAnalytics**. Have these packages installed and 
-loaded in R before replicating the chapter examples.
+**introcompfinr**, and **PerformanceAnalytics**. Make sure these packages are installed and loaded in R before replicating the chapter examples.
 
 ```{r}
 #| include: false
@@ -70,7 +69,7 @@ msftRetS = na.omit(Return.calculate(msftPrices, method="discrete"))
 msftRetC = log(1 + msftRetS)
 ```
 
-The GWN model estimates for $\mu_{msft}$ and $\sigma_{msft}$ for both the continuously compounded returns and the simple returns are computed using the **introcompfinr** function `estimate_gwn_model():
+The GWN model estimates for $\mu_{msft}$ and $\sigma_{msft}$ for both the continuously compounded returns and the simple returns are computed using the **introcompfinr** function `estimate_gwn_model()`:
 
 ```{r}
 #| echo: true
@@ -159,11 +158,11 @@ For example, the function $f(\theta) = - \theta^2$ is concave. Other common conc
 ::: {#prp-jensen-s-inequality .proposition name="Jensen's inequality"}
 Let $\theta$ be a scalar parameter and let $\hat{\theta}$ be an unbiased estimate of $\theta$ so that $E[\hat{\theta}]=\theta$. Let $f(\theta)$ be a convex function of $\theta$. Then
 $$
-E[f(\hat{\theta)}] \ge f(E[\hat{\theta}]) = f(\theta).
+E[f(\hat{\theta})] \ge f(E[\hat{\theta}]) = f(\theta).
 $$
 :::
 
-Jensen's inequality tells you that if $f$ is convex (concave) and $\hat{\theta}$ is unbiased then $f(\hat{\theta})$ is positively (negatively) biased. For example, you know from @sec-Estimation-of-The-GWN-Model that $\hat{\sigma}^2$ is unbiased for $\sigma^2$. Now, $\hat{\sigma} = f(\hat{\sigma}^2) = \sqrt{\hat{\sigma}^2}$ is a concave function of $\hat{\sigma}$. From Jensen's inequality, you know that $\hat{\sigma}$ is negatively biased (i.e., too small). 
+Jensen's inequality tells you that if $f$ is convex (concave) and $\hat{\theta}$ is unbiased then $f(\hat{\theta})$ is positively (negatively) biased. For example, you know from @sec-Estimation-of-The-GWN-Model that $\hat{\sigma}^2$ is unbiased for $\sigma^2$. Now, $\hat{\sigma} = f(\hat{\sigma}^2) = \sqrt{\hat{\sigma}^2}$ is a concave function of $\hat{\sigma}^2$. From Jensen's inequality, you know that $\hat{\sigma}$ is negatively biased (i.e., too small). 
 
 \hfill{}$\blacksquare$
 
@@ -172,9 +171,9 @@ Jensen's inequality tells you that if $f$ is convex (concave) and $\hat{\theta}$
 
 An important property of the plug-in estimators of the GWN model parameters is that they are *consistent*: as the sample size gets larger and larger the estimators get closer and closer to their true values and eventually equal their true values for an infinitely large sample. 
 
-Consistency also holds for plug-in estimators of functions of GWN model parameters. The justification comes from *Slutsky's Theorem*. 
+Consistency also holds for plug-in estimators of functions of GWN model parameters. The justification comes from *The Continuous Mapping Theorem* (CMT). 
 
-::: {#prp-slutsky-s-theorem .proposition name="Slutsky's Theorem"}
+::: {#prp-continuous-mapping-theorem .proposition name="Continuous Mapping Theorem"}
 Let $\hat{\boldsymbol{\theta}}$ be consistent for $\boldsymbol{\theta}$, and let $f:\mathbb{R}^k \rightarrow \mathbb{R}$ be continuous at $\boldsymbol{\theta}$. Then $f(\hat{\boldsymbol{\theta}})$ is consistent for $f(\boldsymbol{\theta})$.
 
 :::
@@ -183,7 +182,7 @@ The key condition on $f(\boldsymbol{\theta})$ is continuity at $\boldsymbol{\the
 
 ::: {#exm-consistency-of-functions-of-gwn-model-parameters .example name="Consistency of functions of GWN model parameters"}
 
-All of the functions @eq-f1 - @eq-f3 are continuous at $\boldsymbol{\theta} = (\mu, \sigma)'$. By Slutsky's Theorem, all of the plug-in estimators of the functions are also consistent.
+All of the functions @eq-f1 - @eq-f3 are continuous at $\boldsymbol{\theta} = (\mu, \sigma)'$. By the CMT, all of the plug-in estimators of the functions are also consistent.
 
 \hfill{}$\blacksquare$
 :::
@@ -236,16 +235,16 @@ f'(\sigma^2) = \frac{1}{2} (\sigma^2)^{-1/2},
 $$
 
 so that $f'(\sigma^2)^2 = \frac{1}{4}(\sigma^2)^{-1}$. Then, 
-
-\begin{align*}
-\mathrm{se}(f(\hat{\theta}))^{2} = f'(\sigma^2)^2 \times \mathrm{se}(\hat{\sigma}^2)^2 & = \frac{1}{4}(\sigma^2)^{-1} \times 2\sigma^4/T \\
+$$
+\begin{aligned}
+\mathrm{se}(f(\hat{\sigma}^2))^{2} = f'(\sigma^2)^2 \times \mathrm{se}(\hat{\sigma}^2)^2 & = \frac{1}{4}(\sigma^2)^{-1} \times 2\sigma^4/T \\
 & = \frac{1}{2}\sigma^2/T = \sigma^2/2T \\
 & = \mathrm{se}(\hat{\sigma})^2.
-\end{align*}
-
+\end{aligned}
+$$
 The estimated squared standard error replaces $\sigma^2$ with its estimate $\hat{\sigma}^2$ and is given by
 $$
-\widehat{\mathrm{se}}(\hat{\sigma}^2)^2 =  \hat{\sigma}^2/2T.
+\widehat{\mathrm{se}}(\hat{\sigma})^2 =  \hat{\sigma}^2/2T.
 $$
 
 \hfill{}$\blacksquare$
@@ -281,7 +280,7 @@ $$
 $$
 
 
-::: {#exm-delta-method-standard-error-for-hat-q-alpha-z .example name="Delta method standard error for $\\hat{q}_{\\alpha}^Z$"}
+::: {#exm-delta-method-standard-error-for-hat-q-alpha-R .example name="Delta method standard error for $\\hat{q}_{\\alpha}^Z$"}
 
 Let $\boldsymbol{\theta} = (\mu, \sigma)'$ and consider $f_1(\boldsymbol{\theta}) = q_{\alpha}^R = \mu + \sigma q_{\alpha}^Z$ (normal simple return quantile). The gradient function $\mathbf{g}_1(\boldsymbol{\theta})$ for $f_1(\boldsymbol{\theta})$ is:
 
@@ -337,8 +336,8 @@ $$
 $$
 
 Then,
-
-\begin{align*}
+$$
+\begin{aligned}
 \mathbf{g}_1(\boldsymbol{\theta})'\mathrm{var}(\hat{\boldsymbol{\theta}})\mathbf{g}_1(\boldsymbol{\theta}) &= \left( \begin{array}{cc}
 1 & q_{\alpha}^Z \end{array} \right) \left(\begin{array}{cc}
 \mathrm{se}(\hat{\mu})^{2} & 0\\
@@ -347,21 +346,21 @@ Then,
 &= \mathrm{se}(\hat{\mu})^{2} + (q_{\alpha}^Z)^2 \mathrm{se}(\hat{\sigma})^{2} \\
 & =\frac{\sigma^{2}}{T}+\frac{\left(q_{\alpha}^{Z}\right)^{2}\sigma^{2}}{2T}\\
 & =\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right] \\
-&= \mathrm{se}(\hat{q}_{\alpha}^Z)^2.
-\end{align*}
-
-The standard error for $\hat{q}_{\alpha}^Z$ is: 
+&= \mathrm{se}(\hat{q}_{\alpha}^R)^2.
+\end{aligned}
+$$
+The standard error for $\hat{q}_{\alpha}^R$ is: 
 $$
 \mathrm{se}(\hat{q}_{\alpha}^{R})=\sqrt{\mathrm{var}(\hat{q}_{\alpha}^{R})}=\frac{\sigma}{\sqrt{T}}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]^{1/2}.
 $$ {#eq-se-qhat}
 
-The formula @eq-se-qhat shows that $\mathrm{se}(\hat{q}_{\alpha}^{R})$ increases with $\sigma$ and $q_{\alpha}^{Z}$, and decreases with $T$. In addition, for fixed $T$, $\mathrm{se}(\hat{q}_{\alpha}^{R})\rightarrow\infty$ as $\alpha\rightarrow0$ or as $\alpha\rightarrow1$ because $q_{\alpha}^{Z}\rightarrow-\infty$ as $\alpha\rightarrow0$ and $q_{\alpha}^{Z}\rightarrow\infty$ as $\alpha\rightarrow1$. Hence, there is very large estimation error in $\hat{q}_{\alpha}^{R}$ when $\alpha$ is very close to zero or one (for fixed values of $\sigma$ and $T$). This makes intuitive sense as you have very few observations in the extreme tails of the empirical distribution of the data for a fixed sample size and so you expect a larger estimation error.
+The formula @eq-se-qhat shows that $\mathrm{se}(\hat{q}_{\alpha}^{R})$ increases with $\sigma$ and $| q_{\alpha}^{Z}|$, and decreases with $T$. In addition, for fixed $T$, $\mathrm{se}(\hat{q}_{\alpha}^{R})\rightarrow\infty$ as $\alpha\rightarrow0$ or as $\alpha\rightarrow1$ because $q_{\alpha}^{Z}\rightarrow-\infty$ as $\alpha\rightarrow0$ and $q_{\alpha}^{Z}\rightarrow\infty$ as $\alpha\rightarrow1$. Hence, there is very large estimation error in $\hat{q}_{\alpha}^{R}$ when $\alpha$ is very close to zero or one (for fixed values of $\sigma$ and $T$). This makes intuitive sense as you have very few observations in the extreme tails of the empirical distribution of the data for a fixed sample size and so you expect a larger estimation error.
 
 Replacing $\sigma$ with its estimate $\hat{\sigma}$ gives the *practically useful* estimated standard error for $\hat{q}_{\alpha}^{R}$:
 
 $$
 \widehat{\mathrm{se}}(\hat{q}_{\alpha}^{R})=\frac{\hat{\sigma}}{\sqrt{T}}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]^{1/2}.
-$$ {#eq-se-qhat}
+$$ {#eq-sehat-qhat}
 
 Using the above results, the sampling distribution of $\hat{q}_{\alpha}^{R}$
 can be approximated by the normal distribution: 
@@ -428,14 +427,14 @@ The corresponding standard errors are:
 where 
 
 $$
-\mathrm{se}(\hat{q}_{\alpha}^Z) = \sqrt{\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]}.
+\mathrm{se}(\hat{q}_{\alpha}^R) = \sqrt{\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]}.
 $$
 
 **Remarks**: 
 
 1.  $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{N})$ and $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})$ increase with $W_{0}$, $\sigma$, and $q_{\alpha}^{Z}$, and decrease with $T$. 
 
-2.  For fixed values of $W_{0}$, $\sigma$, and $T$, $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^N)$ and $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})$ become very large as $\alpha$ approaches zero. That is, for very small loss probabilities you will have very imprecise estimates of $\mathrm{VaR}_{\alpha}^N$ and $\mathrm{VaR}_{\alpha}^{LN}$.
+2.  For fixed values of $W_{0}$, $\sigma$, and $T$, $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^N)$ and $\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})$ become very large as $\alpha$ approaches zero. That is, for moderately small $\alpha$ you will have very imprecise estimates of $\mathrm{VaR}_{\alpha}^N$ and $\mathrm{VaR}_{\alpha}^{LN}$.
 
 3.  The practically useful estimated standard errors replace the unknown value of $q_{\alpha}^R$ with its estimated value $\hat{q}_{\alpha}^R$ and are given by:
 
@@ -493,7 +492,7 @@ You can estimate normal and log-normal VaR and their standard errors using the *
 ```{r}
 args(estimate_var)
 ```
-where `x` is an `xts` object of returns, `alpha` is the loss probability, and `w` is the initial investment. The argument `var_mathod` is the method used to calculate the VaR, either "normal" or "empirical". If the argument `return_type="simple` and `var_method="normal"` then normal VaR is computed. If `return_type="cc"` and `var_method="normal"` then log-normal VaR is computed. If `var_type="return"` then the VaR is computed as $-\hat{q}_{\alpha}$, and if `var_type="dollar"` then the VaR is computed as $-\hat{q}_{\alpha}\times w$. 
+where `x` is an `xts` object of returns, `alpha` is the loss probability, and `w` is the initial investment. The argument `var_mathod` is the method used to calculate the VaR, either "normal" or "empirical". If the argument `return_type="simple"` and `var_method="normal"` then normal VaR is computed. If `return_type="cc"` and `var_method="normal"` then log-normal VaR is computed. If `var_type="return"` then the VaR is computed as $-\hat{q}_{\alpha}$, and if `var_type="dollar"` then the VaR is computed as $-\hat{q}_{\alpha}\times w$. 
 
 To estimate $5\%$ normal VaR for Microsoft based on an initial investment of $\$100,000$ use:
 ```{r}
@@ -595,7 +594,7 @@ $$
 
 ::: {#exm-example-vector-functions-of-gwn-model-parameters .example name="Example vector functions of GWN model parameters"}
 
-Let $\boldsymbol{\theta}=(\sigma_1^2, \sigma_2^2)'$, and define the $2 \times 1$ vector of volatilities: $\boldsymbol{\eta} = \mathbf{f}(\boldsymbol{\theta})=(\sigma_1, \sigma_2)'$. Then, $\eta_1 = f_1(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}$ and $\eta_2 = f_2(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}$. 
+Let $\boldsymbol{\theta}=(\sigma_1^2, \sigma_2^2)'$, and define the $2 \times 1$ vector of volatilities: $\boldsymbol{\eta} = \mathbf{f}(\boldsymbol{\theta})=(\sigma_1, \sigma_2)'$. Then, $\eta_1 = f_1(\boldsymbol{\theta}) = \sqrt{\sigma_1^2}$ and $\eta_2 = f_2(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}$. 
 
 \hfill{}$\blacksquare$
 :::
@@ -627,7 +626,7 @@ Consider the first example function where $\boldsymbol{\theta} = (\sigma_1^2,\si
 
 \begin{align*}
 \frac{\partial f_1(\boldsymbol{\theta})}{\partial \sigma_1^2} & = \frac{1}{2}\sigma_1^{-1}, ~ \frac{\partial f_1(\boldsymbol{\theta})}{\partial \sigma_2^2} = 0, \\
-\frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_1^2} & = 0, ~ \frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_2^2} = \frac{1}{2}\sigma_1^{-1}.
+\frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_1^2} & = 0, ~ \frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_2^2} = \frac{1}{2}\sigma_2^{-1}.
 \end{align*}
 
 The Jacobian matrix is
@@ -686,7 +685,7 @@ $$
 
 Hence, for large enough $T$, $f(\hat{\theta})$ is a linear function of the normally distributed random variable $Z$ and so is also normally distributed:
 $$
-f(\hat{\theta}) \sim N(f(\theta), f'(\theta)^2 \widehat{\mathrm{se}}(\hat{\theta})^{2}).)
+f(\hat{\theta}) \sim N(f(\theta), f'(\theta)^2 \widehat{\mathrm{se}}(\hat{\theta})^{2})
 $$
 
 Since $\hat{\theta}$ is consistent for $\theta$ you can replace $f'(\theta)^2$ with $f'(\hat{\theta})^2$ giving the practically useful result
@@ -751,16 +750,16 @@ First, note that
 \end{align*}
 
 Next, plugging in the above to the definition of $\bar{\mu}$ I get 
-
-\begin{align*}
-\bar{\mu} &= \frac{1}{T} \sum_{j=1}^T \hat{\mu}_{-t} = \frac{1}{T}\sum_{t=1}^T \left( 
+$$
+\begin{aligned}
+\bar{\mu} &= \frac{1}{T} \sum_{t=1}^T \hat{\mu}_{-t} = \frac{1}{T}\sum_{t=1}^T \left( 
 \frac{T}{T-1}\hat{\mu} - \frac{1}{T-1}R_t \right) \\
 &= \frac{1}{T-1} \sum_{t=1}^T \hat{\mu} - \frac{1}{T}\frac{1}{T-1} \sum_{t=1}^T R_t \\
 &= \frac{T}{T-1} \hat{\mu} - \frac{1}{T-1} \hat{\mu} \\
 &= \hat{\mu} \left( \frac{T}{T-1} - \frac{1}{T-1} \right) \\
 &= \hat{\mu}.
-\end{align*}
-
+\end{aligned}
+$$
 Hence, the sample mean of $\hat{\mu}_{-t}$ is $\hat{\mu}$. Then I can write
 
 \begin{align*}
@@ -783,7 +782,7 @@ Using the above I can write
 
 ::: {#exm-jackknife-standard-error-for-hat-mu-for-microsoft .example name="Jackknife standard error for $\\hat{\mu}$ for Microsoft"}
 
-You can compute the leave-one-out estimates $\{\hat{\mu}_{-t}\}_{t=1}^T$ using a simple `for` loop as follows:
+I compute the leave-one-out estimates $\{\hat{\mu}_{-t}\}_{t=1}^T$ using a simple `for` loop as follows:
 
 ```{r}
 n.obs = length(msftRetS)
@@ -824,14 +823,14 @@ This value is exactly the same as the analytic standard error:
 gwn_fit_msft_s$se_muhat
 ```
 
-You can also compute jackknife estimated standard errors using the **bootstrap** function `jackknife`:
+I can also compute jackknife estimated standard errors using the **bootstrap** function `jackknife`:
 
 ```{r}
 library(bootstrap)
 muhat.jack = jackknife(coredata(msftRetS), mean)
 names(muhat.jack)
 ```
-By default, `jackknife()` takes as input a vector of data and the name of an R function and returns a list with components related to the jackknife procedure. The component `jack.values` contains the leave-one-out estimators, and the component `jack.se` gives you the jackknife estimated standard error:
+By default, `jackknife()` takes as input a vector of data and the name of an R function and returns a list with components related to the jackknife procedure. The component `jack.values` contains the leave-one-out estimators, and the component `jack.se` gives me the jackknife estimated standard error:
 
 ```{r}
 muhat.jack$jack.se
@@ -840,7 +839,7 @@ muhat.jack$jack.se
 \hfill{}$\blacksquare$
 :::
 
-The fact that the jackknife standard error estimate for $\hat{\mu}$ equals the analytic standard error is motivates using the jackknife to compute standard errors for general estimators. For estimated parameters other than $\hat{\mu}$, and general estimated functions of GWN model parameters, the jackknife standard errors are often numerically very close to the delta method standard errors. The following example illustrates this point for the example functions @eq-f1 - @eq-f3.
+The fact that the jackknife standard error estimate for $\hat{\mu}$ equals the analytic standard error motivates using the jackknife to compute standard errors for general estimators. For estimated parameters other than $\hat{\mu}$, and general estimated functions of GWN model parameters, the jackknife standard errors are often numerically very close to the delta method standard errors. The following example illustrates this point for the example functions @eq-f1 - @eq-f3.
 
 ::: {#exm-jackknife-standard-errors-for-plug-in-estimators-of-example-functions .example name="Jackknife standard errors for plug-in estimators of example functions"}
 
@@ -899,8 +898,6 @@ rownames(ans) = "f3"
 ans
 ```
 For log-normal VaR, the jackknife standard error is a bit larger than the delta method standard error.
-
-Here, the jackknife and delta method standard errors are very close.
 \hfill{}$\blacksquare$
 :::
 
@@ -981,7 +978,7 @@ This jackknife, however, has some limitations (cons). The main limitations are:
 
 ## The Nonparametric Bootstrap {#sec-The-Nonparametric-Bootstrap}
 \index{Nonparametric Bootstrap}
-In this section, I describe the easiest and most common form of the bootstrap: the *nonparametric bootstrap*. As you shall see, the
+In this section, I describe the easiest and most common form of the bootstrap: the *nonparametric bootstrap*. As you will see, the
 nonparametric bootstrap procedure is very similar to a Monte Carlo simulation experiment. The main difference is how the random data
 is generated. In a Monte Carlo experiment, the random data are computer simulated observations from an assumed model (e.g., the GWN model). In the nonparametric bootstrap, the random data is created by resampling with replacement from the original data.
 
@@ -1035,7 +1032,7 @@ The bootstrap estimate of bias is given by
 
 $$ 
 \begin{aligned}
-\widehat{\mathrm{bias}}_{boot}(\hat{\theta},\theta)= \bar{\theta}^{\ast} - \hat{\theta} = \frac{1}{B}\sum_{j=1}^{\ B}\hat{\theta}_{j}^{\ast}-\hat{\theta.}\\
+\widehat{\mathrm{bias}}_{boot}(\hat{\theta},\theta)= \bar{\theta}^{\ast} - \hat{\theta} = \frac{1}{B}\sum_{j=1}^{\ B}\hat{\theta}_{j}^{\ast}-\hat{\theta}.\\
 \text{(bootstrap mean - estimate)}
 \end{aligned}
 $$ {#eq-BootBootstrapBias}
@@ -1118,7 +1115,7 @@ The bootstrap normal approximation and percentile 95\% confidence intervals @eq-
 
 The basic shape of the bootstrap distribution can be visualized by the histogram of {$\hat{\theta}_{1}^{*},\ldots,\hat{\theta}_{B}^{*}$}, and the normality of the distribution can be visually evaluated using the normal QQ-plot of {$\hat{\theta}_{1}^{*},\ldots,\hat{\theta}_{B}^{*}$}. If the histogram is asymmetric and/or not bell-shaped or if the normal QQ-plot is not linear then normality is suspect and the confidence intervals @eq-BootPercentileBootCI and @eq-BootNormalBootCI may be inaccurate. 
 
-If the bootstrap distribution is asymmetric then it is recommended to use Efron's *bias and skewness adjusted bootstrap percentile confidence* (BCA) interval. The details of how to compute the BCA interval are a bit complicated, and so are omitted, and the interested reader is referred to Chapter 10 of @hansen-2022 for a good explanation.  Suffice it to say that the 95\% BCA method adjusts the 2.5\% and 97.5\% quantiles of the bootstrap distribution for bias and skewness. The BCA confidence interval can be computed using the **boot** function `boot.ci()` with optional argument `type="bca"`.^[The bootstrap percentile-t confidence interval is another bias and skewness adjusted confidence interval.] 
+If the bootstrap distribution is asymmetric then I recommend using Efron's *bias and skewness adjusted bootstrap percentile confidence* (BCA) interval. The details of how to compute the BCA interval are a bit complicated, and so are omitted, and the interested reader is referred to Chapter 10 of @hansen-2022 for a good explanation.  Suffice it to say that the 95\% BCA method adjusts the 2.5\% and 97.5\% quantiles of the bootstrap distribution for bias and skewness. The BCA confidence interval can be computed using the **boot** function `boot.ci()` with optional argument `type="bca"`.^[The bootstrap percentile-t confidence interval is another bias and skewness adjusted confidence interval.] 
 
 ### Performing the nonparametric bootstrap in R
 
@@ -1454,7 +1451,7 @@ You see that all of these intervals are quite similar.
 
 ::: {#exm-nonparametric-bootstrap-for-example-functions .example name="Nonparametric bootstrap for example functions"}
 
-The real power of the bootstrap procedure comes when you apply it to plug-in estimates of functions like @eq-f1 - @eq-f3 for which there are no easy analytic formulas for estimating bias and standard errors. In this situation, the bootstrap procedure easily computes numerical estimates of the bias, standard error, and 95\% confidence interval. All you need is an R function for computing the plug-in function estimate in a form suitable for `boot()`. My R functions for the theree example functions are:
+The real power of the bootstrap procedure comes when you apply it to plug-in estimates of functions like @eq-f1 - @eq-f3 for which there are no easy analytic formulas for estimating bias and standard errors. In this situation, the bootstrap procedure easily computes numerical estimates of the bias, standard error, and 95\% confidence interval. All you need is an R function for computing the plug-in function estimate in a form suitable for `boot()`. The R functions I use for the three example functions are:
 
 ```{r}
 #| echo: true
@@ -1583,20 +1580,20 @@ There are some things to watch out for when using the bootstrap (cons):
 
 2. With small $B$, bootstrap results can vary substantially across simulations with different random number seeds. 
 
-3. There are situations where the bootstrap does not work. A leading case is when the bootstrap is applied to a function that can be become unbounded (e.g. a ratio of means when the denominator mean is close to zero). In these cases, a trimmed version of the bootstrap is recommended. See @Hansen-2011 for a discussion of this issue.
+3. There are situations where the bootstrap does not work. A leading case is when the bootstrap is applied to a function that can be become unbounded (e.g., a ratio of means when the denominator mean is close to zero). In these cases, I recommend using a trimmed version of the bootstrap. See @Hansen-2011 for a discussion of this issue.
 
 4. You have to be careful applying the bootstrap to time series data. If there is serial correlation in the data then the nonparametric bootstrap may give poor results. There are versions of the bootstrap (e.g., the block bootstrap) that work with serially correlated data. For example, the *tseries* function `tsbootstrap()` is designed to to work with serially correlated time series data. 
 
 ## Using Monte Carlo Simulation to Evaluate Delta Method, Jackknife and Bootstrap Standard Errors {#sec-Using-Monte-Carlo}
 
-You have studied three ways of computing standard errors for functions of GWN model parameter: the delta method, the jackknife, and the bootstrap.  All three ways give similar results for the example functions. In this section, I show how to use Monte Carlo simulation to evaluate the three methods when the GWN model is true. Because Monte Carlo simulation approximates the true finite sample distribution of any estimator, it can give the best numerical standard error with which you can compare to the delta method, jackknife and bootstrap standard errors. 
+I have presented three ways of computing standard errors for functions of GWN model parameter: the delta method, the jackknife, and the bootstrap.  All three ways give similar results for the example functions. In this section, I show how to use Monte Carlo simulation to evaluate the three methods when the GWN model is true. Because Monte Carlo simulation approximates the true finite sample distribution of any estimator, it can give the best numerical standard error with which you can compare to the delta method, jackknife and bootstrap standard errors. 
 
 You can evaluate the statistical properties of $f_j(\hat{\boldsymbol{\theta}})$, for $j=1,\ldots,3$,
-by Monte Carlo simulation in the same way that you evaluated the statistical properties of $\hat{\mu}$ in @sec-Estimation-of-The-GWN-Model. You use the simulation model @eq-GWN-simulation-model and $N=1000$ simulated samples of size $T=100$ to compute the estimates $\{\left(f_{j}(\hat{\boldsymbol{\theta}})\right)^{1},\ldots,\left(f_j(\hat{\boldsymbol{\theta}})\right)^{1000}\}$. The true values for $f_j(\boldsymbol{\theta})$ are:
+by Monte Carlo simulation in the same way that you evaluated the statistical properties of $\hat{\mu}$ in @sec-Estimation-of-The-GWN-Model. You use the simulation model @eq-GWN-simulation-model and $N=1000$ simulated samples of size $T=172$ to compute the estimates $\{\left(f_{j}(\hat{\boldsymbol{\theta}})\right)^{1},\ldots,\left(f_j(\hat{\boldsymbol{\theta}})\right)^{1000}\}$. The true values for $f_j(\boldsymbol{\theta})$ are:
 \begin{align*}
 f_1(\boldsymbol{\theta}) & = 0.05+(0.10)\times(-1.645)=-0.114,\\
 f_2(\boldsymbol{\theta}) & = - \$100,000 \times f_1(\boldsymbol{\theta}) = \$11,449, \\
-f_3(\boldsymbol{\theta}) & = \$100,000 \times \left(\exp(f_1(\boldsymbol{\theta})) -1  \right) = \$10,818.
+f_3(\boldsymbol{\theta}) & = -\$100,000 \times \left(\exp(f_1(\boldsymbol{\theta})) -1  \right) = \$10,818.
 \end{align*}
 
 The R code for the Monte Carlo simulation loop is:
@@ -1662,7 +1659,7 @@ The dotted white lines indicate the true values, $f_j(\boldsymbol{\theta})$.
 #| label: fig-CerModelEstimationMCVaR
 #| echo: false
 #| cache: false
-#| fig-cap: Histograms of $\hat{f}_{j}$ (for $j=1,\ldots, 4$) computed from $N=1000$
+#| fig-cap: Histograms of $\hat{f}_{j}$ (for $j=1,\ldots, 3$) computed from $N=1000$
 #|   Monte Carlo samples from the GWN model.
 #| out-width: 80%
 #| fig-asp: 0.75
@@ -1697,7 +1694,7 @@ abline(v=f3, col="white", lwd=4, lty=2)
 par(mfrow=c(1,1))
 ```
 
-The histograms for the $f_j(\hat{\boldsymbol{\theta}})$ values are bell-shaped for $j=1,2,3$ and the histogram for $j=4$ is slightly right skewed. All of the histograms are centered very close to the respective true values. Recall, the standard deviation of the Monte Carlo estimates (spread of the histograms about true value) approximates the true standard error of the plug-in estimates.
+The histograms for the $f_j(\hat{\boldsymbol{\theta}})$ values are bell-shaped for $j=1,2,3$. All of the histograms are centered very close to the respective true values. Recall, the standard deviation of the Monte Carlo estimates (spread of the histograms about true value) approximates the true standard error of the plug-in estimates.
 
 The Monte Carlo estimates of bias are:
 
