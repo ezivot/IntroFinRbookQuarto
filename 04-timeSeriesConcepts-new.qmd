@@ -1,51 +1,50 @@
 # Time Series Concepts {#sec-Time-Series-Concepts}
 
-Last updated on September 4, 2026
+Last updated on Deceember 13, 2026
 
 Copyright © Eric Zivot 2026
 
 
 Financial variables such as asset prices and returns are naturally
 ordered by time. That is, these variables are *time series* variables.
-When we construct returns, the time index or data frequency becomes
+When you construct returns, the time index or data frequency becomes
 the investment horizon associated with the return. Typical data frequencies
 are daily, weekly, monthly and annual. In building probability models
 for time series variables, the time ordering of the data matters because
-we may think there are important temporal dependencies among the variables.
-For example, we might have reason to believe that the return on an
+you may think there are important temporal dependencies among the variables.
+For example, you might have reason to believe that the return on an
 asset this month is correlated with the return on the same asset in
 the previous month. This autocorrelation can only be defined if the
 time ordering of the data is preserved. A major complication in analyzing
 time series data is that the usual assumption of random sampling from
 a common population is not appropriate because it does not allow for
-any kind of time dependence in the time series variables. We would
+any kind of time dependence in the time series variables. You would
 like to retain the notion that the observed data come from some population
-model, perhaps with time-invariant parameters, but we would like to
-allow the variables to have time dependencies. Fortunately, we can
+model, perhaps with time-invariant parameters, but you would like to
+allow the variables to have time dependencies. Fortunately, you can
 do this if the time series data come from a *stationary* time series
 process. 
 
-This chapter reviews some basic times series concepts that are essential
-for describing and modeling financial time series. @sec-Stochastic-Processes
-defines univariate time series processes and introduces the important
-concepts of stationarity and ergodicity. Covariance stationary time
-series processes are defined, which gives meaning to measuring linear
-time dependence using autocorrelation. The benchmark Gaussian White
-Noise process and related processes are introduced and illustrated
-using R. Some common non-stationary time series processes are also
-discussed including the famous random walk model. @sec-Multivariate-Time-Series
-introduces covariance stationary multivariate time series process.
+In this chapter, I review some basic times series concepts that are essential
+for describing and modeling financial time series. In @sec-Stochastic-Processes
+I define univariate time series processes and introduce the important
+concepts of stationarity and ergodicity. I define covariance stationary time
+series processes, which give meaning to measuring linear
+time dependence using autocorrelation. I also introduce the benchmark 
+Gaussian White Noise process, and related processes, and illustrate their properties 
+using R. I discuss some common non-stationary time series processes including the 
+famous random walk model. In @sec-Multivariate-Time-Series I
+extend the concept of covariance stationary processes for multivariate time series.
 Such processes allow for dynamic interactions among groups of time
-series variables. @sec-Time-Series-Models discusses
-time series model building and introduces the class of univariate
+series variables. In @sec-Time-Series-Models I discuss
+time series model building and introduce the class of univariate
 autoregressive-moving average time series models and multivariate
-vector autoregression models. The properties of some simple models
-are derived and it is shown how to simulate observations from these
-models using R. The chapter concludes with a brief discussion of forecasting
+vector autoregression models. I derive the properties of some simple models
+and I show how to simulate observations from these models using R. 
+I conclude the chapter with a brief discussion of forecasting
 from time series models. 
 
-
-The R packages used in this chapter are **mvtnorm** and **vars**.
+The R packages I use in this chapter are **mvtnorm** and **vars**.
 Make sure these packages are installed and loaded before running the
 R examples in this chapter.
 
@@ -63,14 +62,14 @@ A discrete-time *stochastic process*\index{Stochastic process} or *time series p
 $$
 \{\ldots,Y_{1},Y_{2},\ldots,Y_{t},Y_{t+1},\ldots\}=\{Y_{t}\}_{t=-\infty}^{\infty}
 $$
-is a sequence of random variables indexed by time $t$^[To conserve on notation, we will represent the stochastic process$\{Y_{t}\}_{t=-\infty}^{\infty}$ simply as $\{Y_{t}\}.$].
+is a sequence of random variables indexed by time $t$^[To conserve on notation, I will represent the stochastic process$\{Y_{t}\}_{t=-\infty}^{\infty}$ simply as $\{Y_{t}\}.$].
 :::
 
 In most applications, the time index is a regularly spaced index
 representing calendar time (e.g., days, months, years, etc.) but it
 can also be irregularly spaced representing event time (e.g., intra-day
 transaction times). In modeling time series data, the ordering imposed
-by the time index is important because we often would like to capture
+by the time index is important because you often would like to capture
 the temporal relationships, if any, between the random variables in
 the stochastic process. In random sampling from a population, the
 ordering of the random variables representing the sample does not
@@ -86,31 +85,31 @@ $$
 
 The goal of time series modeling is to describe the probabilistic
 behavior of the underlying stochastic process that is believed to
-have generated the observed data in a concise way. In addition, we
+have generated the observed data in a concise way. In addition, you
 want to be able to use the observed sample to estimate important characteristics
 of a time series model such as measures of time dependence. In order
-to do this, we need to make a number of assumptions regarding the
+to do this, you need to make a number of assumptions regarding the
 joint behavior of the random variables in the stochastic process such
-that we may treat the stochastic process in much the same way as we
+that you may treat the stochastic process in much the same way as you
 treat a random sample from a given population.
 
 ### Stationary stochastic processes
 
-We often describe random sampling from a population as a sequence
+You often describe random sampling from a population as a sequence
 of independent, and identically distributed (iid) random variables
 $X_{1},X_{2}\ldots$ such that each $X_{i}$ is described by the same
 probability distribution $F_{X}$, and write $X_{i}\sim F_{X}$. With
-a time series process, we would like to preserve the identical distribution
-assumption but we do not want to impose the restriction that each
+a time series process, you would like to preserve the identical distribution
+assumption but you do not want to impose the restriction that each
 random variable in the sequence is independent of all of the other
-variables. In many contexts, we would expect some dependence between
+variables. In many contexts, you would expect some dependence between
 random variables close together in time (e.g, $X_{1}$, and $X_{2})$
 but little or no dependence between random variables far apart in
-time (e.g., $X_{1}$ and $X_{100})$. We can allow for this type of
+time (e.g., $X_{1}$ and $X_{100})$. You can allow for this type of
 behavior using the concepts of *stationarity*\index{Stationarity} and *ergodicity*\index{Ergodicity}.
 
 
-We start with the definition of strict stationarity.
+I start with the definition of strict stationarity.
 
 ::: {#def-strict-stationarity .definition name="Strict stationarity"}
 A stochastic process $\{Y_{t}\}$ is *strictly stationary*\index{Strict stationary} if,
@@ -189,10 +188,10 @@ dependence between $Y_{t}$ and $Y_{t-j}$. The autocorrelations,
 $\rho_{j}$, measure both the direction and strength of linear dependence
 between $Y_{t}$ and $Y_{t-j}$. With covariance stationarity, instead
 of assuming the entire joint distribution of a collection of random
-variables is time invariant we make a weaker assumption that only
+variables is time invariant I make a weaker assumption that only
 the mean, variance and autocovariances of the random variables are
 time invariant. A strictly stationary stochastic process $\{Y_{t}\}$
-such that $\mu$, $\sigma^{2}$, and $\gamma_{ij}$
+such that $\mu$, $\sigma^{2}$, and $\gamma_{j}$
 exist is a *covariance stationary* stochastic process. However,
 a covariance stationary process need not be strictly stationary.
 
@@ -225,7 +224,8 @@ The definition of covariance stationarity requires that $E[Y_{t}]<\infty$
 and $\mathrm{var}(Y_{t})<\infty.$ That is, $E[Y_{t}]$ and $\mathrm{var}(Y_{t})$
 must exist and be finite numbers. This is true if $Y_{t}$ is normally
 distributed. However, it is not true if, for example, $Y_{t}$ has a Student's t
-distribution with one degree of freedom.^[This is also called a Cauchy distribution. For this distribution $E[Y_{t}]=\mathrm{var}(Y_{t})=\mathrm{cov}(Y_{t},Y_{t-j})=\infty.$]
+distribution with one degree of freedom.^[This is also called a Cauchy distribution.]
+For this distribution $E[Y_t]$ does not exist and $\mathrm{var}(Y_t) = \infty$.
 Hence, a strictly stationary stochastic process $\{Y_{t}\}$ where
 the (marginal) pdf of $Y_{t}$ (for all $t$) has very fat tails may
 not be covariance stationary. 
@@ -264,7 +264,7 @@ random number generator using the seed value 123. Every time the random
 number generator seed is set to a particular value, the random number
 generator produces the same set of random numbers. This allows different
 people to create the same set of random numbers so that results are
-reproducible. The simulated data is illustrated in @fig-TimeSeriesConcpetsGWN
+reproducible. I illustrate the simulated data in @fig-TimeSeriesConcpetsGWN
 created using:
 
 ```{r}
@@ -293,7 +293,7 @@ visual evidence of any predictable pattern in the data.
 ::: {#exm-gwn-model-for-continuously-compounded-returns .example name="GWN model for continuously compounded returns"}
 Let $r_{t}$ denote the continuously compounded monthly return on
 Microsoft stock and assume that $r_{t}\sim\mathrm{iid}\,N(0.01,\,(0.05)^{2})$.
-We can represent this distribution in terms of a GWN process as follows
+I can represent this distribution in terms of a GWN process as follows
 $$
 r_{t}=0.01+\varepsilon_{t},\,\varepsilon_{t}\sim\mathrm{GWN}(0,\,(0.05)^{2}).
 $$
@@ -321,7 +321,7 @@ abline(h=c(0,0.01,-0.04,0.06), lwd=2,
 and are illustrated in @fig-TimeSeriesConceptsGWNreturns.
 Notice that the returns fluctuate around the mean value of $0.01$ (solid red line)
 and the size of a typical deviation from the mean is about $0.05$. The red dotted lines
-show the values $0.1 \pm 0.05$ .
+show the values $0.01 \pm 0.05$ .
 
 An implication of the GWN assumption for monthly returns is that non-overlapping
 multi-period returns are also GWN. For example, consider the two-month
@@ -335,7 +335,7 @@ and standard deviation $\mathrm{sd}(r_{t}(2))=\sqrt{2}\sigma=0.071$.
 Let $Y_{t}\sim\mathrm{iid}$ $(0,\sigma^{2})$. Then $\{Y_{t}\}$
 is called an *independent white noise* (IWN) process and is denoted
 $Y_{t}\sim\mathrm{IWN}(0,\sigma^{2})$. The difference between GWN
-and IWN is that with IWN we don't specify that all random variables
+and IWN is that with IWN you don't specify that all random variables
 are normally distributed. The random variables can have any distribution
 with mean zero and variance $\sigma^{2}.$ To illustrate, suppose
 $Y_{t}=\frac{1}{\sqrt{3}}\times t_{3}$ where $t_{3}$ denotes a Student's
@@ -359,7 +359,7 @@ ts.plot(y, main="Independent White Noise Process", xlab="time", ylab="y(t)",
 abline(h=0)
 ```
 
-The simulated IWN process resembles the GWN in @fig-TimeSeriesConceptsIWN
+The simulated IWN process resembles the GWN in @fig-TimeSeriesConceptsGWN
 but has more extreme observations. 
 \hfill{}$\blacksquare$
 :::
@@ -429,7 +429,7 @@ A random walk\index{Random walk} (RW) process $\{Y_{t}\}$ is defined as:
 Y_{t} & =Y_{t-1}+\varepsilon_{t},~\varepsilon_{t}\sim\mathrm{GWN}(0,\sigma_{\varepsilon}^{2}),\\
  & Y_{0}\textrm{ is fixed (non-random)}.
 \end{align*}
-By recursive substitution starting at $t=1$, we have: 
+By recursive substitution starting at $t=1$, I have: 
 \begin{align*}
 Y_{1} & =Y_{0}+\varepsilon_{1},\\
 Y_{2} & =Y_{1}+\varepsilon_{2}=Y_{0}+\varepsilon_{1}+\varepsilon_{2},\\
@@ -480,11 +480,11 @@ Let $r_{t}$ denote the continuously compounded monthly return on
 Microsoft stock and assume that $r_{t}\sim\mathrm{GWN}(\mu,\,\sigma^{2})$.
 Since $r_{t}=\ln(P_{t}/P_{t-1})$ it follows that $\ln P_{t}=\ln P_{t-1}+r_{t}$.
 Now, re-express $r_{t}$ as $r_{t}=\mu+\varepsilon_{t}$ where $\varepsilon_{t}\sim\mathrm{GWN}(0,\sigma^{2}).$
-Then $lnP_{t}=lnP_{t-1}+\mu+\varepsilon_{t}.$ By recursive substitution
-we have $lnP_{t}=lnP_{0}+\mu t+\sum_{t=1}^{t}\varepsilon_{t}$ and
+Then $\ln P_{t}=\ln P_{t-1}+\mu+\varepsilon_{t}.$ By recursive substitution
+I have $\ln P_{t}=\ln P_{0}+\mu t+\sum_{j=1}^{t}\varepsilon_{j}$ and
 so $\ln P_{t}$ follows a random walk process with drift value $\mu$.
-Here, $E[lnP_{t}]=\mu t$ and $\mathrm{var}(lnP_{t})=\sigma^{2}t$
-so $lnP_{t}$ is non-stationary because both the mean and variance
+Here, $E[\ln P_{t}]= \ln P_0 + \mu t$ and $\mathrm{var}(\ln P_{t})=\sigma^{2}t$
+so $\ln P_{t}$ is non-stationary because both the mean and variance
 depend on $t$. In this model, prices, however, do not follow a random
 walk since $P_{t}=e^{\ln P_{t}}=P_{t-1}e^{r_{t}}$.
 \hfill{}$\blacksquare$
@@ -602,7 +602,7 @@ and *cross lag-k correlations* \index{cross lag correlation}between
 $Y_{it}$ and $Y_{jt}$ are defined as
 \begin{align*}
 \gamma_{ij}^{k} & =\mathrm{cov}(Y_{it},Y_{jt-k}),\\
-\rho_{ij}^{k} & =\mathrm{corr}(Y_{jt},Y_{jt-k})=\frac{\gamma_{ij}^{k}}{\sqrt{\sigma_{i}^{2}\sigma_{j}^{2}}},
+\rho_{ij}^{k} & =\mathrm{corr}(Y_{it},Y_{jt-k})=\frac{\gamma_{ij}^{k}}{\sqrt{\sigma_{i}^{2}\sigma_{j}^{2}}},
 \end{align*}
 and they are not necessarily symmetric in $k$. In general, 
 $$
@@ -701,7 +701,7 @@ the behavior of a stochastic process. In many cases of interest, it
 is assumed that the stochastic process to be modeled is covariance
 stationary and ergodic. Then, the main feature of the process to be
 modeled is the time dependence between the random variables. In this
-section, we illustrate some simple models for covariance stationary
+section, I illustrate some simple models for covariance stationary
 and ergodic time series that exhibit particular types of linear time
 dependence captured by autocorrelations. The univariate models, made
 popular originally by [@box-1976], are called *autoregressive
@@ -741,15 +741,15 @@ restriction and will be explained below.
 
 
 To verify that @eq-MA1 process is a covariance stationary
-process we must show that the mean, variance and autocovariances are
-time invariant. For the mean, we have: 
+process I must show that the mean, variance and autocovariances are
+time invariant. For the mean, I have: 
 $$
 E[Y_{t}]=\mu+E[\varepsilon_{t}]+\theta E[\varepsilon_{t-1}]=\mu,
 $$
 because $E[\varepsilon_{t}]=E[\varepsilon_{t-1}]=0$. 
 
 
-For the variance, we have 
+For the variance, I have 
 \begin{align*}
 \mathrm{var}(Y_{t}) & =\sigma^{2}=E[(Y_{t}-\mu)^{2}]=E[(\varepsilon_{t}+\theta\varepsilon_{t-1})^{2}]\\
  & =E[\varepsilon_{t}^{2}]+2\theta E[\varepsilon_{t}\varepsilon_{t-1}]+\theta^{2}E[\varepsilon_{t-1}^{2}]\\
@@ -759,7 +759,7 @@ The term $E[\varepsilon_{t}\varepsilon_{t-1}]=\mathrm{cov}(\varepsilon_{t},\vare
 because $\{\varepsilon_{t}\}$ is an independent process. 
 
 
-For $\gamma_{1}=\mathrm{cov}(Y_{t},Y_{t-1}),$ we have: 
+For $\gamma_{1}=\mathrm{cov}(Y_{t},Y_{t-1}),$ I have: 
 \begin{align*}
 \mathrm{cov}(Y_{t},Y_{t-1}) & =E[(Y_{t}-\mu)(Y_{t-1}-\mu)]\\
  & =E[(\varepsilon_{t}+\theta\varepsilon_{t-1})(\varepsilon_{t-1}+\theta\varepsilon_{t-2})]\\
@@ -770,7 +770,7 @@ For $\gamma_{1}=\mathrm{cov}(Y_{t},Y_{t-1}),$ we have:
 Here, the sign of $\gamma_{1}$ is the same as the sign of $\theta$.
 
 
-For $\rho_{1}=\mathrm{cor}(Y_{t},Y_{t-1})$ we have: 
+For $\rho_{1}=\mathrm{cor}(Y_{t},Y_{t-1})$ I have: 
 $$
 \rho_{1}=\frac{\gamma_{1}}{\sigma^{2}}=\frac{\theta\sigma_{\varepsilon}^{2}}{\sigma_{\varepsilon}^{2}(1+\theta^{2})}=\frac{\theta}{(1+\theta^{2})}.
 $$
@@ -783,7 +783,7 @@ $\rho_{1}.$ For example, $\theta$ and 1/$\theta$ give the same
 value for $\rho_{1}$. The *invertibility restriction* $-1<\theta<1$
 provides a unique mapping between $\theta$ and $\rho_{1}.$ 
 
-For $\gamma_{2}=\mathrm{cov}(Y_{t},Y_{t-2}),$ we have:
+For $\gamma_{2}=\mathrm{cov}(Y_{t},Y_{t-2}),$ I have:
 
 \begin{align*}
 \mathrm{cov}(Y_{t},Y_{t-2}) &= E[(Y_{t}-\mu)(Y_{t-2}-\mu)] \\
@@ -794,7 +794,7 @@ For $\gamma_{2}=\mathrm{cov}(Y_{t},Y_{t-2}),$ we have:
 \end{align*}
 
 Similar calculations can be used to show that $\mathrm{cov}(Y_{t},Y_{t-j})=\gamma_{j}=0\text{ for }j>1.$
-Hence, for $j>1$ we have $\rho_{j}=0$ and there is only time dependence
+Hence, for $j>1$ I have $\rho_{j}=0$ and there is only time dependence
 between $Y_{t}$ and $Y_{t-1}$ but no time dependence between $Y_{t}$
 and $Y_{t-j}$ for $j>1$. Because $\rho_{j}=0$ for $j>1$ the MA(1)
 process is trivially ergodic.
@@ -814,7 +814,7 @@ It is common practice is to set $\varepsilon_{-1}=\varepsilon_{0}=0$
 so that $y_{0}=\mu$, $y_{1}=\mu+\varepsilon_{1}=y_{0}+\varepsilon_{1}$
 and $\varepsilon_{1}$ is the first simulated error term. The remaining
 observations for $t=2,\ldots,T$ are created from @eq-MA1.
-We can implement the simulation in a number of ways in R. The most
+You can implement the simulation in a number of ways in R. The most
 straightforward way is to use a simple loop:
 
 ```{r}
@@ -955,16 +955,16 @@ R_{t-2}(2) & =R_{t-2}+R_{t-3},\\
  & \vdots
 \end{align*}
 The one-month overlap in the two-month returns implies that $\{R_{t}(2)\}$
-follows an MA(1) process. To show this, we need to show that the autocovariances
+follows an MA(1) process. To show this, you need to show that the autocovariances
 of $\{R_{t}(2)\}$ behave like the autocovariances of an MA(1) process.
 
-To verify that $\{R_{t}(2)\}$ follows an MA(1) process, first we
+To verify that $\{R_{t}(2)\}$ follows an MA(1) process, first you
 have: 
 \begin{align*}
 E[R_{t}(2)] & =E[R_{t}]+E[R_{t-1}]=2\mu,\\
 \mathrm{var}(R_{t}(2)) & =\mathrm{var}(R_{t}+R_{t-1})=2\sigma^{2}.
 \end{align*}
-Next, we have: 
+Next, you have: 
 $$
 \mathrm{cov}(R_{t}(2),R_{t-1}(2))=\mathrm{cov}(R_{t}+R_{t-1},R_{t-1}+R_{t-2})=\mathrm{cov}(R_{t-1},R_{t-1})=\mathrm{var}(R_{t-1})=\sigma^{2},
 $$
@@ -1007,9 +1007,9 @@ are finite. The moments of the MA($q$) (see end-of-chapter exercises)
 are
 \begin{align*}
 E[Y_{t}] & =\mu,\\
-\gamma_{0} & =\sigma^{2}(1+\theta_{1}^{2}+\cdots+\theta_{q}^{2}),\\
+\gamma_{0} & =\sigma_{\varepsilon}^{2}(1+\theta_{1}^{2}+\cdots+\theta_{q}^{2}),\\
 \gamma_{j} & =\left\{ \begin{array}{c}
-\left(\theta_{j}+\theta_{j+1}\theta_{1}+\theta_{j+2}\theta_{2}+\cdots+\theta_{q}\theta_{q-j}\right)\sigma^{2}\text{ for }j=1,2,\ldots,q\\
+\left(\theta_{j}+\theta_{j+1}\theta_{1}+\theta_{j+2}\theta_{2}+\cdots+\theta_{q}\theta_{q-j}\right)\sigma^{2}_{\varepsilon}\text{ for }j=1,2,\ldots,q\\
 0\text{ for }j>q
 \end{array}.\right.
 \end{align*}
@@ -1073,7 +1073,7 @@ Y_{t}-\mu =\phi(Y_{t-1}-\mu)+\varepsilon_{t},~-1<\phi<1,~ \varepsilon_{t}\sim\ma
 $$ {#eq-AR1}
 
 It can be shown that the AR(1) model is covariance stationary and
-ergodic provided $-1<\phi<1$. We will show that the AR(1) process
+ergodic provided $-1<\phi<1$. I will show that the AR(1) process
 has the following properties: 
 $$
 E[Y_{t}]  =\mu,
@@ -1095,7 +1095,7 @@ $$
 $$ {#eq-AR1-rho-j}
 Notice that the restriction $|\phi|<1$ implies that: 
 $$
-\lim_{j\rightarrow\infty}\rho_{j}=\phi^{j}=0,
+\lim_{j\rightarrow\infty}\rho_{j}=\lim_{j\rightarrow\infty}\phi^{j}=0,
 $$
 so that $Y_{t}$ is essentially independent of $Y_{t-j}$ for large
 $j$ and so $\{Y_{t}\}$ is ergodic$.$ For example, if $\phi=0.5$
@@ -1108,15 +1108,15 @@ process.
 
 Verifying covariance stationarity for the AR(1) model is more involved
 than for the MA(1) model, and establishing the properties @eq-AR1-mean
-- @eq-AR1-rho-j involves some tricks. In what follows, we
+- @eq-AR1-rho-j involves some tricks. In what follows, I
 will assume that $\{Y_{t}\}$ is a covariance stationary process and
 that $|\phi|<1.$ First, consider the derivation for @eq-AR1-mean.
-We have: 
+I have: 
 \begin{align*}
 E[Y_{t}] & =\mu+\phi(E[Y_{t-1}]-\mu)+E[\varepsilon_{t}]\\
  & =\mu+\phi E[Y_{t-1}]-\phi\mu.
 \end{align*}
-Here, we use the first trick. Given that $\{Y_{t}\}$ is covariance stationary it follows that $E[Y_{t}]=E[Y_{t-1}].$
+Here, I use the first trick. Given that $\{Y_{t}\}$ is covariance stationary it follows that $E[Y_{t}]=E[Y_{t-1}].$
 Substituting $E[Y_{t}]=E[Y_{t-1}]$ into the above and solving for
 $E[Y_{t}]$ gives @eq-AR1-mean. 
 
@@ -1125,11 +1125,11 @@ $$
 \mathrm{var}(Y_{t})=\phi^{2}(\mathrm{var}(Y_{t-1}))+\mathrm{var}(\varepsilon_{t})=\phi^{2}(\mathrm{var}(Y_{t}))+\sigma_{\varepsilon}^{2},
 $$
 which uses the fact that $Y_{t-1}$ is independent of $\varepsilon_{t}$
-(because $Y_{t-1}$ only depends on $t-1$ values) and $\mathrm{var}(Y_{t})=\mathrm{var}(Y_{t-1})$
+(because $Y_{t-1}$ only depends on values up to time $t-1$) and $\mathrm{var}(Y_{t})=\mathrm{var}(Y_{t-1})$
 given that $\{Y_{t}\}$ is covariance stationary. Solving for $\sigma^{2}=\mathrm{var}(Y_{t})$
 gives @eq-AR1-variance. 
 
-To determine @eq-AR1-gamma1, we use another trick. Multiply both sides of @eq-AR1 by $Y_{t-1}-\mu$ and take expectations to give: 
+To determine @eq-AR1-gamma1, I use another trick. Multiply both sides of @eq-AR1 by $Y_{t-1}-\mu$ and take expectations to give: 
 $$
 \gamma_{1}=E\left[\left(Y_{t}-\mu\right)\left(Y_{t-1}-\mu\right)\right]=\phi E\left[(Y_{t-1}-\mu)^{2}\right]+E\left[\varepsilon_{t}\left(Y_{t-1}-\mu\right)\right]=\phi\sigma^{2},
 $$
@@ -1257,7 +1257,7 @@ par(mfrow=c(1,1))
 
 ::: {#exm-ar-1-models-and-the-speed-of-mean-reversion .example name="AR(1) models and the speed of mean reversion"}
 
-* insert example showing AR(1) models with different values of $\rho$
+* insert example showing AR(1) models with different values of $\phi$
 * discuss the concept of mean reversion
 * discuss RW model as special case of AR(1)
 
@@ -1278,7 +1278,7 @@ parameters $\phi_{1},\ldots,\phi_{p}$ are required for $\{Y_{t}\}$
 to be covariance stationary and ergodic. A detailed treatment of these
 restrictions is beyond the scope of this book. However, one simple
 necessary condition for $\{Y_{t}\}$ to be covariance stationary is
-$|\phi|<1$ where $\phi=\phi_{1}+\cdots+\phi_{p}.$ Hence, in the
+$\phi<1$ where $\phi=\phi_{1}+\cdots+\phi_{p}.$ Hence, in the
 AR(p) model the sum of the autoregressive components $\phi$ has a
 similar interpretation as the single autoregressive coefficient in
 the AR(1) model.
@@ -1287,16 +1287,16 @@ The regression form of the AR(p) is
 $$
 Y_{t}=c+\phi_{1}Y_{t-1}+\cdots+\phi_{p}Y_{t-p}+\varepsilon_{t},
 $$
-where $c=\mu/(1-\phi_{1}-\cdots-\phi_{p})=\mu/(1-\phi).$ This form
-is convenient for estimation purposes because it is in the form of
+where $c=\mu(1-\phi_{1}-\cdots-\phi_{p}) = \mu(1-\phi)$, equivalently $\mu = c/(1-\phi_1 - \cdots - \phi_p) = c/(1-\phi).$ This form is convenient for estimation purposes because it is in the form off
 a linear regression.
 
 The regression form of the AR(p) model is used very often in practice because of its simple
 linear structure and because it can capture a wide variety of autocorrelation
 patterns such as exponential decay, damped cyclical patterns, and
-oscillating damped cyclical patterns. Unfortunately, the mathematical
+oscillating damped cyclical patterns. The mathematical
 derivation of the autocorrelations in the AR(p) model is complicated
-and tedious (and beyond the scope of this book). The exercises at the end of the chapter illustrate some of the calculations for the AR(2) model.
+and tedious. The exercises at the end of the chapter illustrate some of the calculations 
+for the AR(2) model.
 
 ### Autoregressive Moving Average Models
 \index{ARMA}
@@ -1307,20 +1307,20 @@ components, denoted ARMA(p,q) is given by
 $$
 \begin{aligned}
 Y_{t}-\mu & =\phi_{1}(Y_{t-1}-\mu)+\cdots+\phi_{p}(Y_{t-p}-\mu) \\
- & +\varepsilon_{t}+\theta_{1}\varepsilon_{t-1}+\cdots+\theta_{q}\varepsilon_{t-q}  \\
-\varepsilon_{t} & \sim\mathrm{GWN}(0,\sigma^{2}) 
+ & +\varepsilon_{t}+\theta_{1}\varepsilon_{t-1}+\cdots+\theta_{q}\varepsilon_{t-q},  \\
+\varepsilon_{t} & \sim\mathrm{GWN}(0,\sigma^{2}_{\varepsilon}). 
 \end{aligned}
 $$ {#eq-ARMA-pq}
 The regression formulation is
 $$
-Y_{t}=c+\phi_{1}Y_{t-1}+\cdots+\phi_{p}Y_{t-p}+\varepsilon_{t}+\theta\varepsilon_{t-1}+\cdots+\theta\varepsilon_{t-q}
+Y_{t}=c+\phi_{1}Y_{t-1}+\cdots+\phi_{p}Y_{t-p}+\varepsilon_{t}+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}
 $$
-where $c=\mu/(1-\phi_{1}-\cdots-\phi_{p})=\mu/(1-\phi)$ and $\phi=\phi_{1}+\cdots+\phi_{p}.$
+where $c=\mu(1-\phi_{1}-\cdots-\phi_{p})=\mu(1-\phi)$ and $\phi=\phi_{1}+\cdots+\phi_{p}.$
 This model combines aspects of the pure moving average models and
 the pure autoregressive models and can capture many types of autocorrelation
 patterns. For modeling typical non-seasonal economic and financial
-data, it is seldom necessary to consider models in which $p>2$ and
-$q>2$. For example, the simple ARMA(1,1) model
+data, it is seldom necessary to consider ARMA(p,q) models with $p$ and
+$q$ bigger than 2. For example, the simple ARMA(1,1) model
 
 $$
 Y_{t}-\mu = \phi_{1}(Y_{t-1}-\mu) + \varepsilon_{t}+\theta_{1}\varepsilon_{t-1} 
@@ -1377,11 +1377,12 @@ for dynamic feedback between $Y_{1}$ and $Y_{2}$ and can capture
 cross-lag correlations between the variables. In matrix notation,
 the model is
 \begin{eqnarray*}
-\mathbf{Y}_{t} & = & \mathbf{A}\mathbf{Y}_{t-1}+\boldsymbol{\varepsilon}_{t},\\
+\mathbf{Y}_{t} & = & \mathbf{c} + \mathbf{A}\mathbf{Y}_{t-1}+\boldsymbol{\varepsilon}_{t},\\
 \boldsymbol{\varepsilon}_{t} & \sim & N(\mathbf{0},\,\boldsymbol{\Sigma}),
 \end{eqnarray*}
 where
 $$
+\mathbf{c} = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}, \,
 \mathbf{A}=\left(\begin{array}{cc}
 a_{11}^{1} & a_{12}^{1}\\
 a_{21}^{1} & a_{22}^{1}
@@ -1398,8 +1399,8 @@ $$
 \mathbf{Y}_{t}=\mathbf{c+A}_{1}\mathbf{Y}_{t-1}+\mathbf{A}_{2}\mathbf{Y}_{t-2}+\cdots+\mathbf{A}_{p}\mathbf{Y}_{t-p}+\boldsymbol{\varepsilon}_{t},
 $$
 where $\mathbf{A}_{i}$ are $(n\times n)$ coefficient matrices and
-$\mathbf{\varepsilon}_{t}$ is an $(n\times1)$ unobservable zero
-mean white noise vector process with covariance matrix $\Sigma$.
+$\boldsymbol{\varepsilon}_{t}$ is an $(n\times1)$ unobservable zero
+mean white noise vector process with covariance matrix $\boldsymbol{\Sigma}$.
 VAR models are capable of capturing much of the complicated dynamics
 observed in stationary multivariate time series.
 
@@ -1410,7 +1411,7 @@ To be completed
 ## Forecasting
 
 -  One of the main practical uses of time series models is for forecasting future observations
--  The existence of time dependence in a covariance stationary time series means that we can exploit this time dependence to obtain forecasts of future observations that are superior to the unconditional mean. 
+-  The existence of time dependence in a covariance stationary time series means that you can exploit this time dependence to obtain forecasts of future observations that are superior to the unconditional mean. 
 -  Describe basic forecasting problem 
 -  Show result that conditional mean is optimal mse forecast
 -  Show chain-rule of forecasting for AR(1) processes
@@ -1418,11 +1419,10 @@ To be completed
 
 ## Further Reading: Time Series Concepts
 
-This chapter gives a very brief introduction to time series modeling.
-More thorough treatments of time series analysis with an orientation
-towards economics and finance with examples in R are given in 
-[@RuppertMatteson-2015], [@tsay-2010], and [@zivot-2016]. The CRAN task
-view for Time Series is an excellent summary of R packages used for
+In this chapter I give a very brief introduction to time series modeling.
+[@RuppertMatteson-2015], [@tsay-2010], and [@zivot-2016] give more thorough treatments 
+of time series analysis with an orientation towards economics and finance with examples in R.
+The CRAN task view for Time Series is an excellent summary of R packages used for
 time series analysis.
 
 ## Problems: Time Series Concepts
@@ -1466,7 +1466,7 @@ This process has mean $E[Y_{t}]=0.05.$
 
 1.  Calculate $\mathrm{var}(Y_{t})$ for $\phi=0.5$ and $\phi=0.9$.
 2.  Calculate $\rho_{j}=\mathrm{cor}(Y_{t},Y_{t-j})$ for $\phi=0.5$ and $\phi=0.9$ and for $j=1,\ldots,5$.
-3.  Using the R function `arima.sim()`, simulate and plot 250 observations of the AR(1) process with $\theta=0.5$ and $\theta=0.9$ . Briefly comment on the behavior of the simulated data series. Does it look covariance stationary? Does it show evidence of time dependence? How is it different from the MA(1) process
+3.  Using the R function `arima.sim()`, simulate and plot 250 observations of the AR(1) process with $\phi=0.5$ and $\phi=0.9$ . Briefly comment on the behavior of the simulated data series. Does it look covariance stationary? Does it show evidence of time dependence? How is it different from the MA(1) process.
 :::
 
 ::: {#exr-05 .exercise}

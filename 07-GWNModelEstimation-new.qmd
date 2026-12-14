@@ -1,6 +1,6 @@
 # Estimation of The GWN Model {#sec-Estimation-of-The-GWN-Model}
 
-Updated: October 22, 2026
+Updated: December 13, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -11,7 +11,7 @@ is an $N\times1$ random vector representing the returns (simple or
 continuously compounded) on assets $i=1,\ldots,N$ to be realized
 at time $t$. The GWN model states that $\mathbf{R}_{t}\sim iid~N(\boldsymbol{\mu},\boldsymbol{\Sigma})$.
 Your best guess for the return at $t$ on asset $i$ is $E[R_{it}]=\mu_{i}$,
-your measure of uncertainty about our best guess is captured by $\mathrm{sd}(R_{it})=\sigma_{i}$,
+your measure of uncertainty about your best guess is captured by $\mathrm{sd}(R_{it})=\sigma_{i}$,
 and your measures of the direction and strength of linear association
 between $R_{it}$ and $R_{jt}$ are $\sigma_{ij}=\mathrm{cov}(R_{it},R_{jt})$
 and $\rho_{ij}=\mathrm{cor}(R_{it},R_{jt})$, respectively. The GWN
@@ -33,7 +33,7 @@ Suppose you observe returns on $N$ different assets over the sample
 $t=1,\ldots,T$. Denote this sample $\{\mathbf{r}_{1},\ldots,\mathbf{r}_{T}\}=\{\mathbf{r}_{t}\}_{t=1}^{T}$,
 where $\mathbf{r}_{t}=({r}_{1t},\ldots,r_{Nt})^{\prime}$
 is the $N\times1$ vector of returns on $N$ assets observed at time
-$t$. It is assumed that the observed returns are realizations of
+$t$. I assume that the observed returns are realizations of
 the random variables $\{\mathbf{R}_{t}\}_{t=1}^{T}$, where $\mathbf{R}_{t}=(R_{1t},\ldots,R_{Nt})^{\prime}$
 is a vector of $N$ asset returns described by the GWN model: 
 
@@ -51,13 +51,13 @@ in the statistical theory of estimation. This is important because
 estimates of parameters have *estimation error* and statistical theory
 allows you to evaluate characteristics of estimation error and to develop
 quantitative measures of the typical magnitude of estimation error.
-As you shall see, some parameters of the GWN model are precisely estimated
+As you will see, some parameters of the GWN model are precisely estimated
 (have small estimation error) and some parameters are not (have large estimation
 error).
 
 
 The chapter is outlined as follows. In @sec-Estimators-and-Estimates
-I review some of the statistical theory of estimation and discusses
+I review some of the statistical theory of estimation and discuss
 some important finite sample properties of estimators such as bias
 and precision. For many estimators it is difficult to derive exact finite
 sample properties which motivates the need to look at asymptotic properties
@@ -67,7 +67,7 @@ sample size. I present estimators of the GWN model parameters
 in @sec-Estimators-for-the-Parameters-of-the-GWN-Model
 and I investigate the statistical properties of these estimators in
 @sec-Statistical-Properties-of-GWN-Model-Estimates. In @sec-Using-Monte-Carlo-Simulation 
-I illustrates how Monte Carlo simulation can be used to evaluate and understand the statistical
+I illustrate how Monte Carlo simulation can be used to evaluate and understand the statistical
 properties of the GWN model estimators. 
 
 In this chapter I use the R packages **introcompfinr**, **mvtnorm**,
@@ -287,8 +287,8 @@ segments(x0=0.1, y0=0, x1=0.1, y1=dnorm(0.1, mean=0.1, sd=0.25), lwd=2, col="red
 ### Precision
 \index{Precision}
 
-An estimate is, hopefully, our best guess of the true (but unknown)
-value of $\theta$. Our guess most certainly will be wrong, but you
+An estimate is, hopefully, your best guess of the true (but unknown)
+value of $\theta$. Your guess most certainly will be wrong, but you
 hope it will not be too far off. A *precise estimate* is one in which
 the variability of the estimation error is small. The variability
 of the estimation error is captured by the *mean squared error*.
@@ -320,13 +320,13 @@ $$
 (\hat{\theta}-\theta)^{2}=\left(\hat{\theta}-E[\hat{\theta}]\right)^{2}+2\left(\hat{\theta}-E[\hat{\theta}]\right)\left(E[\hat{\theta}]-\theta\right)+\left(E[\hat{\theta}]-\theta\right)^{2}.
 $$
 Taking expectations of both sides yields, 
-
-\begin{align*}
-\mathrm{mse}(\hat{\theta},\theta) & =E\left[\left(\hat{\theta}-E[\hat{\theta}]\right)\right]^{2}+2\left(E[\hat{\theta}]-E[\hat{\theta}]\right)\left(E[\hat{\theta}]-\theta\right)+E\left[\left(E[\hat{\theta}]-\theta\right)^{2}\right]\\
- & =E\left[\left(\hat{\theta}-E[\hat{\theta}]\right)\right]^{2}+E\left[\left(E[\hat{\theta}]-\theta\right)^{2}\right]\\
+$$
+\begin{aligned}
+\mathrm{mse}(\hat{\theta},\theta) & =E\left[\left(\hat{\theta}-E[\hat{\theta}]\right)^{2}\right]+2\left(E[\hat{\theta}]-E[\hat{\theta}]\right)\left(E[\hat{\theta}]-\theta\right)+E\left[\left(E[\hat{\theta}]-\theta\right)^{2}\right]\\
+ & =E\left[\left(\hat{\theta}-E[\hat{\theta}]\right)^{2}\right]+E\left[\left(E[\hat{\theta}]-\theta\right)^{2}\right]\\
  & =\mathrm{var}(\hat{\theta})+\mathrm{bias}(\hat{\theta},\theta)^{2}.
-\end{align*}
-
+\end{aligned}
+$$
 The result states that for any estimator $\hat{\theta}$ of $\theta$,
 $\mathrm{mse}(\hat{\theta},\theta)$ can be split into a variance
 component, $\mathrm{var}(\hat{\theta})$, and a squared bias component, $\mathrm{bias}(\hat{\theta},\theta)^{2}$.
@@ -366,8 +366,8 @@ has a small bias @eq-bias and a small standard error @eq-se.
 
 ### Estimated standard errors
 
-Standard error formulas $\mathrm{se}(\hat{\theta})$ that I will derive in this chapter often depend on the unknown values of the GWN model parameters. For example, later on I will show that $\mathrm{se}(\hat{\mu}) = \sigma^2 / T$ which depends on the GWN parameter $\sigma^2$ which is unknown. Hence, the formula for $\mathrm{se}(\hat{\mu})$ is a *practically useless* quantity as I
-cannot compute its value because I don't the know the value of $\sigma^2$. Fortunately, I can create a *practically useful* formula by replacing the unknown quantity $\sigma^2$ with a good estimate $\hat{\sigma}^2$ that I compute from the data (this is the so-called *plug-in principle* from statistics). This gives rise the *estimated standard error* $\widehat{\mathrm{se}}(\hat{\mu}) = \hat{\sigma}^2 / T$.
+Standard error formulas $\mathrm{se}(\hat{\theta})$ that I will derive in this chapter often depend on the unknown values of the GWN model parameters. For example, later on I will show that $\mathrm{se}(\hat{\mu}) = \sigma / \sqrt{T}$ which depends on the GWN parameter $\sigma$ which is unknown. Hence, the formula for $\mathrm{se}(\hat{\mu})$ is a *practically useless* quantity as you
+cannot compute its value because you don't know the value of $\sigma$. Fortunately, you can create a *practically useful* formula by replacing the unknown quantity $\sigma$ with a good estimate $\hat{\sigma}$ that you compute from the data (this is the so-called *plug-in principle* from statistics). This gives rise to the *estimated standard error* $\widehat{\mathrm{se}}(\hat{\mu}) = \hat{\sigma} / \sqrt{T}$.
 
 ## Asymptotic Properties of Estimators {#sec-Asymptotic-Properties-of-Estimators}
 
@@ -414,8 +414,8 @@ you have the following result.
 ::: {#prp-estimator-consistency .proposition name="Estimator Consistency"}
 An estimator $\hat{\theta}$ is consistent for $\theta$ if:
 
--  $\mathrm{bias}(\hat{\theta},\theta)=0$ as $T\rightarrow\infty$. 
--  $\mathrm{se}(\hat{\theta})=0$ as $T\rightarrow\infty$. 
+-  $\mathrm{bias}(\hat{\theta},\theta)\to0$ as $T\rightarrow\infty$. 
+-  $\mathrm{se}(\hat{\theta})\to0$ as $T\rightarrow\infty$. 
 
 Equivalently, $\hat{\theta}$ is consistent for $\theta$ if $\mathrm{mse}(\hat{\theta},\theta)\rightarrow0$
 as $T\rightarrow\infty$. 
@@ -446,7 +446,7 @@ The justification for asymptotic normality comes from the famous *Central Limit 
 In the definition of an asymptotically normal estimator, the variance of the normal distribution, $\mathrm{se}(\hat{\theta})^{2}$, often depends on unknown GWN model parameters and so is practically useless. Fortunately, you can create a practically useful result if you replace the unknown parameters in $\mathrm{se}(\hat{\theta})^{2}$ with consistent estimates. 
 
 ::: {#prp-practically-useful-asymptotic-normality .proposition name="Practically Useful Asymptotic Normality"}
-Supoose an estimator $\hat{\theta}$ is asymptotically normally distributed with variance $\mathrm{se}(\hat{\theta})^{2}$ that depends on unknown GWN model parameters. If you replace these unknown parameters with consistent estimates, creating the estimated variance $\widehat{\mathrm{se}}(\hat{\theta})^{2}$, then 
+Suppose an estimator $\hat{\theta}$ is asymptotically normally distributed with variance $\mathrm{se}(\hat{\theta})^{2}$ that depends on unknown GWN model parameters. If you replace these unknown parameters with consistent estimates, creating the estimated variance $\widehat{\mathrm{se}}(\hat{\theta})^{2}$, then 
 $$
 \hat{\theta}\sim N(\theta,\widehat{\mathrm{se}}(\hat{\theta})^{2})
 $$ {#eq-asymptotic-normal-distribution2}
@@ -482,7 +482,7 @@ normal with mean $\mu$ and variance $\mathrm{se}(\bar{X})^{2} = \sigma^{2}/T$.
 ## Remarks
 1. The CLT result is truly remarkable because the iid random variables $X_i$ can come from *any distribution* that has mean $\mu$ and variance $\sigma^2$. For example, $X_i$ could be binomial, Student's t with df > 2, chi-square, etc. 
 
-2. While the basic CLT shows that the sample average $\bar{X}$ is asymptotically normally distributed, it can be extended to general estimators of parameters of the GWN model because, as you shall see, these estimators are essentially averages of iid random variables. 
+2. While the basic CLT shows that the sample average $\bar{X}$ is asymptotically normally distributed, it can be extended to general estimators of parameters of the GWN model because, as you will see, these estimators are essentially averages of iid random variables. 
 
 3. The iid assumption of the basic CLT can be relaxed to allow $\{X_i\}$ to be covariance stationary and ergodic. This allows the asymptotic normality result to be extended to estimators computed from time series data that could be serially correlated. 
 
@@ -515,7 +515,7 @@ $$
 $$
 which can be rearranged as, 
 $$
-\Pr\left(\hat{\theta}-q_{(1-\alpha/2)}^{Z}\cdot\widehat{\mathrm{se}}(\hat{\theta})\leq\mu_{i}\leq\hat{\theta}+q_{(1-\alpha/2)}^{Z}\cdot\widehat{\mathrm{se}}(\hat{\theta})\right)=1-\alpha.
+\Pr\left(\hat{\theta}-q_{(1-\alpha/2)}^{Z}\cdot\widehat{\mathrm{se}}(\hat{\theta})\leq\theta\leq\hat{\theta}+q_{(1-\alpha/2)}^{Z}\cdot\widehat{\mathrm{se}}(\hat{\theta})\right)=1-\alpha.
 $$
 Hence, the random interval, 
 $$
@@ -526,7 +526,7 @@ covers the true unknown value of $\theta$ with probability $1-\alpha$.
 In practice, typical values for $\alpha$ are 0.05 and 0.01 for which
 $q_{(0.975)}^{Z}=1.96$ and $q_{(0.995)}^{Z}=2.58$. Then, approximate
 95\% and 99\% asymptotic confidence intervals for $\theta$ have the
-form $\hat{\theta}\pm2\cdot\widehat{\mathrm{se}}(\hat{\theta})$ and $\hat{\theta}\pm2.5\cdot\widehat{\mathrm{se}}(\hat{\theta})$,
+form $\hat{\theta}\pm2\cdot\widehat{\mathrm{se}}(\hat{\theta})$ and $\hat{\theta}\pm2.6\cdot\widehat{\mathrm{se}}(\hat{\theta})$,
 respectively.
 
 ## Estimators for the Parameters of the GWN Model {#sec-Estimators-for-the-Parameters-of-the-GWN-Model}
@@ -582,7 +582,7 @@ $$
 \end{array}\right),
 $$ {#eq-muhat-vector}
 $$
-\underset{(N\times N)}{\hat{\boldsymbol{\Sigma}}}  =\frac{1}{T-1}\sum_{t=1}^{T}(\mathbf{r}_{t}-\hat{\mu})(\mathbf{r}_{t}-\hat{\mu})^{\prime}=\left(\begin{array}{cccc}
+\underset{(N\times N)}{\hat{\boldsymbol{\Sigma}}}  =\frac{1}{T-1}\sum_{t=1}^{T}(\mathbf{r}_{t}-\hat{\boldsymbol{\mu}})(\mathbf{r}_{t}-\hat{\boldsymbol{\mu}})^{\prime}=\left(\begin{array}{cccc}
 \hat{\sigma}_{1}^{2} & \hat{\sigma}_{12} & \cdots & \hat{\sigma}_{1N}\\
 \hat{\sigma}_{12} & \hat{\sigma}_{2}^{2} & \cdots & \hat{\sigma}_{2N}\\
 \vdots & \vdots & \ddots & \vdots\\
@@ -809,7 +809,7 @@ It can be shown that the biases in $\hat{\sigma}_{i}$ and $\hat{\rho}_{ij}$,
 are very small and decreasing in $T$ such that $\mathrm{bias}(\hat{\sigma}_{i},\sigma_{i})=\mathrm{bias}(\hat{\rho}_{ij},\rho_{ij})=0$
 as $T\rightarrow\infty$. The proofs of these results are beyond the
 scope of this book and may be found, for example, in Goldberger (1991).
-As you shall see, these results about bias can be easily verified using
+As you will see, these results about bias can be easily verified using
 Monte Carlo methods. 
 
 It is instructive to illustrate how to derive the result $E[\hat{\mu}_{i}]=\mu_{i}$.
@@ -893,7 +893,7 @@ as the sample size $T$ gets very large.
 2.  The formula for $\mathrm{se}(\hat{\sigma}_{ij})$ depends on $\sigma_i^2$, $\sigma_j^2$, and $\rho_{ij}^2$. Given $\sigma_i^2$ and $\sigma_j^2$, the standard error is smallest when $\rho_{ij}=0$. 
 3.  The formula for $\mathrm{se}(\hat{\rho}_{ij})$, does not depend on $\sigma_{i}^{2}$ but rather depends on $\rho_{ij}^{2}$ and is smaller the closer $\rho_{ij}^{2}$ is to unity. Intuitively, this makes sense because as $\rho_{ij}^{2}$ approaches one the linear dependence between $R_{it}$ and $R_{jt}$ becomes almost perfect and this will be easily recognizable in the data (scatterplot will almost follow a straight line). 
 4.  The formulas for the standard errors above are inversely related to the square root of the sample size, $\sqrt{T}$, which means that larger sample sizes imply smaller values of the standard errors. 
-5.  Interestingly, $\mathrm{se}(\hat{\sigma}_{i})$ goes to zero the fastest and $\mathrm{se}(\hat{\sigma}_{i}^{2})$ goes to zero the slowest. Hence, for a fixed sample size, these formulas suggest that $\sigma_{i}$ is generally estimated more precisely than $\sigma_{i}^{2}$ and $\rho_{ij}$, and $\rho_{ij}$ is estimated generally more precisely than $\sigma_{i}^{2}$.  
+5.  In relative terms, $\mathrm{se}(\hat{\sigma}_{i})/\sigma = 1/\sqrt{2T}$ is half of $\mathrm{se}(\hat{\sigma}_{i}^{2})/\sigma^2 = \sqrt{2/T}$. Hence, for a fixed sample size, these formulas suggest that $\sigma_{i}$ is generally estimated more precisely than $\sigma_{i}^{2}$.  
 :::
 
 The above formulas @eq-sesigma2hat - @eq-serhohat
@@ -1168,7 +1168,7 @@ intervals should contain the true value $\mu_{i})$.
 Consider computing 95\% confidence intervals for $\mu_{i}$ using
 @eq-exact-ci based on the estimated results for the Microsoft,
 Starbucks and S\&P 500 data. The degrees of freedom for the Student's
-$t$ distribution is $T-1=171$. The 97.5\% quantile, $t_{99}(0.975)$,
+$t$ distribution is $T-1=171$. The 97.5\% quantile, $t_{171}(0.975)$,
 can be computed using the R function `qt()`:
 
 ```{r}
@@ -1198,8 +1198,7 @@ for Microsoft and Starbucks are fairly wide (about 3\%) and contain
 both negative and positive values. The confidence interval for the
 S\&P 500 index is tighter but also contains negative and positive
 values. For Microsoft, the confidence interval is $[-1.1\%~1.9\%]$.
-This means that with probability 0.95, the true monthly expected return
-is somewhere between -1.1\% and 1.9\%. The economic implications of
+The economic implications of
 a -1.1\% expected monthly return and a 1.9\% expected return are vastly
 different. In contrast, the 95\% confidence interval for the SP500
 is about half the width of the intervals for Microsoft or Starbucks.
@@ -1219,7 +1218,7 @@ is chi-square with $T-1$ degrees of freedom.]. However, approximate normal distr
 based on the CLT are readily available: 
 
 $$
- \hat{\sigma}_{i}^{2}\sim N\left(\sigma_{i}^{2},\widehat{\mathrm{se}}(\hat{\sigma}_{i}^{2})^{2}\right)=N\left(\sigma_{i}^{2},\frac{4\hat{\sigma}_{i}^{4}}{T}\right),
+ \hat{\sigma}_{i}^{2}\sim N\left(\sigma_{i}^{2},\widehat{\mathrm{se}}(\hat{\sigma}_{i}^{2})^{2}\right)=N\left(\sigma_{i}^{2},\frac{2\hat{\sigma}_{i}^{4}}{T}\right),
 $$ {#eq-pdf-sigma2}
 $$
  \hat{\sigma}_{i}\sim N\left(\sigma_{i},\widehat{\mathrm{se}}(\hat{\sigma}_{i})^{2}\right)=N\left(\sigma_{i},\frac{\hat{\sigma}_{i}^{2}}{2T}\right),
@@ -1468,7 +1467,7 @@ $$
 
 The coverage probability of the 95\% confidence interval for $\mu$
 can also be illustrated using Monte Carlo simulation. For each simulation
-$j$, the interval $\hat{\mu}^j \pm t_{100}(0.975)\times\widehat{\mathrm{se}}(\hat{\mu}^{j})$
+$j$, the interval $\hat{\mu}^j \pm t_{99}(0.975)\times\widehat{\mathrm{se}}(\hat{\mu}^{j})$
 is computed. The coverage probability is approximated by the fraction
 of intervals that contain (cover) the true $\mu=0.05$. For the 1000
 simulated samples, this fraction turns out to be 0.931. As the number
@@ -1569,7 +1568,7 @@ and $\hat{\sigma}$ from the $1000$ simulations are:
 \overline{\hat{\sigma}^{2}} & =\frac{1}{1000}\sum_{j=1}^{1000}\left(\hat{\sigma}^{2}\right)^{j}=0.00999,\\
 \overline{\hat{\sigma}} & =\frac{1}{1000}\sum_{j=1}^{1000}\hat{\sigma}^{j}=0.0997.
 \end{align*}
-The Monte Carlo estimate of the bias for $\hat{\sigma}^{2}$ is $0.00999-0.01=-0.0000$, and the estimate of bias for $\hat{\sigma}$ is $0.0997-0.010=-0.0003$. This confirms that $\hat{\sigma}^{2}$ is unbiased and that the bias in $\hat{\sigma}$ is extremely small. If the number of simulated
+The Monte Carlo estimate of the bias for $\hat{\sigma}^{2}$ is $0.00999-0.01=-0.0000$, and the estimate of bias for $\hat{\sigma}$ is $0.0997-0.10=-0.0003$. This confirms that $\hat{\sigma}^{2}$ is unbiased and that the bias in $\hat{\sigma}$ is extremely small. If the number of simulated
 samples, $N$, goes to infinity then $\overline{\hat{\sigma}^{2}}\rightarrow E[\hat{\sigma}^{2}]=\sigma^{2}=0.01$, and $\overline{\hat{\sigma}}\rightarrow E[\hat{\sigma}]=\sigma+\mathrm{bias}(\hat{\sigma},\sigma)$.
 
 The sample standard deviation values of the Monte Carlo estimates
@@ -1583,7 +1582,7 @@ The approximate values for $\mathrm{se}(\hat{\sigma}^{2})$ and $\mathrm{se}(\hat
 based on the CLT are: 
 \begin{align*}
 \mathrm{se}(\hat{\sigma}^{2}) & =\frac{(0.10)^{2}}{\sqrt{100/2}}=0.00141,\\
-\mathrm{se}(\hat{\sigma}^{2}) & =\frac{0.10}{\sqrt{2\times100}}=0.00707.
+\mathrm{se}(\hat{\sigma}) & =\frac{0.10}{\sqrt{2\times100}}=0.00707.
 \end{align*}
 Notice that the Monte Carlo estimates of $\mathrm{se}(\hat{\sigma}^{2})$
 and $\mathrm{se}(\hat{\sigma})$ are a bit different from the CLT
@@ -1596,7 +1595,7 @@ be more accurate if the number of simulations is larger).
 For each simulation $j$, the approximate 95\% confidence intervals
 $(\hat{\sigma}^{2})^{j}\pm2\times\widehat{\mathrm{se}}((\hat{\sigma}^{2})^{j})$
 and $\hat{\sigma}^{j}\pm2\times\widehat{\mathrm{se}}(\hat{\sigma}^{j})$
-are computed. The coverage probabilities of these intervals is approximated by the
+are computed. The coverage probabilities of these intervals are approximated by the
 fractions of intervals that contain (cover) the true values $\sigma^{2}=0.01$
 and $\sigma=0.10$ respectively. For the 1000 simulated samples, these
 fractions turn out to be 0.951 and 0.963, respectively. As the number
@@ -1744,7 +1743,7 @@ the 1000 simulations are, respectively,
 \hat{\sigma}_{\hat{\sigma}_{12}} & =\sqrt{\frac{1}{999}\sum_{j=1}^{1000}(\hat{\sigma}_{12}^{j}-0.00376)^{2}}=0.000628.
 \end{align*}
 
-Here, you see that $\hat{\sigma_{12}}$ is essentially unbiased and the Monte Carlo standard error is almost identical to the analytic standard based the asymptotic distribution of $\hat{\sigma}_{12}$.
+Here, you see that $\hat{\sigma_{12}}$ is essentially unbiased and the Monte Carlo standard error is almost identical to the analytic standard error based on the asymptotic distribution of $\hat{\sigma}_{12}$.
 
 The histogram for the $\hat{\rho}_{12}$ values is bell-shaped with
 a mild left skewness and centered close to $\rho_{12}=0.75$. The
@@ -1761,10 +1760,10 @@ close to the approximate standard error $\mathrm{se}(\hat{\rho}_{12})=(1-0.75^{2
 
 For each simulation $j$, the approximate 95\% confidence intervals
 \begin{align*}
-\hat{\sigma}_{12}^{j} & \pm2\times\widehat{\mathrm{se}}(\hat{\rho}_{12}^{j}),, \\
+\hat{\sigma}_{12}^{j} & \pm2\times\widehat{\mathrm{se}}(\hat{\sigma}_{12}^{j}), \\
 \hat{\rho}_{12}^{j} & \pm2\times\widehat{\mathrm{se}}(\hat{\rho}_{12}^{j}),
 \end{align*}
-are computed. The coverage probabilities of these interval is approximated by the fractions of intervals that contain (cover) the true values $\sigma_{12} = 0.00375$ and $\rho_{12}=0.75$, respectively. For the 1000 simulated samples, this fractions turns out to be 0.942 adn 0.952, respectively.
+are computed. The coverage probabilities of these intervals are approximated by the fractions of intervals that contain (cover) the true values $\sigma_{12} = 0.00375$ and $\rho_{12}=0.75$, respectively. For the 1000 simulated samples, these fractions turn out to be 0.942 and 0.952, respectively.
 
 Here is the R code to support the above calculations. The Monte Carlo means, standard deviations, and analytic standard errors are:
 
@@ -1795,7 +1794,7 @@ ans
 
 ## Sampling distributions of $\hat{\boldsymbol{\mu}}$ and $\hat{\boldsymbol{\Sigma}}$
 
-Consider the GWN model in matrix form @eq-GWN-model-matrix. The estimator of the $N \times 1$ matrix $\boldsymbol{\mu}$ is the sample mean vector @eq-muhat-vector and the estimator of the $N \times N$ matrix $\boldsymbol{\Sigma}$ is the sample covariance matrix @eq-SigmaHat. In this section I give the sampling distributions for the mean vector $\hat{\boldsymbol{\mu}}$ and for the elements of the covariance matrix $\hat{\boldsymbol{\Sigma}}$.
+Consider the GWN model in matrix form @eq-GWN-model-matrix. The estimator of the $N \times 1$ vector $\boldsymbol{\mu}$ is the sample mean vector @eq-muhat-vector and the estimator of the $N \times N$ matrix $\boldsymbol{\Sigma}$ is the sample covariance matrix @eq-Sigmahat-matrix. In this section I give the sampling distributions for the mean vector $\hat{\boldsymbol{\mu}}$ and for the elements of the covariance matrix $\hat{\boldsymbol{\Sigma}}$.
 
 ### Sampling distribution of $\hat{\boldsymbol{\mu}}$
 
@@ -1812,7 +1811,7 @@ $$
 This result shows that the elements of the vector $\hat{\boldsymbol{\mu}}$ are correlated, with the correlations being the same as the asset return correlations. 
 
 ::: {#exm-joint-distribution-of-muhat1-and-muhat2 .example name="Joint distribution of $\\hat{\\mu}_1$ and $\\hat{\\mu}_2$"}
-Consider the bivariate case ($N=2$). Proposition 7.8 tells us the joint distribution between $\hat{\mu}_1$ and $\hat{\mu}_2$ is bivariate normal:
+Consider the bivariate case ($N=2$). @prp-sampling-distribution-of-hat-boldsymbol-mu tells you the joint distribution between $\hat{\mu}_1$ and $\hat{\mu}_2$ is bivariate normal:
 
 $$
 \left( \begin{array}{c} \hat{\mu}_1 \\
@@ -1831,7 +1830,7 @@ The fact that the elements of $\hat{\mu}$ are correlated and the correlations ar
 
 You can also determine the sampling distribution for the vector of unique elements of $\hat{\boldsymbol{\Sigma}}$. This requires a bit of new matrix notation because the joint distribution of a $N \times N$ symmetric matrix of random variables is defined as the joint distribution of the $N(N+1)/2$ elements of the matrix stacked into a $N(N+1)/2 \times 1$ vector. 
 
-Define $\hat{\boldsymbol{\theta}}$ as the $N(N+1)/2 \times 1$ vector of unique elements of $\boldsymbol{\Sigma}$. These elements can be extracted using the $\mathrm{vech}(\cdot)$ operator, which extracts the elements on and below the main diagonal of $\hat{\boldsymbol{\Sigma}}$ column-wise and stacks them into a $N(N+1)/2$ vector. For example, if $N=3$ then $\hat{\boldsymbol{\theta}}$ is the $6 \times 1$ vector 
+Define $\hat{\boldsymbol{\theta}}$ as the $N(N+1)/2 \times 1$ vector of unique elements of $\boldsymbol{\hat{\Sigma}}$. These elements can be extracted using the $\mathrm{vech}(\cdot)$ operator, which extracts the elements on and below the main diagonal of $\hat{\boldsymbol{\Sigma}}$ column-wise and stacks them into a $N(N+1)/2$ vector. For example, if $N=3$ then $\hat{\boldsymbol{\theta}}$ is the $6 \times 1$ vector 
 
 $$
 \hat{\boldsymbol{\theta}} = \mathrm{vech}(\hat{\boldsymbol{\Sigma}}) = \mathrm{vech} \left(\begin{array}{ccc}
@@ -1862,9 +1861,9 @@ If $i=j=l=m$ then
 \end{align*}.
 :::
 
-In Proposition 7.9, it is not easy to see what are the elements of $\hat{\boldsymbol{\Omega}}$. A simple example can make things more clear. Consider the bivariate case $N=2$. Then the result in Proposition 7.9 gives:
-
-\begin{align*}
+In @prp-sampling-distribution-of-the-unique-elements-of-sigmahat, it is not easy to see what are the elements of $\hat{\boldsymbol{\Omega}}$. A simple example can make things more clear. Consider the bivariate case $N=2$. Then the result in @prp-sampling-distribution-of-the-unique-elements-of-sigmahat gives:
+$$
+\begin{aligned}
 \hat{\boldsymbol{\theta}} = \left(\begin{array}{c} \hat{\sigma}_1^2 \\
 \hat{\sigma}_{12} \\ \hat{\sigma}_2^2 \end{array} \right) & \sim
 N\left( \left(\begin{array}{c} \sigma_1^2\\ 
@@ -1880,10 +1879,10 @@ N\left( \left(\begin{array}{c} \sigma_1^2\\
 N\left( \left(\begin{array}{c} \sigma_1^2\\ 
 \sigma_{12} \\ \sigma_2^2 \end{array} \right),~ \frac{1}{T}\left( \begin{array}{ccc}
 2\hat{\sigma}_1^4 & 2\hat{\sigma}_1^2\hat{\sigma}_{12} & 2\hat{\sigma}_{12}^2 \\ 2\hat{\sigma}_1^2 \hat{\sigma}_{12} & \hat{\sigma}_1^2
-\hat{\sigma}_2^2 + \hat{\sigma}_{12}^2 & 2\hat{\sigma}_{12}\hat{\sigma}_2^2 \\ 2\hat{\sigma}_{12} & 2\hat{\sigma}_{12} \hat{\sigma}_2^2 & 2\hat{\sigma}_2^4 
+\hat{\sigma}_2^2 + \hat{\sigma}_{12}^2 & 2\hat{\sigma}_{12}\hat{\sigma}_2^2 \\ 2\hat{\sigma}_{12}^2 & 2\hat{\sigma}_{12} \hat{\sigma}_2^2 & 2\hat{\sigma}_2^4 
 \end{array} \right) \right).
-\end{align*}
-
+\end{aligned}
+$$
 Notice that the results for the diagonal elements of $\frac{1}{T}\hat{\boldsymbol{\Omega}}$ match those given earlier (see equations @eq-sesigma2hat and @eq-sesigmaijhat). What is new here are formulas for the off-diagonal elements.
 
 ### Joint sampling distribution between $\hat{\boldsymbol{\mu}}$ and $\mathrm{vech}(\hat{\boldsymbol{\Sigma}})$
@@ -1897,10 +1896,10 @@ $$
 $$
 :::
 
-Proposition 7.10 tells us that the vectors $\hat{\boldsymbol{\mu}}$ and $\hat{\boldsymbol{\theta}}$ are jointly multivariate normally distributed and that all elements of $\hat{\boldsymbol{\mu}}$ are independent of all the elements of $\hat{\boldsymbol{\theta}}$. 
+@prp-joint-sampling-distribution-between-mu-and-sigma tells you that the vectors $\hat{\boldsymbol{\mu}}$ and $\hat{\boldsymbol{\theta}}$ are jointly multivariate normally distributed and that all elements of $\hat{\boldsymbol{\mu}}$ are independent of all the elements of $\hat{\boldsymbol{\theta}}$. 
 
 ::: {#exm-joint-distribution-of-muhat-and-sigmahat .example name="Joint distribution of $\\hat{\\mu}$, and $\\hat{\\sigma}$"}
-Consider the GWN model for a single asset and suppose you are interested in the joint distribution of the vector $(\hat{\mu}, \hat{\sigma}^2)'$. Then Proposition 7.10 gives us the result:
+Consider the GWN model for a single asset and suppose you are interested in the joint distribution of the vector $(\hat{\mu}, \hat{\sigma}^2)'$. Then @prp-joint-sampling-distribution-between-mu-and-sigma gives you the result:
 
 $$
 \left( \begin{array}{c} 
