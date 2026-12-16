@@ -12,13 +12,13 @@ the mean-variance portfolio analysis framework originally developed
 by Harry Markowitz.^[The mean-variance frame is described in detail in [@markowitz-1959], 
 [@markowitz-1987]. Harry Markowitz was awarded the Nobel Prize in Economics in
 1990, along with Merton Miller and William Sharpe, for his work on
-portfolio theory.] This framework is the widely used in academia and industry and is
+portfolio theory.] This framework is widely used in academia and industry and is
 covered in most standard textbooks on investment analysis such as
 [@bkm-2013], [@egbg-2014], and [@sharpe-1999]. In this
 framework, asset returns are assumed to be normally distributed and
 so investor preferences over portfolios of assets depend only on the
 expected return and variance of the portfolio returns. Investors are
-assumed to like portfolio with high mean returns but dislike portfolio
+assumed to like portfolios with high mean returns but dislike portfolios
 with high return variances. Since portfolios that have high (low)
 expected returns tend to have high (low) variances investors face
 a mean-variance tradeoff between different portfolios. Markowitz's
@@ -26,11 +26,11 @@ mean-variance portfolio theory quantifies this mean-variance tradeoff
 and provides a methodology that investors can use to determine optimal
 portfolio choice.
 
-This chapter introduces Markowitz's mean-variance portfolio theory
+In this chapter I introduce Markowitz's mean-variance portfolio theory
 in a simplified setting where there are only two risky assets and
-a single risk-free asset. This allows us to present the main results
+a single risk-free asset. This allows me to present the main results
 of mean-variance portfolio theory graphically and with simple algebra.
-However, as you shall see in the next chapter, many of the analytic
+However, as you will see in the next chapter, many of the analytic
 results I derive for portfolios of two risky assets, and for portfolios
 of two risky assets and a single risk-free asset, can be applied to
 situations in which there are many risky assets and a single risk-free
@@ -42,14 +42,13 @@ This chapter is organized as follows. In @sec-Portfolios-of-Two-Risky-Assets
 I review expected return, variance and value-at-risk calculations for
 portfolios of two risky assets. In @sec-Efficient-portfolios-with-two-risky-assets
 I introduce mean-variance portfolio analysis for portfolios of two
-risky assets. The portfolio risk-return frontier is introduced, efficient
-portfolios are defined, and the global minimum variance portfolio
-is defined. In @sec-Efficient-portfolios-with-a-risk-free-asset I 
+risky assets. I introduce the portfolio risk-return frontier, define efficient
+portfolios, and define the global minimum variance portfolio. In @sec-Efficient-portfolios-with-a-risk-free-asset I 
 present the analysis of portfolios with a single risky asset and
 a risk-free asset. I also define the Sharpe ratio/slope of a risky asset and illustrate it graphically. 
-I discuss portfolios of two risky assets and a risk-free asset, define the The tangency portfolio, 
+I discuss portfolios of two risky assets and a risk-free asset, define the tangency portfolio, 
 present the Mutual Fund Separation Theorem in @sec-Efficient-portfolios-with-two-risky-assets-and-a-risk-free-asset
-I give a brief illustration of the theory to a real world two asset portfolio of
+I give a brief illustration of the theory to a real-world two asset portfolio of
 stocks and bonds in @sec-Application-to-Real. In the Appendix I review some basic results on constrained
 optimization of functions that I use in the chapter. 
 
@@ -104,16 +103,16 @@ $$ {#eq-portfolio-inputs-2}
 I assume that these values are taken as given. In practice, they can be
 estimated from historical return data for the two stocks, or they can be subjective guesses by the investor. 
 
-The expected returns, $\mu_{A}$ and $\mu_{B}$, are our best guesses
+The expected returns, $\mu_{A}$ and $\mu_{B}$, are your best guesses
 for the annual returns on each of the assets. However, because the
 investment returns are random variables you must recognize that the
-realized returns may be different from our expectations. The variances,
+realized returns may be different from your expectations. The variances,
 $\sigma_{A}^{2}$ and $\sigma_{B}^{2}$, provide measures of the uncertainty
 associated with these annual returns. You can also think of the variances
 as measuring the risk associated with the investments. Assets with
 high return variability (or volatility) are often thought to be risky,
 and assets with low return volatility are often thought to be safe.
-The covariance $\sigma_{AB}$ gives us information about the direction
+The covariance $\sigma_{AB}$ gives you information about the direction
 of any linear dependence between returns. If $\sigma_{AB}>0$ then
 the two returns tend to move in the same direction; if $\sigma_{AB}<0$
 the returns tend to move in opposite directions; if $\sigma_{AB}=0$
@@ -135,7 +134,7 @@ negatively correlated with correlation coefficient $\rho_{AB}=-0.164$.^[The smal
 bit unusual, as most stock returns are positively correlated. The
 negative correlation is assumed so that certain figures produced later
 look nice and are easy to read. ] Given the standard deviations and the correlation, the covariance
-can be determined from $\sigma_{AB}=\rho_{AB}\sigma_{A}\sigma_{B}=(-0.164)(0.0258)(0.115)=-0.004875.$
+can be determined from $\sigma_{AB}=\rho_{AB}\sigma_{A}\sigma_{B}=(-0.164)(0.258)(0.115)=-0.004866.$
 In R, the example data is:^[I use the **kableExtra** function `kbl()` to print out nice formatted tables from a `data.frame` of information.]
 
 ```{r}
@@ -251,8 +250,8 @@ by the linearity of the expectation operator. For the second result
 
 The third line uses linearity of the expectations operator, and the fourth line uses the definition of variance and covariance.
 
-Notice that the variance of the portfolio is a weighted average of
-the variances of the individual assets plus two times the product
+Notice that the variance of the portfolio is a weighted sum of
+the variances of the individual assets with the squared weights, plus two times the product
 of the portfolio weights times the covariance between the assets.
 If the portfolio weights are both positive then a positive covariance
 will tend to increase the portfolio variance, because both returns
@@ -349,8 +348,8 @@ you can show that this is a general result as long as the correlation
 between the two assets is not perfectly positive. 
 
 ::: {#prp-01 .proposition}
-Consider a portfolio of the two assets A and B with portfolios weights $x_{A}\geq0$ and
-$x_{B}\geq0$ such that $x_{A}+x_{B}=1.$ Then if $\rho_{AB}\neq1$
+Consider a portfolio of the two assets A and B with portfolios weights $x_{A}>0$ and
+$x_{B}>0$ (and $\sigma_A,\sigma_B>0$) such that $x_{A}+x_{B}=1.$ Then if $\rho_{AB}\neq1$
   
 $$
 \sigma_{p}=(x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+2x_{A}x_{B}\sigma_{AB})^{1/2}<x_{A}\sigma_{A}+x_{B}\sigma_{B}.
@@ -385,7 +384,7 @@ $$
 If $\rho_{AB}=1$ then $2x_{A}x_{B}\sigma_{A}\sigma_{B}(1-\rho_{AB})=0$
 and 
 $$
-\sigma_{p}^{2}=\left(x_{A}\sigma_{A}+x_{B}\sigma_{B}\right)\Rightarrow\sigma_{p}=x_{A}\sigma_{A}+x_{B}\sigma_{B}
+\sigma_{p}^{2}=\left(x_{A}\sigma_{A}+x_{B}\sigma_{B}\right)^2\Rightarrow\sigma_{p}=x_{A}\sigma_{A}+x_{B}\sigma_{B}
 $$
 This result shows that the volatility of a long-only two asset portfolio 
 is a weighted average of individual asset volatility only when the
@@ -438,7 +437,7 @@ abline(a=intercept, b=slope, lwd=2, lty="dotted")
 \index{Portfolio VaR}
 Consider an initial investment of $\$W_{0}$ in the portfolio of assets
 A and B with return given by @eq-Rp, expected return
-given by @eq-port-ER) and variance given by @eq-port-var.
+given by @eq-port-ER and variance given by @eq-port-var.
 Then $R_{p}\sim N(\mu_{p},\sigma_{p}^{2})$. For $\alpha\in(0,1)$,
 the $\alpha\times100\%$ portfolio value-at-risk is given by: 
 
@@ -619,7 +618,7 @@ The investment possibilities set for the data
 in @tbl-TableExampleData is illustrated in @fig-IntroPortEfficientPort.
 Here the portfolio weight on asset A, $x_{A}$, is varied from -0.4
 to 1.4 in increments of 0.1 and, since $x_{B}=1-x_{A}$, the weight
-on asset B then varies from 1.4 to -0.4. This gives us 18 portfolios
+on asset B then varies from 1.4 to -0.4. This gives me 19 portfolios
 with weights $(x_{A},x_{B})=(-0.4,1.4),(-0.3,1.3),...,(1.3,-0.3),(1.4,-0.4)$.
 For each of these portfolios I use the formulas @eq-port-ER
 and @eq-port-sd to compute $\mu_{p}$ and $\sigma_{p}$. In R, the calculations are:
@@ -752,9 +751,9 @@ are:
 \begin{align*}
 \mu_{p} & =(0.2021)\cdot(0.175)+(0.7979)\cdot(0.055)=0.07925\\
 \sigma_{p}^{2} & =(0.2021)^{2}\cdot(0.067)+(0.7979)^{2}\cdot(0.013)\\
- & +2\cdot(0.2021)(0.7979)(-0.004875)\\
- & =0.00975\\
-\sigma_{p} & =\sqrt{0.00975}=0.09782.
+ & +2\cdot(0.2021)(0.7979)(-0.004866)\\
+ & =0.00957\\
+\sigma_{p} & =\sqrt{0.00957}=0.09782.
 \end{align*}
 
 In R, the calculations to compute
@@ -859,7 +858,7 @@ To find the portfolio with $\sigma_{p}^{2}=0$
 when $\rho_{AB}=-1$ I use @eq-minvar-port and the fact that
 $\sigma_{AB}=\rho_{AB}\sigma_{A}\sigma_{B}$ to give: 
 $$
-x_{A}^{\min}=\frac{\sigma_{B}}{\sigma_{A}+\sigma_{B}},~x_{B}^{\min}=1-x_{A}.
+x_{A}^{\min}=\frac{\sigma_{B}}{\sigma_{A}+\sigma_{B}},~x_{B}^{\min}=1-x_{A}^{min}.
 $$ {#eq-minvar-port-rho-1}
 
 ## Efficient portfolios with two risky assets {#sec-Efficient-portfolios-with-two-risky-assets}
@@ -935,7 +934,7 @@ in your pocket but rather investing dollars in a very low risk asset
 that pays a stable rate of return.] The *risk-free rate*, $r_{f}$, is then the nominal return on the bond.
 For example, if the investment horizon is one month then the risk-free
 asset is a 30-day U.S. Treasury bill (T-bill) and the risk-free rate
-is the nominal rate of return on the T-bill.^[The default-free assumption of U.S. debt is often taken for granted. However, this assumption has been questioned due to the inability of the U.S. congress to address the long-term debt problems of the U.S. government.] If our holdings of the risk-free asset is positive then you are "lending money" to the government at the risk-free rate, and if our holdings are negative then you are "borrowing" from the government at the risk-free rate.
+is the nominal rate of return on the T-bill.^[The default-free assumption of U.S. debt is often taken for granted. However, this assumption has been questioned due to the inability of the U.S. congress to address the long-term debt problems of the U.S. government.] If your holdings of the risk-free asset is positive then you are "lending money" to the government at the risk-free rate, and if your holdings are negative then you are "borrowing" from the government at the risk-free rate.
 
 The assumption that investors can borrow and lend at the same risk-free rate is unrealistic in the real world due to differing credit worthiness of investors. Investors can certainly buy T-Bills and receive the risk-free rate. However, most investors can only borrow funds at rates much higher than the T-Bill rate. 
 
@@ -989,7 +988,7 @@ $$ {#eq-sigmaTbillsPlusRisky}
 ::: {#exm-portfolios-of-t-bills-and-asset-b-for-example-data .example name="Portfolios of T-Bills and asset B for example data"}
 
 To illustrate the risk-return properties of portfolios of a T-Bill and a single risky asset, consider forming portfolios of T-Bills and asset B. Let $x_{B}$ and $1-x_{B}$ denote the shares of wealth in asset B and T-Bills, respectively. Assume the T-Bill rate is $r_f = 0.03$. Then the risk 
-premium on asset B is $\mu_{B}-r_{r} = 0.055 - 0.03 = 0.025$, the expected return on portfolios of T-Bills and asset B is $\mu_{p} = 0.03 + x_{B}\times 0.025$, and the portfolio standard deviation is $\sigma_{p} = |x_{B}|\times 0.115$. @fig-IntroPortTbillsPlusRisky plots $\mu_{p}$ vs. $\sigma_{p}$ for portfolios with $x_{B} = -1.4, -1.3, \ldots 1.4$.
+premium on asset B is $\mu_{B}-r_{f} = 0.055 - 0.03 = 0.025$, the expected return on portfolios of T-Bills and asset B is $\mu_{p} = 0.03 + x_{B}\times 0.025$, and the portfolio standard deviation is $\sigma_{p} = |x_{B}|\times 0.115$. @fig-IntroPortTbillsPlusRisky plots $\mu_{p}$ vs. $\sigma_{p}$ for portfolios with $x_{B} = -1.4, -1.3, \ldots 1.4$.
 
 
 ```{r}
@@ -1130,7 +1129,7 @@ mu.p.A.b[1:11] = mu.p.A[1:11]
 points(sig.p.A, mu.p.A.b, type="b", col=c(rep("black", 11), rep("red", 10)), pch=16, cex = cex.val)
 
 ```
-@fig-IntroPortTbillsBorrowing shows portfolios of T-Bills and asset A when the investor can borrow and lend at the T-Bill rate $r_f = 0.03$. The black dots represent long-only portfolios of T-Bills and asset A. The blue dots represent long-short portfolios where they investor borrows at the T-Bill rate to finance additional investment in asset A. The slope of the line representing these portfolios is the Sharpe ratio of asset A:
+@fig-IntroPortTbillsBorrowing shows portfolios of T-Bills and asset A when the investor can borrow and lend at the T-Bill rate $r_f = 0.03$. The black dots represent long-only portfolios of T-Bills and asset A. The blue dots represent long-short portfolios where the investor borrows at the T-Bill rate to finance additional investment in asset A. The slope of the line representing these portfolios is the Sharpe ratio of asset A:
 $$
 \mathrm{SR}_{A}=\frac{\mu_{A}-r_{f}}{\sigma_{A}}= \frac{0.175 - 0.03}{0.258} = 0.562.
 $$
@@ -1142,7 +1141,7 @@ This slope is lower than the slope of the line representing portfolios of T-Bill
 
 ## Efficient portfolios with two risky assets and a risk-free asset {#sec-Efficient-portfolios-with-two-risky-assets-and-a-risk-free-asset}
 
-Now I expand on the previous results by allowing our investor to
+Now I expand on the previous results by allowing an investor to
 form portfolios of assets A, B and T-bills. The efficient set of portfolios
 in this case will still be a straight line in ($\mu_{p},\sigma_{p})$-space
 with intercept $r_{f}$. The slope of the efficient set, the maximum
@@ -1204,7 +1203,7 @@ is $\mathrm{SR}_{B}=\frac{\mu_{B}-r_{f}}{\sigma_{B}}=0.217$, and the
 CAL intersects the set of risky asset portfolios at point B. This
 is clearly not the efficient set of portfolios. For example, you could
 do uniformly better if you instead invest only in asset A and T-bills.
-This gives us a Sharpe ratio of $\mathrm{SR}_{A}=\frac{\mu_{A}-r_{f}}{\sigma_{A}}=0.562$,
+This gives you a Sharpe ratio of $\mathrm{SR}_{A}=\frac{\mu_{A}-r_{f}}{\sigma_{A}}=0.562$,
 and the new CAL intersects the set of risky asset portfolios at point
 A. However, you could do better still if you invest in T-bills and
 some combination of assets A and B. Geometrically, it is easy
@@ -1243,7 +1242,7 @@ the solution can be shown to be (see Exercises):
 $$
 \begin{aligned}
 x_{A}^{tan} & =\frac{(\mu_{A}-r_{f})\sigma_{B}^{2}-(\mu_{B}-r_{f})\sigma_{AB}}{(\mu_{A}-r_{f})\sigma_{B}^{2}+(\mu_{B}-r_{f})\sigma_{A}^{2}-(\mu_{A}-r_{f}+\mu_{B}-r_{f})\sigma_{AB}},\\
-x_{B}^{tan} & =1-x_{T}^{A}.
+x_{B}^{tan} & =1-x_{A}^{tan}.
 \end{aligned}
 $$ {#eq-tangency-port}
 
@@ -1253,16 +1252,16 @@ For the example data in @tbl-TableExampleData using @eq-tangency-port
 with $r_{f}=0.03,$ you get $x_{A}^{tan}=0.4625$ and $x_{B}^{tan}=0.5375.$
 The expected return, variance, standard deviation, and Sharpe ratio
 of the tangency portfolio are: 
-
-\begin{align*}
+$$
+\begin{aligned}
 \mu_{tan}&=x_{A}^{tan}\mu_{A}+x_{B}^{tan}\mu_{B}\\
 &=(0.4625)(0.175)+(0.5375)(0.055)=0.1105,\\
 \sigma_{tan}^{2}&=\left(x_{A}^{tan}\right)^{2}\sigma_{A}^{2}+\left(x_{B}^{tan}\right)^{2}\sigma_{B}^{2}+2x_{A}^{tan} x_{B}^{tan}\sigma_{AB}\\
 &=(0.4625)^{2}(0.06656)+(0.5375)^{2}(0.01323)+ 2(0.4625)(0.5375)(-0.004866)=0.01564,\\
 \sigma_{tan}&=\sqrt{0.01564}=0.1251,\\
-SR_{tan}&=\frac{\mu_{tan}-r_{f}}{\sigma_{tan}}=\frac{0.1105-0.03}{0.1251}=0.6434
-\end{align*}
-
+\mathrm{SR}_{tan}&=\frac{\mu_{tan}-r_{f}}{\sigma_{tan}}=\frac{0.1105-0.03}{0.1251}=0.6437
+\end{aligned}
+$$
 In R, the computations to compute the tangency portfolio are:
 
 ```{r}
@@ -1371,7 +1370,7 @@ is labeled "Risky" .
 # safe portfolio: 10% in tangency and 90% in T-bills
 mu.safe = r.f + 0.10*(mu.p.tan - r.f)
 sig.safe = 0.10*sig.p.tan
-# risky portfolio: 110% in tangency and -10% in T-bills
+# risky portfolio: 200% in tangency and -100% in T-bills
 mu.risky = r.f + 2*(mu.p.tan - r.f)
 sig.risky = 2*sig.p.tan
 plot(sig.p, mu.p, type="b", pch=16, cex = cex.val,
@@ -1420,7 +1419,7 @@ portfolio with $\sigma_{p}^{e}=\sigma_{B}=0.115$, you solve:
 $$
 x_{T}=\frac{\sigma_{B}}{\sigma_{tan}}=\frac{0.115}{0.1251}=0.9195,~x_{f}=1-x_{T}=0.08049.
 $$
-That is, if you invest $91.95\%$ of our wealth in the tangency portfolio
+That is, if you invest $91.95\%$ of your wealth in the tangency portfolio
 and $8.049\%$ in T-bills you will have a portfolio with the same standard
 deviation as asset B. Since this is an efficient portfolio, the expected
 return should be higher than the expected return on asset B. Indeed
@@ -1428,7 +1427,7 @@ it is since:
 $$
 \mu_{p}^{e}=r_{f}+x_{T}(\mu_{tan}-r_{f})=0.03+0.9195(0.1105-0.03)=0.1040.
 $$
-Notice that by diversifying our holding into assets A, B and
+Notice that by diversifying your holding into assets A, B and
 T-bills you can obtain a portfolio with the same risk as asset B but
 with almost twice the expected return! By moving from asset B into
 an efficient portfolio you raise the Sharpe ratio of the investment
@@ -1449,12 +1448,12 @@ $$
 x_{T}=\frac{\mu_{p}^{e}-r_{f}}{\mu_{tan}-r_{f}}=\frac{0.055-0.03}{0.1105-0.03}=0.3105,~x_{f}=1-x_{T}=0.6895.
 $$
 That is, if you invest $31.05\%$ of wealth in the tangency portfolio
-and $68.95\%$ of our wealth in T-bills you have a portfolio with the
+and $68.95\%$ of your wealth in T-bills you have a portfolio with the
 same expected return as asset B. Since this is an efficient portfolio,
 the standard deviation (risk) of this portfolio should be lower than
 the standard deviation on asset B. Indeed it is since: 
 $$
-\sigma_{p}^{e}=x_{T}\sigma_{tan}=0.3105(0.124)=0.03884.
+\sigma_{p}^{e}=x_{T}\sigma_{tan}=0.3105(0.1251)=0.03884.
 $$
 Notice how large the risk reduction is by forming an efficient portfolio.
 The standard deviation on the efficient portfolio is almost three
@@ -1533,7 +1532,7 @@ consider an investor who invests $W_{0}=$ $\$100,000$ in asset B
 over the next year. Assuming that $R_{B}\sim N(0.055,(0.115)^{2})$
 represents the annual simple return on asset B, the 5\% VaR is:
 $$
-\mathrm{VaR}_{B,0.05}=-q_{0.05}^{R_{B}}W_{0}=(0.055+0.115(-1.645))\cdot\$100,000=\$13,416.
+\mathrm{VaR}_{B,0.05}=-q_{0.05}^{R_{B}}W_{0}=-(0.055+0.115(-1.645))\cdot\$100,000=\$13,416.
 $$
 If an investor holds \$100,000 in asset B over the next year, then
 there is a 5\% probability that he will lose \$13,416 or more. 
@@ -1542,10 +1541,10 @@ there is a 5\% probability that he will lose \$13,416 or more.
 Now suppose the investor chooses to hold an efficient portfolio with
 the same expected return as asset B. This portfolio consists of
 $31.05\%$ in the tangency portfolio and $68.95\%$ in T-bills and
-has a standard deviation equal to $0.03884$. Then $R_{p}\sim N(0.055,0.03884)$
+has a standard deviation equal to $0.03884$. Then $R_{p}\sim N(0.055,(0.03884)^{2})$
 and the 5\% VaR on the portfolio is: 
 $$
-\mathrm{VaR}_{p,0.05}=-q_{0.05}^{R_{p}}W_{0}=(0.055+0.03884(-1.645))\cdot\$100,000=\$884.
+\mathrm{VaR}_{p,0.05}=-q_{0.05}^{R_{p}}W_{0}=-(0.055+0.03884(-1.645))\cdot\$100,000=\$889.
 $$
 Notice that the 5\% VaR for the efficient portfolio is almost fifteen
 times smaller than the 5\% VaR for the investment in asset B. Since
@@ -1559,7 +1558,7 @@ in this chapter is not as limited as you might think if you realize
 that a single risky asset can also be a portfolio of many assets,
 such as a mutual fund of stocks or bonds, or an exchange traded fund
 (ETF) of stocks or bonds. In particular, a very common asset allocation
-for retirement portfolios is a simple two asset portfolio of in which
+for retirement portfolios is a simple two asset portfolio in which
 one risky asset is a mutual fund of stocks and the other (less) risky
 asset is a mutual fund of U.S. Treasury bonds. 
 
@@ -1568,10 +1567,10 @@ In the **introcompfinr** package there is a data object called
 on six Vanguard mutual funds over the period January, 1995 through
 December, 2014.^[Details about these funds are available at (finance.yahoo.com). ]
 The fund VFINX is a low cost fund designed to track the performance
-of the S\&P 500 index. The S\&P 500 index is a value-weighted index of the 500 largest stocks (by market capitalization) traded on the NYSE.^[ETF alternatives to VFINX include State Street's SPY, Vanguard's VOO, and iShares IVV. See `www.eft.com`.] I will use this as my stock portfolio. The
+of the S\&P 500 index. The S\&P 500 index is a value-weighted index of the 500 largest stocks (by market capitalization) traded on the NYSE.^[ETF alternatives to VFINX include State Street's SPY, Vanguard's VOO, and iShares IVV. See `www.etf.com`.] I will use this as the stock portfolio. The
 fund VBLTX is a low cost fund constructed to track the performance
 of a portfolio of long term (maturities greater than 10 years) U.S.
-Government Bonds.^[ETF alternatives to VBLTX include iShares TLT and GOVT, and State Street SPTL. See `www.eft.com`.] I will use this as my bond portfolio. I will use the U.S. 3-month T-Bill rate as the 
+Government Bonds.^[ETF alternatives to VBLTX include iShares TLT and GOVT, and State Street SPTL. See `www.etf.com`.] I will use this as the bond portfolio. I will use the U.S. 3-month T-Bill rate as the 
 risk-free asset. The following code creates the monthly simple return data for this example:
 
 ```{r}
@@ -1777,8 +1776,7 @@ This example shows the clear gains that can be made by forming efficient portfol
 
 ## Further Reading: Introduction to Portfolio Theory
 
-Markowitz's mean-variance portfolio theory is described in detail
-in [@markowitz-1959], [@markowitz-1987]. Most MBA level corporate finance
+I recommend [@markowitz-1959], [@markowitz-1987] for a detailed description of Markowitz's mean-variance portfolio theory. Most MBA level corporate finance
 and investments textbooks have chapters on mean-variance portfolio
 theory. Good intermediate level treatments of portfolio theory from
 a quantitative perspective are given in [@benninga-2000], [@bkm-2013] and [@egbg-2014]. 
@@ -1801,7 +1799,7 @@ $$
 and solving for $x$ gives $x=0$. The second order condition for
 a minimum is, 
 $$
-0<\frac{d^{2}}{dx}f(x),
+0<\frac{d^{2}}{dx^2}f(x),
 $$
 and this condition is clearly satisfied for $f(x)=x^{2}$. 
 
@@ -1869,7 +1867,7 @@ $$
 The augmented function to be minimized is called the *Lagrangian*
 and is given by: 
 $$
-L(x,z,\lambda)=x^{2}+z^{2}-\lambda(x+z-1).
+L(x,z,\lambda)=x^{2}+z^{2}+\lambda(x+z-1).
 $$
 The coefficient on the constraint in homogeneous form, $\lambda$,
 is called the *Lagrange multiplier*. It measures the cost, or
@@ -1902,12 +1900,13 @@ or,
 $$
 z=1/2.
 $$
-The final solution is $(x,y,\lambda)=(1/2,1/2,-1)$. 
+The final solution is $(x,z,\lambda)=(1/2,1/2,-1)$. 
 
 The Lagrange multiplier, $\lambda$, measures the marginal cost, in
 terms of the value of the objective function, of imposing the constraint.
 Here, $\lambda=-1$ which indicates that imposing the constraint $x+z=1$
-reduces the objective function. To understand the role of the Lagrange
+raises the minimized value of the objective function (from 0 to 1/2). 
+To understand the role of the Lagrange
 multiplier better, consider imposing the constraint $x+z=0$. Notice
 that the unconstrained minimum achieved at $x=0,z=0$ satisfies this
 constraint. Hence, imposing $x+z=0$ does not cost anything and so
@@ -1964,7 +1963,7 @@ Boeing and Microsoft are given in the table below:
     -  Use an annual risk-free rate of $3\%$ per year for the T-bill. For each portfolio, compute $E(R_{p})$, var$(R_{p})$ and SD$(R_{p})$ using the appropriate formulas. For each portfolio, plot $E(R_{p})$ vs. SD$(R_{p})$ and put these values on the same graph. Compute the Sharpe's slope for Boeing and Microsoft. Which asset has the highest slope value?
 
 2.  Compute the global minimum variance portfolio using the analytical formula @eq-minvar-port.
-    -  Make a bar chart showing the weights of Boeing and Microsoft in global minimum variance portfolio.
+    -  Make a bar chart showing the weights of Boeing and Microsoft in the global minimum variance portfolio.
     -  Compute $E(R_{p})$, var$(R_{p})$ and SD$(R_{p})$ for the tangency portfolio.
     -  Compute Sharpe's slope for the tangency portfolio.
     -  Indicate the location of the tangency portfolio on the graph you created previously in question 1.
@@ -1981,11 +1980,11 @@ Boeing and Microsoft are given in the table below:
     -  Compute Sharpe's slope for this portfolio.
     -  Indicate the location of the tangency portfolio on the graph you created previously in question 1.
 
-5.  Find the efficicient portfolio (combination of T-bills and tangency portfolio) that has the same risk (SD) as Microsoft.
+5.  Find the efficient portfolio (combination of T-bills and tangency portfolio) that has the same risk (SD) as Microsoft.
     -  In this portfolio, what is the percent invested in Boeing and what is the percent invested in Microsoft? Give a bar chart showing the percent invested in T-bills, Boeing and Microsoft.
     -  Compute $E(R_{p})$, var$(R_{p})$ and SD$(R_{p})$ for this portfolio.
     -  Compute Sharpe's slope for this portfolio.
-    -  Indicate the location of the tangency portfolio on the graph you created previoulsy in question 1.
+    -  Indicate the location of the tangency portfolio on the graph you created previously in question 1.
 :::
 
 ::: {#exr-real-world-portfolios-revisited .exercise name="Real world portfolios revisited"}
