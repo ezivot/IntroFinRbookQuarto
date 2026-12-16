@@ -267,8 +267,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#precision" id="toc-precision" class="nav-link" data-scroll-target="#precision"><span class="header-section-number">16.4.2</span> Precision</a></li>
   <li><a href="#sampling-distribution-and-confidence-intervals." id="toc-sampling-distribution-and-confidence-intervals." class="nav-link" data-scroll-target="#sampling-distribution-and-confidence-intervals."><span class="header-section-number">16.4.3</span> Sampling distribution and confidence intervals.</a></li>
   </ul></li>
-  <li><a href="#further-reading-single-index-model" id="toc-further-reading-single-index-model" class="nav-link" data-scroll-target="#further-reading-single-index-model"><span class="header-section-number">16.5</span> Further Reading: Single Index Model</a></li>
-  <li><a href="#exercicses" id="toc-exercicses" class="nav-link" data-scroll-target="#exercicses"><span class="header-section-number">16.6</span> Exercicses</a></li>
+  <li><a href="#portfolio-theory-and-the-single-index-model" id="toc-portfolio-theory-and-the-single-index-model" class="nav-link" data-scroll-target="#portfolio-theory-and-the-single-index-model"><span class="header-section-number">16.5</span> Portfolio theory and the single index model</a></li>
+  <li><a href="#further-reading-single-index-model" id="toc-further-reading-single-index-model" class="nav-link" data-scroll-target="#further-reading-single-index-model"><span class="header-section-number">16.6</span> Further Reading: Single Index Model</a></li>
+  <li><a href="#exercicses" id="toc-exercicses" class="nav-link" data-scroll-target="#exercicses"><span class="header-section-number">16.7</span> Exercicses</a></li>
   </ul>
 </nav>
     </div>
@@ -292,7 +293,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header>
 
-<p>Updated: September 19, 2026</p>
+<p>Updated: December 15, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
 <section id="introduction" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">16.1</span> Introduction</h2>
@@ -334,22 +335,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details open="">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>baPrices <span class="ot">=</span> <span class="fu">to.monthly</span>(baDailyPrices, <span class="at">OHLC=</span><span class="cn">FALSE</span>) </span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>jwnPrices <span class="ot">=</span> <span class="fu">to.monthly</span>(jwnDailyPrices, <span class="at">OHLC=</span><span class="cn">FALSE</span>) </span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>msftPrices <span class="ot">=</span> <span class="fu">to.monthly</span>(msftDailyPrices, <span class="at">OHLC=</span><span class="cn">FALSE</span>) </span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sbuxPrices <span class="ot">=</span> <span class="fu">to.monthly</span>(sbuxDailyPrices, <span class="at">OHLC=</span><span class="cn">FALSE</span>) </span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sp500Prices <span class="ot">=</span> <span class="fu">to.monthly</span>(sp500DailyPrices, <span class="at">OHLC=</span><span class="cn">FALSE</span>) </span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>siPrices <span class="ot">=</span> <span class="fu">merge</span>(baPrices, jwnPrices, msftPrices, </span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                 sbuxPrices, sp500Prices)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>siPrices <span class="ot">=</span> <span class="fu">to.monthly</span>(<span class="fu">merge</span>(baDailyPrices, jwnDailyPrices, msftDailyPrices, </span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                 sbuxDailyPrices, sp500DailyPrices), <span class="at">OHLC=</span><span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <p>The data sample is from January, 1998 through May, 2012 and returns are simple returns:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>smpl <span class="ot">=</span> <span class="st">"1998-01::2012-05"</span> </span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>siPrices <span class="ot">=</span> siPrices[smpl] </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>siRetS <span class="ot">=</span> <span class="fu">na.omit</span>(<span class="fu">Return.calculate</span>(siPrices, <span class="at">method=</span><span class="st">"simple"</span>)) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>siPrices <span class="ot">=</span> siPrices[<span class="st">"1998-01::2012-05"</span>] </span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>siRetS <span class="ot">=</span> <span class="fu">na.omit</span>(<span class="fu">Return.calculate</span>(siPrices, <span class="at">method=</span><span class="st">"simple"</span>)) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 </section>
@@ -451,65 +446,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The SI model representation <a href="14-singleIndexModel-new.html#eq-SI-SIreturn">Equation&nbsp;<span>15.1</span></a> shows that returns are a linear function of the market return and an asset specific error term <span class="math display">\[
 R_{it}=\beta_{i,0}+\beta_{i,M}R_{Mt}+\varepsilon_{it},
 \]</span> here <span class="math inline">\(\beta_{i,0}\)</span> is the intercept and <span class="math inline">\(\beta_{i,M}\)</span> is the slope. <em>Least squares regression</em> is a method for estimating <span class="math inline">\(\beta_{i,0}\)</span> and <span class="math inline">\(\beta_{i,M}\)</span> by finding the “best fitting” line to the scatterplot of returns where <span class="math inline">\(R_{it}\)</span> is on the vertical axis and <span class="math inline">\(R_{Mt}\)</span> is on the horizontal axis.</p>
-<p>To see how the method of least squares determines the “best fitting” line, consider the scatterplot of the sample returns on Boeing and the S&amp;P 500 index illustrated in Figure xxx. In the figure, the black line is a fitted line with initial guess <span class="math inline">\(\hat{\beta}_{BA,0}=0\)</span> and <span class="math inline">\(\hat{\beta}_{BA,M}=0.5.\)</span> The differences between the observed returns (blue dots) and the values on the fitted line are the estimated errors <span class="math inline">\(\hat{\varepsilon}_{BA,t}=r_{BA,t}-\hat{\beta}_{BA,0}-\hat{\beta}_{BA,M}r_{Mt}=r_{BA,t}-0-0.5\times R_{Mt}.\)</span> Some estimated errors are big and some are small. The overall fit of the line can be measured using a statistic based on all <span class="math inline">\(t=1,\ldots,T\)</span> of the estimated errors. A natural choice is the sum of the errors <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}\)</span>. However, this choice can be misleading due to the canceling out of large positive and negative errors. To avoid this problem, it is better to measure the overall fit using <span class="math inline">\(\sum_{t=1}^{T}\hat{|\varepsilon}_{t}|\)</span> or <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}^{2}.\)</span> Then the best fitting line can be determined by finding the intercept and slope values that minimize <span class="math inline">\(\sum_{t=1}^{T}\hat{|\varepsilon}_{t}|\)</span> or <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}^{2}.\)</span></p>
+<p>To see how the method of least squares determines the “best fitting” line, consider the scatterplot of the sample returns on Boeing and the S&amp;P 500 index illustrated in Figure xxx. In the figure, the black line is a fitted line with initial guess <span class="math inline">\(\hat{\beta}_{BA,0}=0\)</span> and <span class="math inline">\(\hat{\beta}_{BA,M}=0.5.\)</span> The differences between the observed returns (blue dots) and the values on the fitted line are the estimated errors</p>
+<p><span class="math display">\[
+\hat{\varepsilon}_{BA,t}=r_{BA,t}-\hat{\beta}_{BA,0}-\hat{\beta}_{BA,M}r_{Mt}=r_{BA,t}-0-0.5\times R_{Mt}.
+\]</span> Some estimated errors are big and some are small. The overall fit of the line can be measured using a statistic based on all <span class="math inline">\(t=1,\ldots,T\)</span> of the estimated errors. A natural choice is the sum of the errors <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}\)</span>. However, this choice can be misleading due to the canceling out of large positive and negative errors. To avoid this problem, it is better to measure the overall fit using <span class="math inline">\(\sum_{t=1}^{T}\hat{|\varepsilon}_{t}|\)</span> or <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}^{2}.\)</span> Then the best fitting line can be determined by finding the intercept and slope values that minimize <span class="math inline">\(\sum_{t=1}^{T}\hat{|\varepsilon}_{t}|\)</span> or <span class="math inline">\(\sum_{t=1}^{T}\hat{\varepsilon}_{t}^{2}.\)</span></p>
 <p>The method of least squares regression defines the “best fitting” line by finding the intercept and slope values that minimize the sum of squared errors <span id="eq-SI-SSE"><span class="math display">\[
 \mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})=\sum_{t=1}^{T}\hat{\varepsilon}_{it}^{2}=\sum_{t=1}^{T}\left(r_{it}-\hat{\beta}_{i,0}-\hat{\beta}_{i,M}r_{Mt}\right)^{2}.
-\tag{16.6}\]</span></span> Because <span class="math inline">\(\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})\)</span> is a continuous and differential function of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span>, the minimizing values of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> can be determined using simple calculus. The first order conditions for a minimum are: <span id="eq-SI-normalEqn1"><span class="math display">\[
+\tag{16.6}\]</span></span> Because <span class="math inline">\(\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})\)</span> is a continuous and differential function of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span>, the minimizing values of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> can be determined using simple calculus. The first order conditions for a minimum are: <span class="math display">\[
 0 =\frac{\partial\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})}{\partial\hat{\beta}_{i,0}}=-2\sum_{t=1}^{T}(r_{it}-\hat{\beta}_{i,0}-\hat{\beta}_{i,M}r_{Mt})=-2\sum_{t=1}^{T}\hat{\varepsilon}_{it},
-\tag{16.7}\]</span></span> <span id="eq-SI-normalEqn2"><span class="math display">\[
+\]</span></p>
+<p><span class="math display">\[
 0 =\frac{\partial\mathrm{SSE}(\hat{\beta}_{i,0},\hat{\beta}_{i,M})}{\partial\hat{\beta}_{i,M}}=-2\sum_{t=1}^{T}(r_{it}-\hat{\beta}_{i,0}-\hat{\beta}_{i,M}r_{Mt})r_{Mt}=-2\sum_{t=1}^{T}\hat{\varepsilon}_{it}r_{Mt}.
-\tag{16.8}\]</span></span> These are two linear equations in two unknowns which can be re-expressed as <span class="math display">\[\begin{eqnarray*}
-\hat{\beta}_{i,0}T+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt} &amp; = &amp; \sum_{t=1}^{T}r_{it},\\
-\hat{\beta}_{i,0}\sum_{t=1}^{T}r_{Mt}+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt}^{2} &amp; = &amp; \sum_{t=1}^{T}r_{it}r_{Mt}.
-\end{eqnarray*}\]</span> Using matrix algebra, we can write these equations as: <span id="eq-SI-matrixSystem"><span class="math display">\[
-\left(\begin{array}{cc}
-T &amp; \sum_{t=1}^{T}r_{Mt}\\
-\sum_{t=1}^{T}r_{Mt} &amp; \sum_{t=1}^{T}r_{Mt}^{2}
-\end{array}\right)\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right)=\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right),
-\tag{16.9}\]</span></span> which is of the form <span class="math inline">\(\mathbf{Ax}=\mathbf{b}\)</span> with <span class="math display">\[
-\mathbf{A}=\left(\begin{array}{cc}
-T &amp; \sum_{t=1}^{T}r_{Mt}\\
-\sum_{t=1}^{T}r_{Mt} &amp; \sum_{t=1}^{T}r_{Mt}^{2}
-\end{array}\right),\,\mathbf{x}=\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right),\,\mathbf{b}=\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right).
-\]</span> Hence, we can determine <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> by solving <span class="math inline">\(\mathbf{x}=\mathbf{A}^{-1}\mathbf{b}.\)</span> Now,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math display">\[\begin{eqnarray*}
-\mathbf{A}^{-1} &amp; = &amp; \frac{1}{\mathrm{det}(\mathbf{A})}\left(\begin{array}{cc}
-\sum_{t=1}^{T}r_{Mt}^{2} &amp; -\sum_{t=1}^{T}r_{Mt}\\
--\sum_{t=1}^{T}r_{Mt} &amp; T
-\end{array}\right),\\
-\mathrm{det}(\mathbf{A}) &amp; = &amp; T\sum_{t=1}^{T}r_{Mt}^{2}-\left(\sum_{t=1}^{T}r_{Mt}\right)^{2}=T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2},\\
-\hat{\mu}_{M} &amp; = &amp; \frac{1}{T}\sum_{t=1}^{T}r_{Mt}.
-\end{eqnarray*}\]</span> Consequently, <span id="eq-SI-ls-solution"><span class="math display">\[
-\left(\begin{array}{c}
-\hat{\beta}_{i,0}\\
-\hat{\beta}_{i,M}
-\end{array}\right)=\frac{1}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}}\left(\begin{array}{cc}
-\sum_{t=1}^{T}r_{Mt}^{2} &amp; -\sum_{t=1}^{T}r_{Mt}\\
--\sum_{t=1}^{T}r_{Mt} &amp; T
-\end{array}\right)\left(\begin{array}{c}
-\sum_{t=1}^{T}r_{it}\\
-\sum_{t=1}^{T}r_{it}r_{Mt}
-\end{array}\right)
-\tag{16.10}\]</span></span> and so <span id="eq-SI-ls-alpha"><span class="math display">\[
-\hat{\beta}_{i,0} = \frac{\sum_{t=1}^{T}r_{Mt}^{2}\sum_{t=1}^{T}r_{it}-\sum_{t=1}^{T}r_{Mt}^{2}\sum_{t=1}^{T}r_{it}r_{Mt}}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}},
-\tag{16.11}\]</span></span> <span id="eq-SI-ls-beta"><span class="math display">\[
-\hat{\beta}_{i,M} = \frac{T\sum_{t=1}^{T}r_{it}r_{Mt}-\sum_{t=1}^{T}r_{Mt}\sum_{t=1}^{T}r_{it}}{T\sum_{t=1}^{T}\left(r_{Mt}-\hat{\mu}_{M}\right)^{2}}.
-\tag{16.12}\]</span></span> After a little bit of algebra (see end-of-chapter exercises) it can be shown that <span class="math display">\[\begin{eqnarray*}
-\hat{\beta}_{i,0} &amp; = &amp; \hat{\mu}_{i}-\hat{\beta}_{i}\hat{\mu}_{M},\\
-\hat{\beta}_{i,M} &amp; = &amp; \frac{\hat{\sigma}_{iM}}{\hat{\sigma}_{M}^{2}},
-\end{eqnarray*}\]</span> which are plug-in estimates for <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> determined earlier. Hence, the least squares estimates of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are identical to the plug-in estimates.</p>
-<p>The solution for the least squares estimates in <a href="#eq-SI-ls-solution">Equation&nbsp;<span>16.10</span></a> has an elegant representation using matrix algebra. To see this, define the <span class="math inline">\(T\times1\)</span> vectors <span class="math inline">\(\mathbf{r}_{i}=(r_{i1},\ldots,r_{iT})^{\prime}\)</span>, <span class="math inline">\(\mathbf{r}_{M}=(r_{M1},\ldots,r_{MT})^{\prime}\)</span> and <span class="math inline">\(\mathbf{1}=(1,\ldots,1)^{\prime}\)</span>. Then we can re-write <a href="#eq-SI-matrixSystem">Equation&nbsp;<span>16.9</span></a> as <span class="math display">\[
+\]</span> These are two linear equations in two unknowns which can be re-expressed as <span id="eq-SI-normalEqn1"><span class="math display">\[
+\hat{\beta}_{i,0}T+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt} = \sum_{t=1}^{T}r_{it},
+\tag{16.7}\]</span></span></p>
+<p><span id="eq-SI-normalEqn2"><span class="math display">\[
+\hat{\beta}_{i,0}\sum_{t=1}^{T}r_{Mt}+\hat{\beta}_{i,M}\sum_{t=1}^{T}r_{Mt}^{2} = \sum_{t=1}^{T}r_{it}r_{Mt}.
+\tag{16.8}\]</span></span></p>
+<p>Using <a href="#eq-SI-normalEqn1">Equation&nbsp;<span>16.7</span></a> you can solve for <span class="math inline">\(\hat{\beta}_{i,0}\)</span></p>
+<p><span class="math display">\[
+\hat{\beta}_{i,0} = \frac{1}{T}\sum_{t=1}^{T}r_{it}-\hat{\beta}_{i,M}\frac{1}{T}\sum_{t=1}^{T}r_{Mt} = \hat{\mu}_i-\hat{\beta}_{i,M}\hat{\mu}_M.
+\]</span> which is identical to <a href="#eq-SI-pluginAlpha">Equation&nbsp;<span>16.1</span></a>.</p>
+<p>Plugging in <a href="#eq-SI-normalEqn1">Equation&nbsp;<span>16.7</span></a> for <span class="math inline">\(\hat{\beta}_{i,0}\)</span> in <a href="#eq-SI-normalEqn2">Equation&nbsp;<span>16.8</span></a> then gives</p>
+<p><span class="math display">\[
+\hat{\beta}_{i,M}\left(\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M \sum_{t=1}^T r_{Mt} \right) = \sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i\sum_{t=1}^{T}r_{Mt}
+\]</span> Solving for <span class="math inline">\(\hat{\beta}_{i,M}\)</span> gives <span class="math display">\[
+\begin{aligned}
+\hat{\beta}_{i,M} &amp;= \frac{\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i\sum_{t=1}^{T}r_{Mt}}{\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M \sum_{t=1}^T r_{Mt}} =
+\frac{T^{-1}\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i T^{-1} \sum_{t=1}^{T}r_{Mt}}{T^{-1}\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M T^{-1}\sum_{t=1}^T r_{Mt}} \\
+&amp;= \frac{T^{-1}\sum_{t=1}^{T}r_{it}r_{Mt}- \hat{\mu}_i \hat{\mu}_M}{T^{-1}\sum_{t=1}^{T}r_{Mt}^{2} - \hat{\mu}_M^2}\\
+&amp;= \frac{\hat{\sigma}_{iM}}{\hat{\sigma}_M^2}
+\end{aligned}
+\]</span> which is equivalent to <a href="#eq-SI-pluginBeta">Equation&nbsp;<span>16.2</span></a>. Hence, the least squares estimates of <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are identical to the plug-in estimates.</p>
+<p>The solution for the least squares estimates in <a href="#eq-SI-normalEqn1">Equation&nbsp;<span>16.7</span></a> and <a href="#eq-SI-normalEqn2">Equation&nbsp;<span>16.8</span></a> has an elegant representation using matrix algebra. To see this, define the <span class="math inline">\(T\times1\)</span> vectors <span class="math inline">\(\mathbf{r}_{i}=(r_{i1},\ldots,r_{iT})^{\prime}\)</span>, <span class="math inline">\(\mathbf{r}_{M}=(r_{M1},\ldots,r_{MT})^{\prime}\)</span> and <span class="math inline">\(\mathbf{1}=(1,\ldots,1)^{\prime}\)</span>. Then we can write <a href="#eq-SI-normalEqn1">Equation&nbsp;<span>16.7</span></a> and <a href="#eq-SI-normalEqn2">Equation&nbsp;<span>16.8</span></a> in matrix form as</p>
+<p><span class="math display">\[
 \left(\begin{array}{cc}
 \mathbf{1}^{\prime}\mathbf{1} &amp; \mathbf{1}^{\prime}\mathbf{r}_{M}\\
 \mathbf{1}^{\prime}\mathbf{r}_{M} &amp; \mathbf{r}_{M}^{\prime}\mathbf{r}_{M}
@@ -522,10 +492,40 @@ T &amp; \sum_{t=1}^{T}r_{Mt}\\
 \end{array}\right)
 \]</span> or <span id="eq-SI-normalEquationsMatrix"><span class="math display">\[
 \mathbf{X}^{\prime}\mathbf{X}\hat{\boldsymbol{\beta}}_{i}=\mathbf{X}^{\prime}\mathbf{r}_{i}
-\tag{16.13}\]</span></span> where <span class="math inline">\(\mathbf{X}=(\begin{array}{cc} \mathbf{1} &amp; \mathbf{r}_{M})\end{array}\)</span>is a <span class="math inline">\(T\times2\)</span> matrix and <span class="math inline">\(\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}\)</span>. Provided <span class="math inline">\(\mathbf{X}^{\prime}\mathbf{X}\)</span> is invertible, solving <a href="#eq-SI-normalEquationsMatrix">Equation&nbsp;<span>16.13</span></a> for <span class="math inline">\(\hat{\boldsymbol{\beta}}_{i}\)</span> gives the least squares estimates in matrix form: <span id="eq-SI-ls-solution-matrix"><span class="math display">\[
+\tag{16.9}\]</span></span> where <span class="math inline">\(\mathbf{X}=[\mathbf{1} ~:~ \mathbf{r}_{M}]\)</span> is a <span class="math inline">\(T\times2\)</span> matrix and <span class="math inline">\(\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}\)</span> is a <span class="math inline">\(2\times 1\)</span> vector. Provided <span class="math inline">\(\mathbf{X}^{\prime}\mathbf{X}\)</span> is invertible, solving <a href="#eq-SI-normalEquationsMatrix">Equation&nbsp;<span>16.9</span></a> for <span class="math inline">\(\hat{\boldsymbol{\beta}}_{i}\)</span> gives the least squares estimates in matrix form: <span id="eq-SI-ls-solution-matrix"><span class="math display">\[
 \hat{\boldsymbol{\beta}}_{i}=\left(\mathbf{X}^{\prime}\mathbf{X}\right)^{-1}\mathbf{X}^{\prime}\mathbf{r}_{i}.
-\tag{16.14}\]</span></span> The matrix form solution <a href="#eq-SI-ls-solution-matrix">Equation&nbsp;<span>16.14</span></a> is especially convenient for computation in R.</p>
+\tag{16.10}\]</span></span> The matrix form solution <a href="#eq-SI-ls-solution-matrix">Equation&nbsp;<span>16.10</span></a> is especially convenient for computation in R.</p>
 <p>The least squares estimates of <span class="math inline">\(\varepsilon_{t}\)</span>, <span class="math inline">\(\sigma_{\varepsilon,i}^{2}\)</span> and <span class="math inline">\(R^{2}\)</span> are the same as the plug-in estimators <a href="#eq-SI-pluginError">Equation&nbsp;<span>16.3</span></a>, <a href="#eq-SI-pluginErrorVariance">Equation&nbsp;<span>16.4</span></a> and <a href="#eq-SI-pluginR2">Equation&nbsp;<span>16.5</span></a>, respectively. In the context of least squares estimation, the estimate <span class="math inline">\(\hat{\sigma}_{\varepsilon,i}=\sqrt{\hat{\sigma}_{\varepsilon,i}^{2}}\)</span> is called the <em>standard error of the regression</em> and measures the typical magnitude of <span class="math inline">\(\hat{\varepsilon}_{t}\)</span> (difference between observed return and fitted regression line).</p>
+<p>::: {#exm-computing-least-squares-estimators-matrix .example name=“Computing least squares estimators for SI model parameters”}</p>
+<p>In R, the matrix algebra solution <a href="#eq-SI-ls-solution-matrix">Equation&nbsp;<span>16.10</span></a> can be used to compute the least squares estimates for Boeing as follows<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>:</p>
+<div class="cell">
+<details open="">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Xmat <span class="ot">=</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">coredata</span>(siRetS[, <span class="st">"SP500"</span>]))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>R_BA <span class="ot">=</span> <span class="fu">coredata</span>(siRetS[, <span class="st">"BA"</span>])</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>bhat_BA <span class="ot">=</span> <span class="fu">solve</span>(<span class="fu">t</span>(Xmat) <span class="sc">%*%</span> Xmat) <span class="sc">%*%</span> <span class="fu">t</span>(Xmat) <span class="sc">%*%</span> R_BA</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(bhat_BA) <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"beta0"</span>, <span class="st">"betaM"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>bhat_BA</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            BA</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; beta0 0.00516</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; betaM 0.97769</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define <span class="math inline">\(\mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]\)</span> as the <span class="math inline">\(T \times 4\)</span> matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by: <span class="math display">\[
+\hat{\mathbf{B}} = (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}.
+\]</span> where <span class="math inline">\(\hat{\mathbf{B}} = [\hat{\boldsymbol{\beta}}_{BA}, \hat{\boldsymbol{\beta}}_{JWN}, \hat{\boldsymbol{\beta}}_{MSFT}, \hat{\boldsymbol{\beta}}_{SBUX}]\)</span> is a <span class="math inline">\(2 \times 4\)</span> matrix containing the intercept and market beta for each asset. In R, the computation of <span class="math inline">\(\hat{\mathbf{B}}\)</span> is done as follows:</p>
+<div class="cell">
+<details open="">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Rmat <span class="ot">=</span> <span class="fu">coredata</span>(siRetS[, assetNames])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Bhat <span class="ot">=</span> <span class="fu">solve</span>(<span class="fu">t</span>(Xmat) <span class="sc">%*%</span> Xmat) <span class="sc">%*%</span> <span class="fu">t</span>(Xmat) <span class="sc">%*%</span> Rmat</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(Bhat) <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"beta0"</span>, <span class="st">"betaM"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>Bhat</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            BA    JWN    MSFT   SBUX</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; beta0 0.00516 0.0123 0.00544 0.0179</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; betaM 0.97769 1.4846 1.30348 1.0568</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
 </section>
 <section id="simple-linear-regression-in-r" class="level3" data-number="16.3.3">
 <h3 data-number="16.3.3" class="anchored" data-anchor-id="simple-linear-regression-in-r"><span class="header-section-number">16.3.3</span> Simple linear regression in R</h3>
@@ -550,32 +550,36 @@ T &amp; \sum_{t=1}^{T}r_{Mt}\\
 E[\hat{\beta}_{i,0}] &amp; = &amp; \beta_{i,0},\\
 E[\hat{\beta}_{i,M}] &amp; = &amp; \beta_{i,M},\\
 E[\hat{\sigma}_{\varepsilon,i}^{2}] &amp; = &amp; \sigma_{\varepsilon,i}^{2}.
-\end{eqnarray*}\]</span> To shows that <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are unbiased, it is useful to consider the SI model for asset <span class="math inline">\(i\)</span> in matrix form for <span class="math inline">\(t=1,\ldots,T\)</span>: <span class="math display">\[
+\end{eqnarray*}\]</span> To show that <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are unbiased, it is useful to consider the SI model for asset <span class="math inline">\(i\)</span> in matrix form for <span class="math inline">\(t=1,\ldots,T\)</span>: <span class="math display">\[
 \mathbf{R}_{i}=\beta_{i,0}\mathbf{1}+\beta_{i,M}\mathbf{R}_{M}+\varepsilon_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i},
-\]</span> where <span class="math inline">\(\mathbf{R}_{i}=(R_{i1},\ldots,R_{iT})^{\prime},\)</span> <span class="math inline">\(\mathbf{R}_{M}=(R_{M1},\ldots,R_{MT})^{\prime}\)</span>, <span class="math inline">\(\varepsilon_{i}=(\varepsilon_{i1},\ldots,\varepsilon_{iT})^{\prime}\)</span>, <span class="math inline">\(\mathbf{1}=(1,\ldots,1)^{\prime}\)</span>, <span class="math inline">\(\mathbf{X}=(\begin{array}{cc} \mathbf{1} &amp; \mathbf{R}_{M})\end{array},\)</span> and <span class="math inline">\(\boldsymbol{\beta}_{i}=(\beta_{i,0},\beta_{i,M})^{\prime}.\)</span> The estimator for <span class="math inline">\(\boldsymbol{\beta}_{i}\)</span> is <span class="math display">\[\begin{eqnarray*}
+\]</span> where <span class="math inline">\(\mathbf{R}_{i}=(R_{i1},\ldots,R_{iT})^{\prime}\)</span>, <span class="math inline">\(\mathbf{R}_{M}=(R_{M1},\ldots,R_{MT})^{\prime}\)</span>, <span class="math inline">\(\varepsilon_{i}=(\varepsilon_{i1},\ldots,\varepsilon_{iT})^{\prime}\)</span>, <span class="math inline">\(\mathbf{1}=(1,\ldots,1)^{\prime}\)</span>, <span class="math inline">\(\mathbf{X}=[\mathbf{1} ~:~ \mathbf{R}_{M}]\)</span>, and <span class="math inline">\(\boldsymbol{\beta}_{i}=(\beta_{i,0},\beta_{i,M})^{\prime}\)</span>. The estimator for <span class="math inline">\(\boldsymbol{\beta}_{i}\)</span> is <span class="math display">\[\begin{eqnarray*}
 \hat{\boldsymbol{\beta}}_{i} &amp; = &amp; (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}_{i}.
-\end{eqnarray*}\]</span> Pluging in <span class="math inline">\(\mathbf{R}_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}\)</span> gives <span class="math display">\[\begin{eqnarray*}
-\hat{\boldsymbol{\beta}}_{i} &amp; = &amp; (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\gamma_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\gamma_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
+\end{eqnarray*}\]</span> Pluging in <span class="math inline">\(\mathbf{R}_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}\)</span> gives</p>
+<p><span class="math display">\[\begin{eqnarray*}
+\hat{\boldsymbol{\beta}}_{i} &amp; = &amp; (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\boldsymbol{\beta}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
 &amp; = &amp; \boldsymbol{\beta}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}.
-\end{eqnarray*}\]</span> Then <span class="math display">\[\begin{eqnarray*}
+\end{eqnarray*}\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[\begin{eqnarray*}
 E[\hat{\boldsymbol{\beta}}_{i}] &amp; = &amp; \boldsymbol{\beta}_{i}+E\left[(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\right]\\
 &amp; = &amp; \boldsymbol{\beta}_{i}+E\left[(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\right]E[\varepsilon_{i}]\,(\mathrm{because}\,\varepsilon_{it}\,\mathrm{is}\,\mathrm{independent}\,\mathrm{of}\,R_{Mt})\\
 &amp; = &amp; \boldsymbol{\beta}_{i}\,(\mathrm{because}\,E[\varepsilon_{i}]=\mathbf{0}).
-\end{eqnarray*}\]</span> The derivation of <span class="math inline">\(E[\hat{\sigma}_{\varepsilon,i}^{2}]=\sigma_{\varepsilon,i}^{2}\)</span> is beyond the scope of this book and can be found in graduate econometrics textbooks such as Hayashi (1980).</p>
+\end{eqnarray*}\]</span></p>
+<p>The derivation of <span class="math inline">\(E[\hat{\sigma}_{\varepsilon,i}^{2}]=\sigma_{\varepsilon,i}^{2}\)</span> is beyond the scope of this book and can be found in graduate econometrics textbooks such as Hayashi (1980).</p>
 </section>
 <section id="precision" class="level3" data-number="16.4.2">
 <h3 data-number="16.4.2" class="anchored" data-anchor-id="precision"><span class="header-section-number">16.4.2</span> Precision</h3>
 <p> Under the assumptions of the SI model, analytic formulas for estimates of the standard errors for <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are given by: <span id="eq-SI-se-alphahat"><span class="math display">\[
 \widehat{\mathrm{se}}(\hat{\beta}_{i,0})  \approx\frac{\hat{\sigma}_{\varepsilon,i}}{\sqrt{T\cdot\hat{\sigma}_{M}^{2}}}\cdot\sqrt{\frac{1}{T}\sum_{t=1}^{T}r_{Mt}^{2}},
-\tag{16.15}\]</span></span> <span id="eq-SI-se-betahat"><span class="math display">\[
+\tag{16.11}\]</span></span> <span id="eq-SI-se-betahat"><span class="math display">\[
 \widehat{\mathrm{se}}(\hat{\beta}_{i,M})  \approx\frac{\hat{\sigma}_{\varepsilon,i}}{\sqrt{T\cdot\hat{\sigma}_{M}^{2}}},
-\tag{16.16}\]</span></span> where “<span class="math inline">\(\approx\)</span>” denotes an approximation based on the CLT that gets more accurate the larger the sample size.</p>
+\tag{16.12}\]</span></span> where “<span class="math inline">\(\approx\)</span>” denotes an approximation based on the CLT that gets more accurate the larger the sample size.</p>
 <p><strong>Remarks</strong>:</p>
 <ul>
 <li><span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,0})\)</span> and <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,M})\)</span> are smaller the smaller is <span class="math inline">\(\hat{\sigma}_{\varepsilon,i}\)</span>. That is, the closer are returns to the fitted regression line the smaller are the estimation errors in <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span>.</li>
 <li><span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,M})\)</span> is smaller the larger is <span class="math inline">\(\hat{\sigma}_{M}^{2}\)</span>. That is, the greater the variability in the market return <span class="math inline">\(R_{Mt}\)</span> the smaller is the estimation error in the estimated slope coefficient <span class="math inline">\(\hat{\beta}_{i,M}\)</span>. This is illustrated in Figure xxx. The left panel shows a data sample from the SI model with a small value of <span class="math inline">\(\hat{\sigma}_{M}^{2}\)</span> and the right panel shows a sample with a large value of <span class="math inline">\(\hat{\sigma}_{M}^{2}\)</span>. The right panel shows that the high variability in <span class="math inline">\(R_{Mt}\)</span> makes it easier to identify the slope of the line.</li>
 <li>Both <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,0})\)</span> and <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,M})\)</span> go to zero as the sample size, <span class="math inline">\(T\)</span>, gets large. Since <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are unbiased estimators, this implies that they are also consistent estimators. That is, they converge to the true values <span class="math inline">\(\beta_{i,0}\)</span> and <span class="math inline">\(\beta_{i,M}\)</span>, respectively, as <span class="math inline">\(T\rightarrow\infty\)</span>.</li>
-<li>In R, the standard error values <a href="#eq-SI-se-alphahat">Equation&nbsp;<span>16.15</span></a> and <a href="#eq-SI-se-betahat">Equation&nbsp;<span>16.16</span></a> are computed using the <code>summary()</code> function on an “<code>lm</code>” object.</li>
+<li>In R, the standard error values <a href="#eq-SI-se-alphahat">Equation&nbsp;<span>16.11</span></a> and <a href="#eq-SI-se-betahat">Equation&nbsp;<span>16.12</span></a> are computed using the <code>summary()</code> function on an “<code>lm</code>” object.</li>
 </ul>
 <p>There are no easy formulas for the estimated standard errors for <span class="math inline">\(\hat{\sigma}_{\varepsilon,i}^{2}\)</span>, <span class="math inline">\(\hat{\sigma}_{\varepsilon,i}\)</span> and <span class="math inline">\(\hat{R}^{2}\)</span>. Estimated standard errors for these estimators, however, can be easily computed using the bootstrap.</p>
 <div id="exm-computing-estimated-standard-errors-for-hat-beta-i-0-and-hat-beta-i-m-in-r" class="example theorem example">
@@ -588,15 +592,22 @@ E[\hat{\boldsymbol{\beta}}_{i}] &amp; = &amp; \boldsymbol{\beta}_{i}+E\left[(\ma
 <p> Using arguments based on the CLT, it can be shown that for large enough <span class="math inline">\(T\)</span> the estimators <span class="math inline">\(\hat{\beta}_{i,0}\)</span> and <span class="math inline">\(\hat{\beta}_{i,M}\)</span> are approximately normally distributed: <span class="math display">\[\begin{eqnarray*}
 \hat{\beta}_{i,0} &amp; \sim &amp; N(\beta_{i,0},\widehat{\mathrm{se}}(\hat{\beta}_{i,0})^{2}),\\
 \hat{\beta}_{i,M} &amp; \sim &amp; N(\beta_{i,M},\widehat{\mathrm{se}}(\hat{\beta}_{i,M})^{2}),
-\end{eqnarray*}\]</span> where <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,0})\)</span> and <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,M})\)</span> are given by <a href="#eq-SI-se-alphahat">Equation&nbsp;<span>16.15</span></a> and <a href="#eq-SI-se-betahat">Equation&nbsp;<span>16.16</span></a>, respectively.</p>
+\end{eqnarray*}\]</span> where <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,0})\)</span> and <span class="math inline">\(\widehat{\mathrm{se}}(\hat{\beta}_{i,M})\)</span> are given by <a href="#eq-SI-se-alphahat">Equation&nbsp;<span>16.11</span></a> and <a href="#eq-SI-se-betahat">Equation&nbsp;<span>16.12</span></a>, respectively.</p>
 </section>
 </section>
-<section id="further-reading-single-index-model" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="further-reading-single-index-model"><span class="header-section-number">16.5</span> Further Reading: Single Index Model</h2>
+<section id="portfolio-theory-and-the-single-index-model" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="portfolio-theory-and-the-single-index-model"><span class="header-section-number">16.5</span> Portfolio theory and the single index model</h2>
+<ul>
+<li><p>Give examples of portfolio optimization using the SI covariance matrix and compare with sample covariance matrix</p></li>
+<li><p>Emphasize the advantages of using the SI covariance matrix: always positive definite, reduces number of estimated components in matrix.</p></li>
+</ul>
+</section>
+<section id="further-reading-single-index-model" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="further-reading-single-index-model"><span class="header-section-number">16.6</span> Further Reading: Single Index Model</h2>
 <p>To be completed …</p>
 </section>
-<section id="exercicses" class="level2" data-number="16.6">
-<h2 data-number="16.6" class="anchored" data-anchor-id="exercicses"><span class="header-section-number">16.6</span> Exercicses</h2>
+<section id="exercicses" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="exercicses"><span class="header-section-number">16.7</span> Exercicses</h2>
 <p>To be completed …</p>
 <p>{Ruppert} Ruppert, D.A.. , Springer-Verlag.</p>
 
@@ -605,7 +616,7 @@ E[\hat{\boldsymbol{\beta}}_{i}] &amp; = &amp; \boldsymbol{\beta}_{i}+E\left[(\ma
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p>The matrix <span class="math inline">\(\mathbf{A}\)</span> is invertible provided <span class="math inline">\(\mathrm{det}(A)\neq0.\)</span> This requires the sample variance of <span class="math inline">\(R_{Mt}\)</span> to be non-zero. <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>I use the <code>coredata()</code> function from the <strong>xts</strong> package to extract the matrix data from the <code>xts</code> object <code>siRetS</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

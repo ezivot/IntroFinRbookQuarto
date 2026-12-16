@@ -326,7 +326,8 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: September 1, 2026 Copyright © Eric Zivot 2026</p>
+<p>Updated: December 15, 2026</p>
+<p>Copyright © Eric Zivot 2026</p>
 <p>In this chapter I give a review of probability concepts that are necessary for the probability modeling of asset returns and for the statistical analysis of financial data presented in this book. Much of this material is typically covered in an introductory probability and statistics course using calculus. In the course of the review, I will present many examples related to finance and risk management and some important risk concepts, such as value-at-risk, will be introduced. In the examples, I will also show how to use R for probability calculations and for working with probability distributions.</p>
 <p>The chapter is outlined as follows. In <a href="#sec-Random-Variables"><span>Section&nbsp;2.1</span></a> I review univariate random variables and properties of univariate probability distributions. I describe in detail important univariate distributions, such as the normal distribution, that are used throughout the book for modeling financial data. In <a href="#sec-Bivariate-Distributions"><span>Section&nbsp;2.2</span></a> I cover bivariate probability distributions for two random variables. I discuss and illustrate the important concepts of dependence and independence between two random variables, and focus on the covariance and correlations measures of linear dependence between two random variables. I cover properties of linear combinations of two random variables and illustrate these properties using an example to describe the return and risk properties of a portfolio of two assets. I briefly discuss multivariate distributions and probability calculations of linear combinations of many random variables in <a href="#sec-Multivariate-Distributions"><span>Section&nbsp;2.3</span></a>.</p>
 <p>The R packages I use in this chapter are <strong>mvtnorm</strong> and <strong>sn</strong>. Make sure these packages are downloaded and installed prior to replicating the R examples in this chapter.</p>
@@ -421,7 +422,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>This distribution is presented in <a href="#fig-ProbRevMsftDiscreteDistn">Figure&nbsp;<span>2.1</span></a>. The shape of the distribution is revealing. The center and most likely value is at <span class="math inline">\(0.1\)</span> and the distribution is symmetric about this value (has the same shape to the left and to the right). Most of the probability is concentrated between <span class="math inline">\(0\)</span> and <span class="math inline">\(0.2\)</span> and there is very little probability associated with very large or small returns. <span class="math inline">\(\blacksquare\)</span></p>
+<p>I present this distribution in <a href="#fig-ProbRevMsftDiscreteDistn">Figure&nbsp;<span>2.1</span></a>. The shape of the distribution is revealing. The center and most likely value is at <span class="math inline">\(0.1\)</span> and the distribution is symmetric about this value (has the same shape to the left and to the right). Most of the probability is concentrated between <span class="math inline">\(0\)</span> and <span class="math inline">\(0.2\)</span> and there is very little probability associated with very large or small returns. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <section id="the-bernoulli-distribution" class="level4" data-number="2.1.1.1">
 <h4 data-number="2.1.1.1" class="anchored" data-anchor-id="the-bernoulli-distribution"><span class="header-section-number">2.1.1.1</span> The Bernoulli distribution</h4>
@@ -490,7 +491,7 @@ f(x)=\left\{ \begin{array}{c}
 </section>
 <section id="the-standard-normal-distribution" class="level4" data-number="2.1.2.2">
 <h4 data-number="2.1.2.2" class="anchored" data-anchor-id="the-standard-normal-distribution"><span class="header-section-number">2.1.2.2</span> The standard normal distribution</h4>
-<p> The normal or Gaussian distribution is perhaps the most famous and most useful continuous distribution in all of statistics. The shape of the normal distribution is the familiar “bell curve”. As you shall see, it can be used to describe the probabilistic behavior of stock returns although other distributions may be more appropriate.</p>
+<p> The normal or Gaussian distribution is perhaps the most famous and most useful continuous distribution in all of statistics. The shape of the normal distribution is the familiar “bell curve”. As you will see, it can be used to describe the probabilistic behavior of stock returns although other distributions may be more appropriate.</p>
 <p>If a random variable <span class="math inline">\(X\)</span> follows a <em>standard normal distribution</em> then you often write <span class="math inline">\(X\sim N(0,1)\)</span> as short-hand notation. This distribution is centered at zero and has inflection points at <span class="math inline">\(\pm1\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> The pdf of a standard normal random variable is given by: <span id="eq-std-normal-density"><span class="math display">\[
 f(x)=\frac{1}{\sqrt{2\pi}}\cdot e^{-\frac{1}{2}x^{2}},~-\infty\leq x\leq\infty.
 \tag{2.2}\]</span></span> It can be shown via the change of variables formula in calculus that the area under the standard normal curve is one: <span class="math display">\[
@@ -509,9 +510,9 @@ f(x)=\frac{1}{\sqrt{2\pi}}\cdot e^{-\frac{1}{2}x^{2}},~-\infty\leq x\leq\infty.
 <p>The normal distribution has the annoying feature that the area under the normal curve cannot be evaluated analytically. That is: <span class="math display">\[
 \Pr(a\leq X\leq b)=\int_{a}^{b}\frac{1}{\sqrt{2\pi}}\cdot e^{-\frac{1}{2}x^{2}}~dx,
 \]</span> does not have a closed form solution. The above integral must be computed by numerical approximation. Areas under the normal curve, in one form or another, are given in tables in almost every introductory statistics book and standard statistical software can be used to find these areas. Some useful approximate results are: <span class="math display">\[\begin{align*}
-\Pr(-1 &amp; \leq X\leq1)\approx0.67,\\
+\Pr(-1 &amp; \leq X\leq1)\approx0.68,\\
 \Pr(-2 &amp; \leq X\leq2)\approx0.95,\\
-\Pr(-3 &amp; \leq X\leq3)\approx0.99.
+\Pr(-3 &amp; \leq X\leq3)\approx0.997.
 \end{align*}\]</span></p>
 </section>
 </section>
@@ -546,7 +547,7 @@ x&lt;-0.3\\
 0\leq x&lt;0.1\\
 0.1\leq x&lt;0.2\\
 0.2\leq x&lt;0.5\\
-x&gt;0.5
+x \geq 0.5
 \end{array}
 \]</span> and is illustrated in <a href="#fig-figProbReviewDiscreteCDF">Figure&nbsp;<span>2.4</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -562,7 +563,7 @@ x&gt;0.5
 </div>
 <div id="exm-example207" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.7 (CDF for a uniform random variable) </strong></span>The cdf for the uniform distribution over <span class="math inline">\([a,b]\)</span> can be determined analytically: <span class="math display">\[\begin{align*}
-F_{X}(x) &amp; =\Pr(X&lt;x)=\int_{-\infty}^{x}f(t)~dt\\
+F_{X}(x) &amp; =\Pr(X\leq x)=\int_{-\infty}^{x}f(t)~dt\\
 &amp; =\frac{1}{b-a}\int_{a}^{x}~dt=\frac{1}{b-a}[t]_{a}^{x}=\frac{x-a}{b-a}.
 \end{align*}\]</span> You can determine the pdf of <span class="math inline">\(X\)</span> directly from the cdf via, <span class="math display">\[
 f(x)=F_{X}^{\prime}(x)=\frac{d}{dx}F_{X}(x)=\frac{1}{b-a}.
@@ -602,7 +603,7 @@ q_{\alpha}=F_{X}^{-1}(\alpha)
 \tag{2.4}\]</span></span> where <span class="math inline">\(F_{X}^{-1}\)</span> denotes the inverse function of <span class="math inline">\(F_{X}\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Hence, the 5% quantile and the median may be determined from <span class="math display">\[
 q_{0.05}=F_{X}^{-1}(.05),q_{0.5}=F_{X}^{-1}(.5).
 \]</span> The inverse cdf <span class="math inline">\(F_{X}^{-1}\)</span> is sometimes called the <em>quantile function</em>.</p>
-<div id="exm-example208" class="theorem example">
+<div id="exm-example208b" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.9 (Quantiles from a uniform distribution) </strong></span>Let <span class="math inline">\(X\sim U[a,b]\)</span> where <span class="math inline">\(b&gt;a\)</span>. Recall, the cdf of <span class="math inline">\(X\)</span> is given by: <span class="math display">\[
 F_{X}(x)=\frac{x-a}{b-a},~a\leq x\leq b,
 \]</span> which is continuous and strictly increasing. Given <span class="math inline">\(\alpha\in[0,1]\)</span> such that <span class="math inline">\(F_{X}(x)=\alpha\)</span>, solving for <span class="math inline">\(x\)</span> gives the inverse cdf: <span id="eq-uniform-quantile"><span class="math display">\[
@@ -870,11 +871,13 @@ E[Y]=\sum_{k=0}^{n}k\binom{n}{k}\pi^{k}(1-\pi)^{n-k}=n\pi.
 \tag{2.9}\]</span></span></p>
 </div>
 <div id="exm-example215" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2.16 (Expected value of a uniform random variable) </strong></span>Suppose <span class="math inline">\(X\)</span> has a uniform distribution over the interval <span class="math inline">\([a,b]\)</span>. Then, <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Example 2.16 (Expected value of a uniform random variable) </strong></span>Suppose <span class="math inline">\(X\)</span> has a uniform distribution over the interval <span class="math inline">\([a,b]\)</span>. Then, <span class="math display">\[
+\begin{aligned}
 E[X] &amp; =\frac{1}{b-a}\int_{a}^{b}x~dx=\frac{1}{b-a}\left[\frac{1}{2}x^{2}\right]_{a}^{b}\\
 &amp; =\frac{1}{2(b-a)}\left[b^{2}-a^{2}\right]\\
 &amp; =\frac{(b-a)(b+a)}{2(b-a)}=\frac{b+a}{2}.
-\end{align*}\]</span> If <span class="math inline">\(b=-1\)</span> and <span class="math inline">\(a=1\)</span>, then <span class="math inline">\(E[X]=0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+\end{aligned}
+\]</span> If <span class="math inline">\(a=-1\)</span> and <span class="math inline">\(b=1\)</span>, then <span class="math inline">\(E[X]=0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-example216" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.17 (Expected value of a standard normal random variable) </strong></span>Let <span class="math inline">\(X\sim N(0,1)\)</span>. Then it can be shown that: <span class="math display">\[
@@ -946,9 +949,9 @@ E[X^{2}]-\mu_{X}^{2} &amp; =(-0.3)^{2}\cdot(0.05)+(0.0)^{2}\cdot(0.20)+(0.1)^{2}
 <p>Recall, if <span class="math inline">\(X\)</span> has a standard normal distribution then <span class="math inline">\(E[X]=0\)</span>, <span class="math inline">\(\mathrm{var}(X)=1\)</span>. A <em>general normal</em> random variable <span class="math inline">\(X\)</span> has <span class="math inline">\(E[X]=\mu_{X}\)</span> and <span class="math inline">\(\mathrm{var}(X)=\sigma_{X}^{2}\)</span> and is denoted <span class="math inline">\(X\sim N(\mu_{X},\sigma_{X}^{2})\)</span>. Its pdf is given by: <span id="eq-general-normal-pdf"><span class="math display">\[
 f(x)=\frac{1}{\sqrt{2\pi\sigma_{X}^{2}}}\exp\left\{ -\frac{1}{2\sigma_{X}^{2}}\left(x-\mu_{X}\right)^{2}\right\} ,~-\infty\leq x\leq\infty.
 \tag{2.15}\]</span></span> Showing that <span class="math inline">\(E[X]=\mu_{X}\)</span> and <span class="math inline">\(\mathrm{var}(X)=\sigma_{X}^{2}\)</span> is a bit of work and is good calculus practice. As with the standard normal distribution, areas under the general normal curve cannot be computed analytically. Using numerical approximations, it can be shown that: <span class="math display">\[\begin{align*}
-\Pr(\mu_{X}-\sigma_{X} &amp; &lt;X&lt;\mu_{X}+\sigma_{X})\approx0.67,\\
+\Pr(\mu_{X}-\sigma_{X} &amp; &lt;X&lt;\mu_{X}+\sigma_{X})\approx0.68,\\
 \Pr(\mu_{X}-2\sigma_{X} &amp; &lt;X&lt;\mu_{X}+2\sigma_{X})\approx0.95,\\
-\Pr(\mu_{X}-3\sigma_{X} &amp; &lt;X&lt;\mu_{X}+3\sigma_{X})\approx0.99.
+\Pr(\mu_{X}-3\sigma_{X} &amp; &lt;X&lt;\mu_{X}+3\sigma_{X})\approx0.997.
 \end{align*}\]</span> Hence, for a general normal random variable about 95% of the time you expect to see values within <span class="math inline">\(\pm\)</span> 2 standard deviations from its mean. Observations more than three standard deviations from the mean are very unlikely.</p>
 <div id="exm-example221" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.22 (Normal distribution for monthly returns) </strong></span>Let <span class="math inline">\(R\)</span> denote the monthly return on an investment in Microsoft stock, and assume that it is normally distributed with mean <span class="math inline">\(\mu_{R}=0.01\)</span> and standard deviation <span class="math inline">\(\sigma_{R}=0.10\)</span>. That is, <span class="math inline">\(R\sim N(0.01,(0.10)^{2})\)</span>. Notice that <span class="math inline">\(\sigma_{R}^{2}=0.01\)</span> and is not in units of return per month. <a href="#fig-ProbReviewNormalReturns">Figure&nbsp;<span>2.6</span></a> illustrates the distribution and is created using:</p>
@@ -1037,17 +1040,19 @@ f(x)=\frac{1}{\sqrt{2\pi\sigma_{X}^{2}}}\exp\left\{ -\frac{1}{2\sigma_{X}^{2}}\l
 Y\sim\ln N(\mu_{X},\sigma_{X}^{2}),~0&lt;Y&lt;\infty.
 \tag{2.16}\]</span></span> The pdf of the log-normal distribution for <span class="math inline">\(Y\)</span> can be derived from the normal distribution for <span class="math inline">\(X\)</span> using the change-of-variables formula from calculus and is given by: <span id="eq-lognormal-density"><span class="math display">\[
 f(y)=\frac{1}{y\sigma_{X}\sqrt{2\pi}}e^{-\frac{(\ln y-\mu_{X})^{2}}{2\sigma_{X}^{2}}}.
-\tag{2.17}\]</span></span> Due to the exponential transformation, <span class="math inline">\(Y\)</span> is only defined for non-negative values. It can be shown that: <span id="eq-log-normal-moments"><span class="math display">\[
+\tag{2.17}\]</span></span> Due to the exponential transformation, <span class="math inline">\(Y\)</span> is only defined for positive values. It can be shown that: <span id="eq-log-normal-moments"><span class="math display">\[
 \begin{aligned}
 \mu_{Y} &amp; =E[Y]=e^{\mu_{X}+\sigma_{X}^{2}/2},\\
 \sigma_{Y}^{2} &amp; =\mathrm{var}(Y)=e^{2\mu_{X}+\sigma_{X}^{2}}(e^{\sigma_{X}^{2}}-1).\nonumber
 \end{aligned}
 \tag{2.18}\]</span></span></p>
 <div id="exm-example225" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2.26 (Log-normal distribution for simple returns) </strong></span>Let <span class="math inline">\(r_{t}=\ln(P_{t}/P_{t-1})\)</span> denote the continuously compounded monthly return on an asset and assume that <span class="math inline">\(r_{t}\sim N(0.05,(0.50)^{2})\)</span>. That is, <span class="math inline">\(\mu_{r}=0.05\)</span> and <span class="math inline">\(\sigma_{r}=0.50\)</span>. Let <span class="math inline">\(R_{t}=(P_{t}-P_{t-1})/P_{t}\)</span> denote the simple monthly return. The relationship between <span class="math inline">\(r_{t}\)</span> and <span class="math inline">\(R_{t}\)</span> is given by <span class="math inline">\(r_{t}=\ln(1+R_{t})\)</span> and <span class="math inline">\(1+R_{t}=e^{r_{t}}\)</span>. Since <span class="math inline">\(r_{t}\)</span> is normally distributed, <span class="math inline">\(1+R_{t}\)</span> is log-normally distributed. Notice that the distribution of <span class="math inline">\(1+R_{t}\)</span> is only defined for positive values of <span class="math inline">\(1+R_{t}\)</span>. This is appropriate since the smallest value that <span class="math inline">\(R_{t}\)</span> can take on is <span class="math inline">\(-1\)</span>. Using <a href="#eq-log-normal-moments">Equation&nbsp;<span>2.18</span></a>, the mean and variance for <span class="math inline">\(1+R_{t}\)</span> are given by: <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Example 2.26 (Log-normal distribution for simple returns) </strong></span>Let <span class="math inline">\(r_{t}=\ln(P_{t}/P_{t-1})\)</span> denote the continuously compounded monthly return on an asset and assume that <span class="math inline">\(r_{t}\sim N(0.05,(0.50)^{2})\)</span>. That is, <span class="math inline">\(\mu_{r}=0.05\)</span> and <span class="math inline">\(\sigma_{r}=0.50\)</span>. Let <span class="math inline">\(R_{t}=(P_{t}-P_{t-1})/P_{t-1}\)</span> denote the simple monthly return. The relationship between <span class="math inline">\(r_{t}\)</span> and <span class="math inline">\(R_{t}\)</span> is given by <span class="math inline">\(r_{t}=\ln(1+R_{t})\)</span> and <span class="math inline">\(1+R_{t}=e^{r_{t}}\)</span>. Since <span class="math inline">\(r_{t}\)</span> is normally distributed, <span class="math inline">\(1+R_{t}\)</span> is log-normally distributed. Notice that the distribution of <span class="math inline">\(1+R_{t}\)</span> is only defined for positive values of <span class="math inline">\(1+R_{t}\)</span>. This is appropriate since the smallest value that <span class="math inline">\(R_{t}\)</span> can take on is <span class="math inline">\(-1\)</span>. Using <a href="#eq-log-normal-moments">Equation&nbsp;<span>2.18</span></a>, the mean and variance for <span class="math inline">\(1+R_{t}\)</span> are given by: <span class="math display">\[
+\begin{aligned}
 \mu_{1+R} &amp; =e^{0.05+(0.5)^{2}/2}=1.191\\
-\sigma_{1+R}^{2} &amp; =e^{2(0.05)+(0.5)^{2}}(e^{(0.5)^{2}}-1)=0.563
-\end{align*}\]</span> The pdfs for <span class="math inline">\(r_{t}\)</span> and <span class="math inline">\(R_{t}\)</span> are shown in <a href="#fig-figNormalLognormal">Figure&nbsp;<span>2.8</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
+\sigma_{1+R}^{2} &amp; =e^{2(0.05)+(0.5)^{2}}(e^{(0.5)^{2}}-1)=0.403
+\end{aligned}
+\]</span> The pdfs for <span class="math inline">\(r_{t}\)</span> and <span class="math inline">\(R_{t}\)</span> are shown in <a href="#fig-figNormalLognormal">Figure&nbsp;<span>2.8</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
@@ -1088,7 +1093,7 @@ f(y)=\frac{1}{y\sigma_{X}\sqrt{2\pi}}e^{-\frac{(\ln y-\mu_{X})^{2}}{2\sigma_{X}^
 </div>
 <div id="exm-example227" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.28 (Skewness for a normal random variable) </strong></span>Suppose <span class="math inline">\(X\)</span> has a general normal distribution with mean <span class="math inline">\(\mu_{X}\)</span> and variance <span class="math inline">\(\sigma_{X}^{2}\)</span>. Then it can be shown that: <span class="math display">\[
-\mathrm{skew}(X)=\int_{-\infty}^{\infty}\frac{(x-\mu_{X})^{3}}{\sigma_{X}^{3}}\cdot\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{1}{2\sigma_{X}^{2}}\left(x-\mu_{X}\right)^{2}}~dx=0.
+\mathrm{skew}(X)=\int_{-\infty}^{\infty}\frac{(x-\mu_{X})^{3}}{\sigma_{X}^{3}}\cdot\frac{1}{\sqrt{2\pi\sigma_{X}^{2}}}e^{-\frac{1}{2\sigma_{X}^{2}}\left(x-\mu_{X}\right)^{2}}~dx=0.
 \]</span> This result is expected since the normal distribution is symmetric about it’s mean value <span class="math inline">\(\mu_{X}\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-example228" class="theorem example">
@@ -1131,7 +1136,7 @@ E[X] &amp; =0,~v&gt;1\\
 \mathrm{var}(X) &amp; =\frac{v}{v-2},~v&gt;2,\\
 \mathrm{skew}(X) &amp; =0,~v&gt;3,\\
 \mathrm{kurt}(X) &amp; =\frac{6}{v-4}+3,~v&gt;4.
-\end{align*}\]</span> The parameter <span class="math inline">\(v\)</span> controls the scale and tail thickness of the distribution. If <span class="math inline">\(v\)</span> is close to four, then the kurtosis is large and the tails are thick. If <span class="math inline">\(v&lt;4\)</span>, then <span class="math inline">\(\mathrm{kurt}(X)=\infty\)</span>. As <span class="math inline">\(v\rightarrow\infty\)</span> the Student’s t pdf approaches that of a standard normal random variable and <span class="math inline">\(\mathrm{kurt}(X)=3\)</span>. <a href="#fig-ProbReviewStudentT">Figure&nbsp;<span>2.10</span></a> shows plots of the Student’s t density for various values of <span class="math inline">\(v\)</span>.</p>
+\end{align*}\]</span> The parameter <span class="math inline">\(v\)</span> controls the scale and tail thickness of the distribution. If <span class="math inline">\(v\)</span> is close to four, then the kurtosis is large and the tails are thick. If <span class="math inline">\(v\leq4\)</span>, then <span class="math inline">\(\mathrm{kurt}(X)=\infty\)</span>.y$. As <span class="math inline">\(v\rightarrow\infty\)</span> the Student’s t pdf approaches that of a standard normal random variable and <span class="math inline">\(\mathrm{kurt}(X)=3\)</span>. <a href="#fig-ProbReviewStudentT">Figure&nbsp;<span>2.10</span></a> shows plots of the Student’s t density for various values of <span class="math inline">\(v\)</span>.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-ProbReviewStudentT" class="quarto-figure quarto-figure-center anchored">
@@ -1168,11 +1173,13 @@ E[X] &amp; =0,~v&gt;1\\
 <h3 data-number="2.1.7" class="anchored" data-anchor-id="linear-functions-of-a-random-variable"><span class="header-section-number">2.1.7</span> Linear functions of a random variable</h3>
 <p>Let <span class="math inline">\(X\)</span> be a random variable either discrete or continuous with <span class="math inline">\(E[X]=\mu_{X}\)</span>, <span class="math inline">\(\mathrm{var}(X)=\sigma_{X}^{2}\)</span>, and let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be known constants. Define a new random variable <span class="math inline">\(Y\)</span> via the linear function of <span class="math inline">\(X\)</span>: <span class="math display">\[
 Y=g(X)=aX+b.
-\]</span> Then the following results hold: <span class="math display">\[\begin{align*}
+\]</span> Then the following results hold: <span class="math display">\[
+\begin{aligned}
 \mu_{Y} &amp; =E[Y]=a\cdot E[X]+b=a\cdot\mu_{X}+b,\\
-\sigma_{Y}^{2} &amp; =\mathrm{var}(Y)=a^{2}\mathrm{var}(X)=a^{2}\sigma_{X}^{2},\\
-\sigma_{Y} &amp; =\mathrm{sd}(Y)=a\cdot\mathrm{sd}(X)=a\cdot\sigma_{X}.
-\end{align*}\]</span> The first result shows that expectation is a linear operation. That is, <span class="math display">\[
+\sigma_{Y}^{2} &amp; =\mathrm{var}(Y)=a^{2}\cdot \mathrm{var}(X)=a^{2}\cdot \sigma_{X}^{2},\\
+\sigma_{Y} &amp; =\mathrm{sd}(Y)=\lvert a\rvert \cdot \mathrm{sd}(X)=\lvert a \rvert \cdot\sigma_{X}.
+\end{aligned}
+\]</span> The first result shows that expectation is a linear operation. That is, <span class="math display">\[
 E[aX+b]=aE[X]+b.
 \]</span> The second result shows that adding a constant to <span class="math inline">\(X\)</span> does not affect its variance, and that the effect of multiplying <span class="math inline">\(X\)</span> by the constant <span class="math inline">\(a\)</span> increases the variance of <span class="math inline">\(X\)</span> by the square of <span class="math inline">\(a.\)</span> These results will be used often enough that it is instructive to go through the derivations.</p>
 <p>Consider the first result. Let <span class="math inline">\(X\)</span> be a discrete random variable. By the definition of <span class="math inline">\(E[g(X)]\)</span>, with <span class="math inline">\(g(X)=b+aX\)</span>, you can write: <span class="math display">\[\begin{align*}
@@ -1224,13 +1231,13 @@ q_{\alpha}=\mu_{X}+\sigma_{X}z_{\alpha},
 <p><span class="theorem-title"><strong>Example 2.36 (Generalized Student’s t distribution) </strong></span>The Student’s t distribution defined in <a href="#eq-Students-t-pdf">Equation&nbsp;<span>2.22</span></a> has zero mean and variance equal to <span class="math inline">\(v/(v-2)\)</span> where <span class="math inline">\(v\)</span> is the degrees of freedom parameter. You can define a Student’s t random variable with non-zero mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^{2}\)</span> from a Student’s t random variable <span class="math inline">\(X\)</span> as follows: <span class="math display">\[
 Y=\mu+\sigma\left(\frac{v-2}{v}\right)^{1/2}X=\mu+\sigma Z_{v},
 \]</span> where <span class="math inline">\(Z_{v}=\left(\frac{v-2}{v}\right)^{1/2}X\)</span>. The random variable <span class="math inline">\(Z_{v}\)</span> is called a <em>standardized Student’s t</em> random variable with <span class="math inline">\(v\)</span> degrees of freedom since <span class="math inline">\(E[Z_{v}]=0\)</span> and <span class="math inline">\(\mathrm{var}(Z_{v})=\left(\frac{v-2}{v}\right)\mathrm{var}(X)=\left(\frac{v-2}{v}\right)\left(\frac{v}{v-2}\right)=1\)</span>. Then <span class="math display">\[\begin{eqnarray*}
-E[Y] &amp; = &amp; \mu+\sigma E[Z]=\mu,\\
-\mathrm{var}(Y) &amp; = &amp; \sigma^{2}\mathrm{var}(Z)=\sigma^{2}.
+E[Y] &amp; = &amp; \mu+\sigma E[Z_{v}]=\mu,\\
+\mathrm{var}(Y) &amp; = &amp; \sigma^{2}\mathrm{var}(Z_{v})=\sigma^{2}.
 \end{eqnarray*}\]</span></p>
 <p>I use the notation <span class="math inline">\(Y \sim t_{v}(\mu, \sigma^{2})\)</span> to denote that <span class="math inline">\(Y\)</span> has a <em>generalized Student’s t</em> distribution with mean <span class="math inline">\(\mu\)</span>, variance <span class="math inline">\(\sigma^{2}\)</span>, and degrees of freedom <span class="math inline">\(v\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-example236" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2.37 (Location scale return model for asset returns) </strong></span>Let <span class="math inline">\(r\)</span> denote the monthly continuously compounded return on an asset with <span class="math inline">\(E[r]=\mu\)</span> and <span class="math inline">\(\mathrm{var}(R)=\sigma^{2}\)</span>. If <span class="math inline">\(r\)</span> has a normal distribution or a general Student’s t distribution, then <span class="math inline">\(r\)</span> can be expressed as: <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 2.37 (Location scale return model for asset returns) </strong></span>Let <span class="math inline">\(r\)</span> denote the monthly continuously compounded return on an asset with <span class="math inline">\(E[r]=\mu_{r}\)</span> and <span class="math inline">\(\mathrm{var}(r)=\sigma_{r}^{2}\)</span>. If <span class="math inline">\(r\)</span> has a normal distribution or a general Student’s t distribution, then <span class="math inline">\(r\)</span> can be expressed as: <span class="math display">\[
 r=\mu_{r}+\sigma_{r}\cdot\varepsilon,
 \]</span> where <span class="math inline">\(\varepsilon \sim N(0,1)\)</span> or <span class="math inline">\(\varepsilon \sim t_{v}(0,1)\)</span>. The random variable <span class="math inline">\(\varepsilon\)</span> can be interpreted as representing the random news arriving in a given month that makes the observed return differ from its expected value <span class="math inline">\(\mu\)</span>. The fact that <span class="math inline">\(\varepsilon\)</span> has mean zero means that news, on average, is neutral. The value of <span class="math inline">\(\sigma_{r}\)</span> represents the typical size of a news shock. The bigger is <span class="math inline">\(\sigma_{r}\)</span>, the larger is the impact of a news shock and vice-versa. The distribution of <span class="math inline">\(\varepsilon\)</span> impacts the likelihood of extreme new events (like stock market crashes). If <span class="math inline">\(\varepsilon \sim N(0,1)\)</span> then extreme news events are not very likely. If <span class="math inline">\(\varepsilon \sim t_{v}(0,1)\)</span> with <span class="math inline">\(v\)</span> small (but bigger than 4) then extreme news events may happen from time-to-time. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -1258,16 +1265,19 @@ W_{1}\sim N(\$10,500,(\$1,000)^{2}).
 R=\frac{\$9,000-\$10,000}{\$10,000}=-0.10.
 \]</span> If the monthly return on Microsoft is -10% or less, then end-of-month wealth will be $9,000 or less. Notice that <span class="math inline">\(R=-0.10\)</span> is the 6.7% quantile of the distribution of <span class="math inline">\(R\)</span>: <span class="math display">\[
 \Pr(R&lt;-0.10)=0.067.
-\]</span> Question (iii) can be answered in two equivalent ways. First, use <span class="math inline">\(R\sim N(0.05,(0.10)^{2})\)</span> and solve for the 5% quantile of Microsoft Stock using <a href="#eq-normal-quantile">Equation&nbsp;<span>2.24</span></a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>: <span class="math display">\[\begin{align*}
+\]</span> Question (iii) can be answered in two equivalent ways. First, use <span class="math inline">\(R\sim N(0.05,(0.10)^{2})\)</span> and solve for the 5% quantile of Microsoft Stock using <a href="#eq-normal-quantile">Equation&nbsp;<span>2.24</span></a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>:</p>
+<p><span class="math display">\[
+\begin{aligned}
 \Pr(R &amp; &lt;q_{.05}^{R})=0.05\\
-&amp; \Rightarrow q_{.05}^{R}=\mu_{R}+\sigma_{R}\cdot z_{.05}=0.05+0.10\cdot(-1.645)=-0.114.
-\end{align*}\]</span> That is, with 5% probability the return on Microsoft stock is -11.4% or less. Now, if the return on Microsoft stock is -11.4% the loss in investment value that occurs with 5% probability is <span class="math display">\[
-\mathrm{VaR}_{0.05} = W_{0}\cdot q_{.05}^{R} = \$10,000\cdot(0.114)= -\$1,144.
-\]</span> Since losses are typically reported as positive numbers, <span class="math inline">\(\mathrm{VaR}_{0.05} = \$1,144\)</span> is the 5% VaR over the next month on the $10,000 investment in Microsoft stock.</p>
+&amp; \Rightarrow q_{.05}^{R}=\mu_{R}+\sigma_{R}\cdot z_{.05}=0.05+0.10\cdot(-1.645)=-0.1145.
+\end{aligned}
+\]</span> That is, with 5% probability the return on Microsoft stock is -11.45% or less. Now, if the return on Microsoft stock is -11.45% the loss in investment value that occurs with 5% probability is <span class="math display">\[
+W_{0}\cdot q_{.05}^{R} = \$10,000\cdot(-0.1145)= -\$1,145.
+\]</span> Since losses are typically reported as positive numbers, <span class="math inline">\(\mathrm{VaR}_{0.05} = -W_{0}\cdot q_{.05}^{R} = \$1,145\)</span> is the 5% VaR over the next month on the $10,000 investment in Microsoft stock.</p>
 <p>For the second method, use <span class="math inline">\(W_{1}\)</span> ~ <span class="math inline">\(N(\$10,500,(\$1,000)^{2})\)</span> and solve for the <span class="math inline">\(5\%\)</span> quantile of end-of-month wealth directly: <span class="math display">\[
-\Pr(W_{1}&lt;q_{.05}^{W_{1}})=0.05\Rightarrow q_{.05}^{W_{1}}=\$8,856.
-\]</span> This corresponds to a loss of investment value of $10,000-$8,856=$1,144. Hence, if <span class="math inline">\(W_{0}\)</span> represents the initial wealth and <span class="math inline">\(q_{.05}^{W_{1}}\)</span> is the 5% quantile of the distribution of <span class="math inline">\(W_{1}\)</span> then the 5% VaR is: <span class="math display">\[
-\textrm{ VaR}_{.05}=W_{0}-q_{.05}^{W_{1}}=\$10,000-\$8,856=\$1,144.
+\Pr(W_{1}&lt;q_{.05}^{W_{1}})=0.05\Rightarrow q_{.05}^{W_{1}}=\$8,855.
+\]</span> This corresponds to a loss of investment value of $10,000-$8,855=$1,145. Hence, if <span class="math inline">\(W_{0}\)</span> represents the initial wealth and <span class="math inline">\(q_{.05}^{W_{1}}\)</span> is the 5% quantile of the distribution of <span class="math inline">\(W_{1}\)</span> then the 5% VaR is: <span class="math display">\[
+\textrm{ VaR}_{.05}=W_{0}-q_{.05}^{W_{1}}=\$10,000-\$8,855=\$1,145.
 \]</span></p>
 <p>The following is the usual definition of VaR.</p>
 <div id="def-VaR" class="theorem definition">
@@ -1278,7 +1288,7 @@ R=\frac{\$9,000-\$10,000}{\$10,000}=-0.10.
 <p>In words, VaR<span class="math inline">\(_{\alpha}\)</span> represents the dollar loss that could occur with probability <span class="math inline">\(\alpha\)</span>. By convention, it is reported as a positive number (hence the multiplication by minus one as <span class="math inline">\(q_{\alpha}^{R} &lt; 0\)</span> for small values of <span class="math inline">\(\alpha\)</span>).</p>
 <section id="value-at-risk-calculations-for-continuously-compounded-returns" class="level4" data-number="2.1.8.1">
 <h4 data-number="2.1.8.1" class="anchored" data-anchor-id="value-at-risk-calculations-for-continuously-compounded-returns"><span class="header-section-number">2.1.8.1</span> Value-at-Risk calculations for continuously compounded returns</h4>
-<p>The above calculations illustrate how to calculate VaR using the normal distribution for simple returns. However, as argued in Example 31, the normal distribution may not be appropriate for characterizing the distribution of simple returns and may be more appropriate for characterizing the distribution of continuously compounded returns. Let <span class="math inline">\(R\)</span> denote the simple monthly return, let <span class="math inline">\(r=\ln(1+R)\)</span> denote the continuously compounded return and assume that <span class="math inline">\(r\sim N(\mu_{r},\sigma_{r}^{2})\)</span>. The <span class="math inline">\(\alpha\times100\%\)</span> monthly VaR on an investment of $<span class="math inline">\(W_{0}\)</span> is computed using the following steps:</p>
+<p>The above calculations illustrate how to calculate VaR using the normal distribution for simple returns. However, as argued in <a href="#exm-example223">Example&nbsp;<span>2.24</span></a>, the normal distribution may not be appropriate for characterizing the distribution of simple returns and may be more appropriate for characterizing the distribution of continuously compounded returns. Let <span class="math inline">\(R\)</span> denote the simple monthly return, let <span class="math inline">\(r=\ln(1+R)\)</span> denote the continuously compounded return and assume that <span class="math inline">\(r\sim N(\mu_{r},\sigma_{r}^{2})\)</span>. The <span class="math inline">\(\alpha\times100\%\)</span> monthly VaR on an investment of $<span class="math inline">\(W_{0}\)</span> is computed using the following steps:</p>
 <ol type="1">
 <li>Compute the <span class="math inline">\(\alpha\cdot100\%\)</span> quantile, <span class="math inline">\(q_{\alpha}^{r}\)</span>, from the normal distribution for the continuously compounded return <span class="math inline">\(r\)</span>: <span class="math display">\[
 q_{\alpha}^{r}=\mu_{r}+\sigma_{r}z_{\alpha},
@@ -1337,7 +1347,7 @@ q_{\alpha}^{R}=e^{q_{\alpha}^{r}}-1
 <p> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables with sample spaces <span class="math inline">\(S_{X}\)</span> and <span class="math inline">\(S_{Y}\)</span>, respectively. The likelihood that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> takes values in the joint sample space <span class="math inline">\(S_{XY}=S_{X}\times S_{Y}\)</span> (Cartesian product of the individual sample spaces) is determined by the <em>joint probability distribution</em> <span class="math inline">\(p(x,y)=\Pr(X=x,Y=y).\)</span> The function <span class="math inline">\(p(x,y)\)</span> satisfies:</p>
 <ul>
 <li><ol type="i">
-<li><span class="math inline">\(p(x,y)&gt;0\)</span> for <span class="math inline">\(x,y\in S_{XY}\)</span>;</li>
+<li><span class="math inline">\(p(x,y)\geq0\)</span> for <span class="math inline">\(x,y\in S_{XY}\)</span>;</li>
 </ol></li>
 <li><ol start="2" type="i">
 <li><span class="math inline">\(p(x,y)=0\)</span> for <span class="math inline">\(x,y\notin S_{XY}\)</span>;</li>
@@ -1416,10 +1426,10 @@ q_{\alpha}^{R}=e^{q_{\alpha}^{r}}-1
 </div>
 <section id="marginal-distributions" class="level4" data-number="2.2.1.1">
 <h4 data-number="2.2.1.1" class="anchored" data-anchor-id="marginal-distributions"><span class="header-section-number">2.2.1.1</span> Marginal Distributions</h4>
-<p> The joint probability distribution tells us the probability of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> occurring together. What if you only want to know about the probability of <span class="math inline">\(X\)</span> occurring, or the probability of <span class="math inline">\(Y\)</span> occurring?</p>
+<p> The joint probability distribution tells you the probability of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> occurring together. What if you only want to know about the probability of <span class="math inline">\(X\)</span> occurring, or the probability of <span class="math inline">\(Y\)</span> occurring?</p>
 <div id="exm-example239" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.40 (Find <span class="math inline">\(\Pr(X=0)\)</span> and <span class="math inline">\(\Pr(Y=1)\)</span> from joint distribution) </strong></span>Consider the joint distribution in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>. What is <span class="math inline">\(\Pr(X=0)\)</span> regardless of the value of <span class="math inline">\(Y\)</span>? Now <span class="math inline">\(X\)</span> can occur if <span class="math inline">\(Y=0\)</span> or if <span class="math inline">\(Y=1\)</span> and since these two events are mutually exclusive you get: <span class="math display">\[
-\Pr(X=0)=\Pr(X=0,Y=0)+\Pr(X=0,Y=1)=0+1/8=1/8.
+\Pr(X=0)=\Pr(X=0,Y=0)+\Pr(X=0,Y=1)=1/8+0=1/8.
 \]</span> Notice that this probability is equal to the horizontal (row) sum of the probabilities in the table at <span class="math inline">\(X=0\)</span>. You can find <span class="math inline">\(\Pr(Y=1)\)</span> in a similar fashion: <span class="math display">\[\begin{align*}
 \Pr(Y=1)&amp;=\Pr(X=0,Y=1)+\Pr(X=1,Y=1)+\Pr(X=2,Y=1)+\Pr(X=3,Y=1)\\
 &amp;=0+1/8+2/8+1/8=4/8.
@@ -1439,14 +1449,14 @@ q_{\alpha}^{R}=e^{q_{\alpha}^{r}}-1
 <section id="conditional-distributions" class="level4" data-number="2.2.1.2">
 <h4 data-number="2.2.1.2" class="anchored" data-anchor-id="conditional-distributions"><span class="header-section-number">2.2.1.2</span> Conditional Distributions</h4>
 <p></p>
-<p>For random variables in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, suppose you know that the random variable <span class="math inline">\(Y\)</span> takes on the value <span class="math inline">\(Y=0\)</span>. How does this knowledge affect the likelihood that <span class="math inline">\(X\)</span> takes on the values 0, 1, 2 or 3? For example, what is the probability that <span class="math inline">\(X=0\)</span> <em>given that</em> you know <span class="math inline">\(Y=0\)</span>? To find this probability, you can use Bayes’ law and compute the <em>conditional probability</em>: <span class="math display">\[
+<p>For random variables in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, suppose you know that the random variable <span class="math inline">\(Y\)</span> takes on the value <span class="math inline">\(Y=0\)</span>. How does this knowledge affect the likelihood that <span class="math inline">\(X\)</span> takes on the values 0, 1, 2 or 3? For example, what is the probability that <span class="math inline">\(X=0\)</span> <em>given that</em> you know <span class="math inline">\(Y=0\)</span>? To find this probability, you can use the definition of <em>conditional probability</em>: <span class="math display">\[
 \Pr(X=0|Y=0)=\frac{\Pr(X=0,Y=0)}{\Pr(Y=0)}=\frac{1/8}{4/8}=1/4.
 \]</span> The notation <span class="math inline">\(\Pr(X=0|Y=0)\)</span> is read as “the probability that <span class="math inline">\(X=0\)</span> given that <span class="math inline">\(Y=0\)</span>” . Notice that <span class="math inline">\(\Pr(X=0|Y=0)=1/4&gt;\Pr(X=0)=1/8\)</span>. Hence, knowledge that <span class="math inline">\(Y=0\)</span> increases the likelihood that <span class="math inline">\(X=0\)</span>. Clearly, <span class="math inline">\(X\)</span> <em>depends</em> on <span class="math inline">\(Y\)</span>.</p>
 <p>Now suppose that you know that <span class="math inline">\(X=0\)</span>. How does this knowledge affect the probability that <span class="math inline">\(Y=0?\)</span> To find out compute: <span class="math display">\[
 \Pr(Y=0|X=0)=\frac{\Pr(X=0,Y=0)}{\Pr(X=0)}=\frac{1/8}{1/8}=1.
 \]</span> Notice that <span class="math inline">\(\Pr(Y=0|X=0)=1&gt;\Pr(Y=0)=1/2\)</span>. That is, knowledge that <span class="math inline">\(X=0\)</span> makes it certain that <span class="math inline">\(Y=0\)</span>.</p>
-<div id="dfn-conditional-distribution" name="Conditional distribution">
-<p>The conditional probability that <span class="math inline">\(X=x\)</span> given that <span class="math inline">\(Y=y\)</span> (provided <span class="math inline">\(\Pr(Y=y)\neq0)\)</span> is, <span id="eq-conditional-X-discrete"><span class="math display">\[
+<div id="def-conditional-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.16 (Conditional distribution) </strong></span>The conditional probability that <span class="math inline">\(X=x\)</span> given that <span class="math inline">\(Y=y\)</span> (provided <span class="math inline">\(\Pr(Y=y)\neq0)\)</span> is, <span id="eq-conditional-X-discrete"><span class="math display">\[
 p(x|y) = \Pr(X=x|Y=y)=\frac{\Pr(X=x,Y=y)}{\Pr(Y=y)} = \frac{p(x,y)}{p(y)},
 \tag{2.28}\]</span></span> and the conditional probability that <span class="math inline">\(Y=y\)</span> given that <span class="math inline">\(X=x\)</span> (provided <span class="math inline">\(\Pr(X=x)\neq0\)</span>) is, <span id="eq-conditional-y-discrete"><span class="math display">\[
 p(y|x) = \Pr(Y=y|X=x)=\frac{\Pr(X=x,Y=y)}{\Pr(X=x)} = \frac{p(x,y)}{p(x)}.
@@ -1488,7 +1498,7 @@ p(y|x) = \Pr(Y=y|X=x)=\frac{\Pr(X=x,Y=y)}{\Pr(X=x)} = \frac{p(x,y)}{p(x)}.
 <tr class="odd">
 <td>2</td>
 <td>3/8</td>
-<td>4/8</td>
+<td>2/8</td>
 <td>4/8</td>
 </tr>
 <tr class="even">
@@ -1544,14 +1554,14 @@ p(y|x) = \Pr(Y=y|X=x)=\frac{\Pr(X=x,Y=y)}{\Pr(X=x)} = \frac{p(x,y)}{p(x)}.
 <h4 data-number="2.2.1.3" class="anchored" data-anchor-id="conditional-expectation-and-conditional-variance"><span class="header-section-number">2.2.1.3</span> Conditional expectation and conditional variance</h4>
 <p>Just as I defined shape characteristics of the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, I can also define shape characteristics of the conditional distributions of <span class="math inline">\(X|Y=y\)</span> and <span class="math inline">\(Y|X=x\)</span>. The most important shape characteristics are the <em>conditional expectation</em> (<em>conditional mean</em>) and the <em>conditional variance</em>. The conditional mean of <span class="math inline">\(X|Y=y\)</span> is denoted by <span class="math inline">\(\mu_{X|Y=y}=E[X|Y=y]\)</span>, and the conditional mean of <span class="math inline">\(Y|X=x\)</span> is denoted by <span class="math inline">\(\mu_{Y|X=x}=E[Y|X=x]\)</span>.</p>
 <div id="def-conditional-expectation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.16 (Conditional expectation) </strong></span>For discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the conditional expectations are defined as: <span class="math display">\[\begin{align}
+<p><span class="theorem-title"><strong>Definition 2.17 (Conditional expectation) </strong></span>For discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the conditional expectations are defined as: <span class="math display">\[\begin{align}
 \mu_{X|Y=y} &amp; =E[X|Y=y]=\sum_{x\in S_{X}}x\cdot\Pr(X=x|Y=y),\\
 \mu_{Y|X=x} &amp; =E[Y|X=x]=\sum_{y\in S_{Y}}y\cdot\Pr(Y=y|X=x).
 \end{align}\]</span></p>
 </div>
 <p>Similarly, the conditional variance of <span class="math inline">\(X|Y=y\)</span> is denoted by <span class="math inline">\(\sigma_{X|Y=y}^{2}=\mathrm{var}(X|Y=y)\)</span> and the conditional variance of <span class="math inline">\(Y|X=x\)</span> is denoted by <span class="math inline">\(\sigma_{Y|X=x}^{2}=\mathrm{var}(Y|X=x)\)</span>.</p>
 <div id="def-conditional-variance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.17 (Conditional variance) </strong></span>For discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the conditional variances are defined as: <span class="math display">\[\begin{align}
+<p><span class="theorem-title"><strong>Definition 2.18 (Conditional variance) </strong></span>For discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the conditional variances are defined as: <span class="math display">\[\begin{align}
 \sigma_{X|Y=y}^{2} &amp; =\mathrm{var}(X|Y=y)=\sum_{x\in S_{X}}(x-\mu_{X|Y=y})^{2}\cdot\Pr(X=x|Y=y),\\
 \sigma_{Y|X=x}^{2} &amp; =\mathrm{var}(Y|X=x)=\sum_{y\in S_{Y}}(y-\mu_{Y|X=x})^{2}\cdot\Pr(Y=y|X=x).
 \end{align}\]</span> The conditional volatilities are defined as: <span class="math display">\[\begin{align}
@@ -1564,7 +1574,7 @@ p(y|x) = \Pr(Y=y|X=x)=\frac{\Pr(X=x,Y=y)}{\Pr(X=x)} = \frac{p(x,y)}{p(x)}.
 <p><span class="theorem-title"><strong>Example 2.43 (Compute conditional expectation and conditional variance) </strong></span>For the random variables in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, you can derive the following conditional moments for <span class="math inline">\(X\)</span>: <span class="math display">\[\begin{align*}
 E[X|Y &amp; =0]=0\cdot1/4+1\cdot1/2+2\cdot1/4+3\cdot0=1,\\
 E[X|Y &amp; =1]=0\cdot0+1\cdot1/4+2\cdot1/2+3\cdot1/4=2,\\
-\mathrm{var}(X|Y &amp; =0)=(0-1)^{2}\cdot1/4+(1-1)^{2}\cdot1/2+(2-1)^{2}\cdot1/2+(3-1)^{2}\cdot0=1/2,\\
+\mathrm{var}(X|Y &amp; =0)=(0-1)^{2}\cdot1/4+(1-1)^{2}\cdot1/2+(2-1)^{2}\cdot1/4+(3-1)^{2}\cdot0=1/2,\\
 \mathrm{var}(X|Y &amp; =1)=(0-2)^{2}\cdot0+(1-2)^{2}\cdot1/4+(2-2)^{2}\cdot1/2+(3-2)^{2}\cdot1/4=1/2.
 \end{align*}\]</span> Compare these values to <span class="math inline">\(E[X]=3/2\)</span> and <span class="math inline">\(\mathrm{var}(X)=3/4\)</span>. Notice that <span class="math inline">\(\mathrm{var}(X|Y) = 1/2 &lt; \mathrm{var}(X)=3/4\)</span> so that conditioning on information reduces variability. Also, notice that as <span class="math inline">\(y\)</span> increases, <span class="math inline">\(E[X|Y=y]\)</span> increases.</p>
 <p>For <span class="math inline">\(Y\)</span>, similar calculations gives: <span class="math display">\[\begin{align*}
@@ -1582,7 +1592,7 @@ Y &amp; =E[Y|X=x]+Y-E[Y|X=x]\nonumber \\
 \end{aligned}
 \tag{2.30}\]</span></span> where <span class="math inline">\(\varepsilon=Y-E[Y|X]\)</span> is called the <em>regression error</em>.</p>
 <div id="exm-example243" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2.44 (Regression line for bivariate discrete distribution) </strong></span>For the random variables in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, the regression line is plotted in <a href="#fig-figProbReviewDiscreteRegression">Figure&nbsp;<span>2.11</span></a>. Notice that there is a linear relationship between <span class="math inline">\(E[Y|X=x]\)</span> and <span class="math inline">\(x\)</span>. When such a linear relationship exists you call the regression function a <em>linear regression</em>. Linearity of the regression function, however, is not guaranteed. It may be the case that there is a non-linear (e.g., quadratic) relationship between <span class="math inline">\(E[Y|X=x]\)</span> and <span class="math inline">\(x\)</span>. In this case, you call the regression function a <em>non-linear regression</em>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="theorem-title"><strong>Example 2.44 (Regression line for bivariate discrete distribution) </strong></span>For the random variables in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, the regression line is plotted in <a href="#fig-figProbReviewDiscreteRegression">Figure&nbsp;<span>2.11</span></a>. Notice that there is a linear relationship between <span class="math inline">\(E[Y|X=x]\)</span> and <span class="math inline">\(x\)</span>. When such a linear relationship exists I call the regression function a <em>linear regression</em>. Linearity of the regression function, however, is not guaranteed. It may be the case that there is a non-linear (e.g., quadratic) relationship between <span class="math inline">\(E[Y|X=x]\)</span> and <span class="math inline">\(x\)</span>. In this case, I call the regression function a <em>non-linear regression</em>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
@@ -1607,11 +1617,11 @@ E[Y] &amp; = \sum_{x \in S_{X}} E[Y|X=x]\cdot \Pr(X=x)\\
 &amp; =E[Y|X=0]\cdot\Pr(X=0)+E[Y|X=1]\cdot\Pr(X=1)\\
 +E[Y|X &amp; =2]\cdot\Pr(X=2)+E[Y|X=3]\cdot\Pr(X=3)=1/2.
 \end{align*}\]</span> This result is known as the <em>law of iterated expectations</em> or the <em>law of total expectations</em>.</p>
-<div id="prp-law-of-iterated-expectations" class="theorem proposition" data-names="Law of iterated expectations">
-<p><span class="theorem-title"><strong>Proposition 2.2 </strong></span>For two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> (discrete or continuous) it can be shown that: <span id="eq-law-of-iterated-expectations"><span class="math display">\[
+<div id="prp-law-of-iterated-expectations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.2 (Law of iterated expectations) </strong></span>For two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> (discrete or continuous) it can be shown that: <span id="eq-law-of-iterated-expectations"><span class="math display">\[
 \begin{aligned}
 E[X] &amp; =E[E[X|Y]],\\
-E[Y] &amp; =E[E[Y|X]],\nonumber
+E[Y] &amp; =E[E[Y|X]],
 \end{aligned}
 \tag{2.31}\]</span></span> where the expectation on the first line is taken with respect to the random variable <span class="math inline">\(Y\)</span>, and the the expectation on the second line is taken with respect to the random variable <span class="math inline">\(X\)</span>.</p>
 </div>
@@ -1623,9 +1633,9 @@ E[Y] &amp; =E[E[Y|X]],\nonumber
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be continuous random variables defined over the real line. You can characterize the joint probability distribution of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> using the joint probability function (pdf) <span class="math inline">\(f(x,y)\)</span> such that <span class="math inline">\(f(x,y)\geq0\)</span> and, <span class="math display">\[
 \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(x,y)~dx~dy=1.
 \]</span> The three-dimensional plot of the joint probability distribution gives a probability surface whose total volume is unity. To compute joint probabilities of <span class="math inline">\(x_{1}\leq X\leq x_{2}\)</span> and <span class="math inline">\(y_{1}\leq Y\leq y_{2},\)</span> you need to find the volume under the probability surface over the grid where the intervals <span class="math inline">\([x_{1},x_{2}]\)</span> and <span class="math inline">\([y_{1},y_{2}]\)</span> overlap. Finding this volume requries solving the double integral: <span class="math display">\[
-\Pr(x_{1}\leq X\leq x_{2},y_{1}\leq Y\leq y_{2})=\int_{x_{1}}^{x_{2}}\int_{y_{1}}^{y_{2}}f(x,y)~dx~dy.
+\Pr(x_{1}\leq X\leq x_{2},y_{1}\leq Y\leq y_{2})=\int_{x_{1}}^{x_{2}}\int_{y_{1}}^{y_{2}}f(x,y)~dy~dx.
 \]</span></p>
-<div id="exm-example243" class="theorem example">
+<div id="exm-example243b" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.45 (Standard bivariate normal distribution) </strong></span>A <em>standard bivariate normal</em> pdf for <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> has the form: <span id="eq-standard-bivariate-normal"><span class="math display">\[
 f(x,y)=\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})},~-\infty\leq x,~y\leq\infty
 \tag{2.32}\]</span></span> and has the shape of a symmetric bell (think Liberty Bell) centered at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(y=0\)</span>. To find <span class="math inline">\(\Pr(-1&lt;X&lt;1,-1&lt;Y&lt;1)\)</span> you must solve: <span class="math display">\[
@@ -1656,22 +1666,28 @@ f(y)=\int_{-\infty}^{\infty}f(x,y)~dx.
 f(x|y)=\frac{f(x,y)}{f(y)},
 \tag{2.35}\]</span></span> and the conditional pdf of <span class="math inline">\(Y\)</span> given that <span class="math inline">\(X=x\)</span> is computed as, <span id="eq-conditional-y-continuous"><span class="math display">\[
 f(y|x)=\frac{f(x,y)}{f(x)}.
-\tag{2.36}\]</span></span> The conditional means are computed as <span class="math display">\[\begin{align}
-\mu_{X|Y=y} &amp; =E[X|Y=y]=\int x\cdot p(x|y)~dx,\\
-\mu_{Y|X=x} &amp; =E[Y|X=x]=\int y\cdot p(y|x)~dy,
-\end{align}\]</span> and the conditional variances are computed as, <span class="math display">\[\begin{align}
-\sigma_{X|Y=y}^{2} &amp; =\mathrm{var}(X|Y=y)=\int(x-\mu_{X|Y=y})^{2}p(x|y)~dx,\\
-\sigma_{Y|X=x}^{2} &amp; =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}p(y|x)~dy.
-\end{align}\]</span></p>
+\tag{2.36}\]</span></span> The conditional means are computed as <span class="math display">\[
+\begin{aligned}
+\mu_{X|Y=y} &amp; =E[X|Y=y]=\int x f(x|y)~dx,\\
+\mu_{Y|X=x} &amp; =E[Y|X=x]=\int y f(y|x)~dy,
+\end{aligned}
+\]</span> and the conditional variances are computed as <span class="math display">\[
+\begin{aligned}
+\sigma_{Y|X=x}^{2} &amp; =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}f(y|x)~dy,\\
+\sigma_{Y|X=x}^{2} &amp; =\mathrm{var}(Y|X=x)=\int(y-\mu_{Y|X=x})^{2}f(y|x)~dy.
+\end{aligned}
+\]</span></p>
 <div id="exm-example244" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.46 (Conditional and marginal distributions from bivariate standard normal) </strong></span>Suppose <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are distributed bivariate standard normal. To find the marginal distribution of <span class="math inline">\(X\)</span> you use <a href="#eq-marginal-x-continuous">Equation&nbsp;<span>2.33</span></a> and solve: <span class="math display">\[
 f(x)=\int_{-\infty}^{\infty}\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}~dy=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}~dy=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}.
-\]</span> Hence, the marginal distribution of <span class="math inline">\(X\)</span> is standard normal. Similiar calculations show that the marginal distribution of <span class="math inline">\(Y\)</span> is also standard normal. To find the conditional distribution of <span class="math inline">\(X|Y=y\)</span> use <a href="#eq-conditional-x-continuous">Equation&nbsp;<span>2.35</span></a> and solve: <span class="math display">\[\begin{align*}
-f(x|y) &amp; =\frac{f(x,y)}{f(x)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}}{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}}\\
+\]</span> Hence, the marginal distribution of <span class="math inline">\(X\)</span> is standard normal. Similiar calculations show that the marginal distribution of <span class="math inline">\(Y\)</span> is also standard normal. To find the conditional distribution of <span class="math inline">\(X|Y=y\)</span> use <a href="#eq-conditional-x-continuous">Equation&nbsp;<span>2.35</span></a> and solve: <span class="math display">\[
+\begin{aligned}
+f(x|y) &amp; =\frac{f(x,y)}{f(y)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}}{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}}\\
 &amp; =\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^{2}+y^{2})+\frac{1}{2}y^{2}}\\
 &amp; =\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\\
 &amp; =f(x)
-\end{align*}\]</span> So, for the standard bivariate normal distribution <span class="math inline">\(f(x|y)=f(x)\)</span> which does not depend on <span class="math inline">\(y\)</span>. Similar calculations show that <span class="math inline">\(f(y|x)=f(y)\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+\end{aligned}
+\]</span> So, for the standard bivariate normal distribution <span class="math inline">\(f(x|y)=f(x)\)</span> which does not depend on <span class="math inline">\(y\)</span>. Similar calculations show that <span class="math inline">\(f(y|x)=f(y)\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </section>
 </section>
@@ -1679,12 +1695,12 @@ f(x|y) &amp; =\frac{f(x,y)}{f(x)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="independence"><span class="header-section-number">2.2.3</span> Independence</h3>
 <p> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two discrete random variables. Intuitively, <span class="math inline">\(X\)</span> is independent of <span class="math inline">\(Y\)</span> if knowledge about <span class="math inline">\(Y\)</span> does not influence the likelihood that <span class="math inline">\(X=x\)</span> for all possible values of <span class="math inline">\(x\in S_{X}\)</span> and <span class="math inline">\(y\in S_{Y}\)</span>. Similarly, <span class="math inline">\(Y\)</span> is independent of <span class="math inline">\(X\)</span> if knowledge about <span class="math inline">\(X\)</span> does not influence the likelihood that <span class="math inline">\(Y=y\)</span> for all values of <span class="math inline">\(y\in S_{Y}\)</span>. I represent this intuition formally for discrete random variables as follows.</p>
 <div id="def-independence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.18 (Independence of discrete random variables) </strong></span>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables with sample spaces <span class="math inline">\(S_{X}\)</span> and <span class="math inline">\(S_{Y}\)</span>, respectively. <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables if and only if (iff): <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Definition 2.19 (Independence of discrete random variables) </strong></span>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables with sample spaces <span class="math inline">\(S_{X}\)</span> and <span class="math inline">\(S_{Y}\)</span>, respectively. <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables if and only if (iff): <span class="math display">\[\begin{align*}
 \Pr(X &amp; =x|Y=y)=\Pr(X=x),\textrm{ for all }x\in S_{X},y\in S_{Y}\\
 \Pr(Y &amp; =y|X=x)=\Pr(Y=y),\textrm{ for all }x\in S_{X},y\in S_{Y}
 \end{align*}\]</span></p>
 </div>
-<div id="exm-example244" class="theorem example">
+<div id="exm-example244b" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.47 (Check independence of bivariate discrete random variables) </strong></span>For the data in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, you know that <span class="math inline">\(\Pr(X=0|Y=0)=1/4\neq\Pr(X=0)=1/8\)</span> so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not independent. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="prp-discrete-independence" class="theorem proposition">
@@ -1700,7 +1716,7 @@ f(x|y) &amp; =\frac{f(x,y)}{f(x)}=\frac{\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2
 \end{align*}\]</span> which shows that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent.</p>
 <p>For continuous random variables, you have the following definition of independence.</p>
 <div id="def-independence-continuous" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.19 (Independence of continuous random variables) </strong></span>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be continuous random variables with marginal pdfs <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(f(y)\)</span>, and conditional pdfs <span class="math inline">\(f(x|y)\)</span> and <span class="math inline">\(f(y|x)\)</span>. Then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent iff: <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Definition 2.20 (Independence of continuous random variables) </strong></span>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be continuous random variables with marginal pdfs <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(f(y)\)</span>, and conditional pdfs <span class="math inline">\(f(x|y)\)</span> and <span class="math inline">\(f(y|x)\)</span>. Then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent iff: <span class="math display">\[\begin{align*}
 f(x|y) &amp; =f(x),\textrm{ for }-\infty&lt;x,y&lt;\infty,\\
 f(y|x) &amp; =f(y),\textrm{ for }-\infty&lt;x,y&lt;\infty.
 \end{align*}\]</span></p>
@@ -1711,7 +1727,7 @@ f(y|x) &amp; =f(y),\textrm{ for }-\infty&lt;x,y&lt;\infty.
 f(x,y)=f(x)f(y)
 \]</span></p>
 </div>
-<p>This result is extremely useful in practice because it gives us an easy way to compute the joint pdf for two independent random variables: you simply compute the product of the marginal distributions.</p>
+<p>This result is extremely useful in practice because it gives you an easy way to compute the joint pdf for two independent random variables: you simply compute the product of the marginal distributions.</p>
 <div id="exm-example245" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.48 (Constructing the bivariate standard normal distribution) </strong></span>Let <span class="math inline">\(X\sim N(0,1)\)</span>, <span class="math inline">\(Y\sim N(0,1)\)</span> and let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be independent. Then, <span class="math display">\[
 f(x,y)=f(x)f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}y^{2}}=\frac{1}{2\pi}e^{-\frac{1}{2}(x^{2}+y^{2})}.
@@ -1738,14 +1754,16 @@ f(x,y)=f(x)f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\frac{1}{\sqrt{2\pi}}e
 </div>
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two random variables with <span class="math inline">\(E[X]=\mu_{X}\)</span>, <span class="math inline">\(\mathrm{var}(X)=\sigma_{X}^{2},E[Y]=\mu_{Y}\)</span> and <span class="math inline">\(\mathrm{var}(Y)=\sigma_{Y}^{2}\)</span>.</p>
 <div id="def-covariance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.20 (Covariance) </strong></span>The covariance between two random variables X and Y is given by: <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Definition 2.21 (Covariance) </strong></span>The covariance between two random variables X and Y is given by: <span class="math display">\[
+\begin{aligned}
 \sigma_{XY} &amp; =\mathrm{cov}(X,Y)=E[(X-\mu_{X})(Y-\mu_{Y})]\\
 &amp; =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}(x-\mu_{X})(y-\mu_{Y})\Pr(X=x,Y=y)\textrm{ for discrete } X, Y ,\\
-&amp; =\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}(x-\mu_{X})(y-\mu_{Y})p(x,y)~dx~dy\textrm{ for continuous } X, Y.
-\end{align*}\]</span></p>
+&amp; =\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}(x-\mu_{X})(y-\mu_{Y})f(x,y)~dx~dy\textrm{ for continuous } X, Y.
+\end{aligned}
+\]</span></p>
 </div>
 <div id="def-correlation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.21 (Correlation) </strong></span>The correlation between two random variables X and Y is given by: <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 2.22 (Correlation) </strong></span>The correlation between two random variables X and Y is given by: <span class="math display">\[
 \rho_{XY}=\mathrm{cor}(X,Y)=\frac{\mathrm{cov}(X,Y)}{\sqrt{\mathrm{var}(X)\mathrm{var}(Y)}}=\frac{\sigma_{XY}}{\sigma_{X}\sigma_{Y}}.
 \]</span> The correlation coefficient, <span class="math inline">\(\rho_{XY}\)</span>, is a scaled version of the covariance.</p>
 </div>
@@ -1764,7 +1782,7 @@ f(x,y)=f(x)f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\frac{1}{\sqrt{2\pi}}e
 <p><span class="theorem-title"><strong>Example 2.49 (Calculate covariance and correlation for discrete random variables) </strong></span>For the data in Table <a href="#tbl-bivariateDistn">Table&nbsp;<span>2.3</span></a>, you get: <span class="math display">\[\begin{gather*}
 \sigma_{XY}=\mathrm{cov}(X,Y)=(0-3/2)(0-1/2)\cdot1/8+(0-3/2)(1-1/2)\cdot0\\
 +\cdots+(3-3/2)(1-1/2)\cdot1/8=1/4\\
-\rho_{XY}=\mathrm{cor}(X,Y)=\frac{1/4}{\sqrt{(3/4)\cdot(1/2)}}=0.577
+\rho_{XY}=\mathrm{cor}(X,Y)=\frac{1/4}{\sqrt{(3/4)\cdot(1/4)}}=0.577
 \end{gather*}\]</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -1794,16 +1812,16 @@ f(x,y)=f(x)f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\frac{1}{\sqrt{2\pi}}e
 &amp; =a\cdot b\cdot\mathrm{cov}(X,Y)
 \end{align*}\]</span> The fourth property shows that the value of <span class="math inline">\(\mathrm{cov}(X,Y)\)</span> depends on the scaling of the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. By simply changing the scale of <span class="math inline">\(X\)</span> or <span class="math inline">\(Y\)</span> you can make <span class="math inline">\(\mathrm{cov}(X,Y)\)</span> equal to any value that you want. Consequently, the numerical value of <span class="math inline">\(\mathrm{cov}(X,Y)\)</span> is not informative about the strength of the linear association between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. However, the sign of <span class="math inline">\(\mathrm{cov}(X,Y)\)</span> is informative about the direction of linear association between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
 <p>The fifth property should be intuitive. Independence between the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> means that there is no relationship, linear or nonlinear, between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. However, the lack of a linear relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> does not preclude a nonlinear relationship.</p>
-<p>The last result illustrates an important property of the normal distribution: lack of covariance implies independence.</p>
+<p>The last result illustrates an important property of the normal distribution: for jointly normal random variables, lack of covariance implies independence.</p>
 <p>Some important properties of <span class="math inline">\(\mathrm{cor}(X,Y)\)</span> are:</p>
-<div id="prp-correlation-properties" class="theorem proposition" data-names="Properties of correlation">
-<p><span class="theorem-title"><strong>Proposition 2.7 </strong></span>&nbsp;</p>
+<div id="prp-correlation-properties" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.7 (Properties of correlation) </strong></span>&nbsp;</p>
 <ol type="1">
 <li><span class="math inline">\(-1\leq\rho_{XY}\leq1\)</span></li>
 <li>If <span class="math inline">\(\rho_{XY}=1\)</span> then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are perfectly positively linearly related. That is, <span class="math inline">\(Y=aX+b\)</span> where <span class="math inline">\(a&gt;0\)</span>.</li>
 <li>If <span class="math inline">\(\rho_{XY}=-1\)</span> then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are perfectly negatively linearly related. That is, <span class="math inline">\(Y=aX+b\)</span> where <span class="math inline">\(a&lt;0\)</span>.</li>
 <li>If <span class="math inline">\(\rho_{XY}=0\)</span> then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not linearly related but may be nonlinearly related.</li>
-<li><span class="math inline">\(\mathrm{cor}(aX,bY)=\mathrm{cor}(X,Y)\)</span> if <span class="math inline">\(a&gt;0\)</span> and <span class="math inline">\(b&gt;0\)</span>; <span class="math inline">\(\mathrm{cor}(X,Y)=-\mathrm{cor}(X,Y)\)</span> if <span class="math inline">\(a&gt;0,b&lt;0\)</span> or <span class="math inline">\(a&lt;0,b&gt;0\)</span>.</li>
+<li><span class="math inline">\(\mathrm{cor}(aX,bY)=\mathrm{cor}(X,Y)\)</span> if <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> have the same sign (<span class="math inline">\(a,b&gt;0\)</span> or <span class="math inline">\(a,b&lt;0\)</span>); <span class="math inline">\(\mathrm{cor}(aX,bY)=-\mathrm{cor}(X,Y)\)</span> if <span class="math inline">\(a&gt;0,b&lt;0\)</span> or <span class="math inline">\(a&lt;0,b&gt;0\)</span>.</li>
 </ol>
 </div>
 <p><strong>TBD: discuss the results briefly</strong></p>
@@ -1816,19 +1834,20 @@ f(x,y)=f(x)f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^{2}}\frac{1}{\sqrt{2\pi}}e
 &amp;f(x,y)=\frac{1}{2\pi\sigma_{X}\sigma_{Y}\sqrt{1-\rho_{XY}^{2}}}\times\\
 &amp;\exp\left\{ -\frac{1}{2(1-\rho_{XY}^{2})}\left[\left(\frac{x-\mu_{X}}{\sigma_{X}}\right)^{2}+\left(\frac{y-\mu_{Y}}{\sigma_{Y}}\right)^{2}-\frac{2\rho_{XY}(x-\mu_{X})(y-\mu_{Y})}{\sigma_{X}\sigma_{Y}}\right]\right\} \nonumber
 \end{aligned}
-\tag{2.37}\]</span></span> where <span class="math inline">\(E[X]=\mu_{X}\)</span>, <span class="math inline">\(E[Y]=\mu_{Y}\)</span>, <span class="math inline">\(\mathrm{sd}(X)=\sigma_{X}\)</span>, <span class="math inline">\(\mathrm{sd}(Y)=\sigma_{Y}\)</span>, and <span class="math inline">\(\rho_{XY}=\mathrm{cor}(X,Y)\)</span>. The correlation coefficient <span class="math inline">\(\rho_{XY}\)</span> describes the dependence between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. If <span class="math inline">\(\rho_{XY}=0\)</span> then the pdf collapses to the pdf of the standard bivariate normal distribution. In this case, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables since <span class="math inline">\(f(x,y)=f(x)f(y).\)</span></p>
+\tag{2.37}\]</span></span> where <span class="math inline">\(E[X]=\mu_{X}\)</span>, <span class="math inline">\(E[Y]=\mu_{Y}\)</span>, <span class="math inline">\(\mathrm{sd}(X)=\sigma_{X}\)</span>, <span class="math inline">\(\mathrm{sd}(Y)=\sigma_{Y}\)</span>, and <span class="math inline">\(\rho_{XY}=\mathrm{cor}(X,Y)\)</span>. The correlation coefficient <span class="math inline">\(\rho_{XY}\)</span> describes the dependence between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. If <span class="math inline">\(\rho_{XY}=0\)</span> then the pdf collapses to the product of the two marginal normal pdfs (and to the standard bivariate normal pdf if <span class="math inline">\(\mu_{X}=\mu_{Y}=0\)</span> and <span class="math inline">\(\sigma_{X}=\sigma_{Y}=1\)</span>). In this case, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables since <span class="math inline">\(f(x,y)=f(x)f(y).\)</span></p>
 <p>It can be shown that the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are normal: <span class="math inline">\(X\sim N(\mu_{X},\sigma_{X}^{2})\)</span>, <span class="math inline">\(Y\sim N(\mu_{Y},\sigma_{Y}^{2})\)</span>. In addition, it can be shown that the conditional distributions <span class="math inline">\(f(x|y)\)</span> and <span class="math inline">\(f(y|x)\)</span> are also normal with means given by: <span class="math display">\[\begin{align*}
 \mu_{X|Y=y} &amp; =\alpha_{X}+\beta_{X}\cdot y,\\
 \mu_{Y|X=x} &amp; =\alpha_{Y}+\beta_{Y}\cdot x,
 \end{align*}\]</span> where, <span class="math display">\[\begin{align*}
-\alpha_{X} &amp; =\mu_{X}-\beta_{X}\mu_{X},~\beta_{X}=\sigma_{XY}/\sigma_{Y}^{2},\\
+\alpha_{X} &amp; =\mu_{X}-\beta_{X}\mu_{Y},~\beta_{X}=\sigma_{XY}/\sigma_{Y}^{2},\\
 \alpha_{Y} &amp; =\mu_{Y}-\beta_{Y}\mu_{X},~\beta_{Y}=\sigma_{XY}/\sigma_{X}^{2},
 \end{align*}\]</span> and variances given by, <span class="math display">\[\begin{align*}
 \sigma_{X|Y=y}^{2} &amp; =\sigma_{X}^{2}-\sigma_{XY}^{2}/\sigma_{Y}^{2},\\
-\sigma_{X|Y=y}^{2} &amp; =\sigma_{Y}^{2}-\sigma_{XY}^{2}/\sigma_{X}^{2}.
+\sigma_{Y|X=x}^{2} &amp; =\sigma_{Y}^{2}-\sigma_{XY}^{2}/\sigma_{X}^{2}.
 \end{align*}\]</span> Notice that the conditional means (regression functions) are linear functions of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, respectively.</p>
 <div id="exm-example247" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2.50 (Expressing the bivariate normal distribution using matrix algebra) </strong></span>The formula for the bivariate normal distribution <a href="#eq-bivariate-normal">Equation&nbsp;<span>2.37</span></a> is a bit messy. you can greatly simplify the formula by using matrix algebra. Define the <span class="math inline">\(2\times1\)</span> vectors <span class="math inline">\(\mathbf{x}=(x,y)^{\prime}\)</span> and <span class="math inline">\(\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime},\)</span> and the <span class="math inline">\(2\times2\)</span> matrix: <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 2.50 (Expressing the bivariate normal distribution using matrix algebra) </strong></span>The formula for the bivariate normal distribution <a href="#eq-bivariate-normal">Equation&nbsp;<span>2.37</span></a> is a bit messy. You can greatly simplify the formula by using matrix algebra. Define the <span class="math inline">\(2\times1\)</span> vectors <span class="math inline">\(\mathbf{x}=(x,y)^{\prime}\)</span> and <span class="math inline">\(\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime}\)</span>, and the <span class="math inline">\(2\times2\)</span> matrix: <span class="math display">\[
+\boldsymbol{\mu}=(\mu_{X},\mu_{Y})^{\prime},~
 \boldsymbol{\Sigma}=\left(\begin{array}{cc}
 \sigma_{X}^{2} &amp; \sigma_{XY}\\
 \sigma_{XY} &amp; \sigma_{Y}^{2}
@@ -1892,7 +1911,7 @@ f(\mathbf{x})=\frac{1}{2\pi\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}{2}(\math
 <div id="fig-ProbReviewBivariateNormal" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="02-probReview-new_files/figure-html/fig-ProbReviewBivariateNormal-1.png" class="img-fluid figure-img" style="width:80.0%"></p>
-<figcaption class="figure-caption">Figure&nbsp;2.14: Bivariate normal pdf with <span class="math inline">\(\mu_{X}=\mu_{Y}=0\)</span>, <span class="math inline">\(\sigma_{X}\sigma_{Y}=1\)</span> and <span class="math inline">\(\rho=0.5\)</span>.</figcaption>
+<figcaption class="figure-caption">Figure&nbsp;2.14: Bivariate normal pdf with <span class="math inline">\(\mu_{X}=\mu_{Y}=0\)</span>, <span class="math inline">\(\sigma_{X}=\sigma_{Y}=1\)</span> and <span class="math inline">\(\rho=0.5\)</span>.</figcaption>
 </figure>
 </div>
 </div>
@@ -1910,13 +1929,15 @@ E[aX+bY] &amp; =aE[X]+bE[Y]=a\mu_{X}+b\mu_{Y}  \\
 \end{align*}\]</span></p>
 </div>
 <p>The first result states that the expected value of a linear combination of two random variables is equal to a linear combination of the expected values of the random variables. This result indicates that the expectation operator is a linear operator. In other words, expectation is additive. The second result states that variance of a linear combination of random variables is not a linear combination of the variances of the random variables. In particular, notice that covariance comes up as a term when computing the variance of the sum of two (not independent) random variables. Hence, the variance operator is not, in general, a linear operator. That is, variance, in general, is not additive.</p>
-<p>It is instructive to go through the derivation of these results. Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables. Then, <span class="math display">\[\begin{align*}
-E[aX+bY] &amp; =\sum_{x\in S_{X}}\sum_{y\in S_{y}}(ax+by)\Pr (X=x,Y=y)\\
-&amp; =\sum_{x\in S_{X}}\sum_{y\in S_{y}}ax\Pr(X=x,Y=y)+\sum_{x\in S_{X}}\sum_{y\in S_{y}}bx\Pr(X=x,Y=y)\\
-&amp; =a\sum_{x\in S_{X}}x\sum_{y\in S_{y}}\Pr(X=x,Y=y)+b\sum_{y\in S_{y}}y\sum_{x\in S_{X}}\Pr(X=x,Y=y)\\
-&amp; =a\sum_{x\in S_{X}}x\Pr(X=x)+b\sum_{y\in S_{y}}y\Pr(Y=y)\\
+<p>It is instructive to go through the derivation of these results. Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables. Then, <span class="math display">\[
+\begin{aligned}
+E[aX+bY] &amp; =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}(ax+by)\Pr (X=x,Y=y)\\
+&amp; =\sum_{x\in S_{X}}\sum_{y\in S_{Y}}ax\Pr(X=x,Y=y)+\sum_{x\in S_{X}}\sum_{y\in S_{Y}}by\Pr(X=x,Y=y)\\
+&amp; =a\sum_{x\in S_{X}}x\sum_{y\in S_{Y}}\Pr(X=x,Y=y)+b\sum_{y\in S_{Y}}y\sum_{x\in S_{X}}\Pr(X=x,Y=y)\\
+&amp; =a\sum_{x\in S_{X}}x\Pr(X=x)+b\sum_{y\in S_{Y}}y\Pr(Y=y)\\
 &amp; =aE[X]+bE[Y]=a\mu_{X}+b\mu_{Y}.
-\end{align*}\]</span> The result for continuous random variables is similar. Effectively, the summations are replaced by integrals and the joint probabilities are replaced by the joint pdf.</p>
+\end{aligned}
+\]</span> The result for continuous random variables is similar. Effectively, the summations are replaced by integrals and the joint probabilities are replaced by the joint pdf.</p>
 <p>Next, let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete or continuous random variables. Then, using the definition of variance you get: <span class="math display">\[\begin{align*}
 \mathrm{var}(aX+bY) &amp; =E[(aX+bY-E[aX+bY])^{2}]\\
 &amp; =E[(aX+bY-a\mu_{X}-b\mu_{Y})^{2}]\\
@@ -1935,7 +1956,7 @@ Z\sim N(\mu_{Z},\sigma_{Z}^{2}),
 \]</span> where <span class="math inline">\(\mu_{Z}=a\mu_{X}+b\mu_{Y}\)</span> and <span class="math inline">\(\sigma_{Z}^{2}=a^{2}\sigma_{X}^{2}+b^{2}\sigma_{Y}^{2}+2ab\sigma_{XY}\)</span>.</p>
 </div>
 <p>This important result states that a linear combination of two normally distributed random variables is itself a normally distributed random variable. The proof of the result relies on the change of variables theorem from calculus and is omitted. Not all random variables have the nice property that their distributions are closed under addition.</p>
-<div id="exm-example248" class="theorem example">
+<div id="exm-example248b" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.52 (Portfolio of two assets) </strong></span>Consider a portfolio of two stocks <span class="math inline">\(A\)</span> (Amazon) and <span class="math inline">\(B\)</span> (Boeing) with investment shares <span class="math inline">\(x_{A}\)</span> and <span class="math inline">\(x_{B}\)</span> with <span class="math inline">\(x_{A}+x_{B}=1\)</span>. Let <span class="math inline">\(R_{A}\)</span> and <span class="math inline">\(R_{B}\)</span> denote the simple monthly returns on these assets, and assume that <span class="math inline">\(R_{A}\sim N(\mu_{A},\sigma_{A}^{2})\)</span> and <span class="math inline">\(R_{B}\sim N(\mu_{B},\sigma_{B}^{2})\)</span>. Furthermore, let <span class="math inline">\(\sigma_{AB}=\rho_{AB}\sigma_{A}\sigma_{B}=\mathrm{cov}(R_{A},R_{B})\)</span>. The portfolio return is <span class="math inline">\(R_{p}=x_{A}R_{A}+x_{B}R_{B}\)</span>, which is a linear function of two random variables. Using the properties of linear functions of random variables, you get: <span class="math display">\[\begin{align*}
 \mu_{p} &amp; =E[R_{p}]=x_{A}E[R_{A}]+x_{B}E[R_{B}]=x_{A}\mu_{A}+x_{B}\mu_{B}\\
 \sigma_{p}^{2} &amp; =\mathrm{var}(R_{p})=x_{A}^{2}\mathrm{var}(R_{A})+x_{B}^{2}\mathrm{var}(R_{B})+2x_{A}x_{B}\mathrm{cov}(R_{A},R_{B})\\
@@ -1984,10 +2005,12 @@ f\left(x_{1},x_{2},\ldots,x_{N}\right) &amp; =f(x_{1})f(x_{2})\cdots f(x_{N})\te
 <section id="dependence-concepts" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="dependence-concepts"><span class="header-section-number">2.3.4</span> Dependence concepts</h3>
 <p>In general, it is difficult to define dependence concepts for collections of more than two random variables. Dependence is typically only defined between pairwise random variables. Hence, covariance and correlation are also useful concepts when dealing with more than two random variables.</p>
-<p>For <span class="math inline">\(N\)</span> random variables <span class="math inline">\(X_{1},X_{2},\ldots,X_{N}\)</span>, with mean values <span class="math inline">\(\mu_{i}=E[X_{i}]\)</span> and variances <span class="math inline">\(\sigma_{i}^{2}=\mathrm{var}(X_{i})\)</span>, the pairwise covariances and correlations are defined as: <span class="math display">\[\begin{align*}
-\mathrm{cov}(X_{i},X_{j}) &amp; =\sigma_{ij}=E[(X_{i}-\mu_{i})(X_{j}-\mu_{i})],\\
-\mathrm{cov}(X_{i},X_{j}) &amp; =\rho_{ij}=\frac{\sigma_{ij}}{\sigma_{i}\sigma_{j}},
-\end{align*}\]</span> for <span class="math inline">\(i\neq j\)</span>. There are <span class="math inline">\(N(N-1)/2\)</span> pairwise covariances and correlations. Often, these values are summarized using matrix algebra in an <span class="math inline">\(N\times N\)</span> covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> and an <span class="math inline">\(N\times N\)</span> correlation matrix <span class="math inline">\(\mathbf{C}\)</span>: <span id="eq-covariance-matrix"><span class="math display">\[
+<p>For <span class="math inline">\(N\)</span> random variables <span class="math inline">\(X_{1},X_{2},\ldots,X_{N}\)</span>, with mean values <span class="math inline">\(\mu_{i}=E[X_{i}]\)</span> and variances <span class="math inline">\(\sigma_{i}^{2}=\mathrm{var}(X_{i})\)</span>, the pairwise covariances and correlations are defined as: <span class="math display">\[
+\begin{aligned}
+\mathrm{cov}(X_{i},X_{j}) &amp; =\sigma_{ij}=E[(X_{i}-\mu_{i})(X_{j}-\mu_{j})],\\
+\mathrm{cor}(X_{i},X_{j}) &amp; =\rho_{ij}=\frac{\sigma_{ij}}{\sigma_{i}\sigma_{j}},
+\end{aligned}
+\]</span> for <span class="math inline">\(i\neq j\)</span>. There are <span class="math inline">\(N(N-1)/2\)</span> pairwise covariances and correlations. Often, these values are summarized using matrix algebra in an <span class="math inline">\(N\times N\)</span> covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> and an <span class="math inline">\(N\times N\)</span> correlation matrix <span class="math inline">\(\mathbf{C}\)</span>: <span id="eq-covariance-matrix"><span class="math display">\[
 \begin{aligned}
 \boldsymbol{\Sigma} &amp; =\left(\begin{array}{cccc}
 \sigma_{1}^{2} &amp; \sigma_{12} &amp; \cdots &amp; \sigma_{1N}\\
@@ -2009,7 +2032,7 @@ f\left(x_{1},x_{2},\ldots,x_{N}\right) &amp; =f(x_{1})f(x_{2})\cdots f(x_{N})\te
 </section>
 <section id="linear-combinations-of-n-random-variables" class="level3" data-number="2.3.5">
 <h3 data-number="2.3.5" class="anchored" data-anchor-id="linear-combinations-of-n-random-variables"><span class="header-section-number">2.3.5</span> Linear combinations of <span class="math inline">\(N\)</span> random variables</h3>
-<p>Many of the results for manipulating a collection of random variables generalize in a straightforward way to the case of more than two random variables. The details of the generalizations are not important for our purposes. However, the following results will be used repeatedly throughout the book.</p>
+<p>Many of the results for manipulating a collection of random variables generalize in a straightforward way to the case of more than two random variables. The details of the generalizations are not important for this book. However, the following results will be used repeatedly throughout the book.</p>
 <div id="prp-linear-combination" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 2.10 (Linear combination of random variables) </strong></span>Let <span class="math inline">\(X_{1},X_{2},\ldots,X_{N}\)</span> denote a collection of <span class="math inline">\(N\)</span> random variables (discrete or continuous) with means <span class="math inline">\(\mu_{i}\)</span>, variances <span class="math inline">\(\sigma_{i}^{2}\)</span> and covariances <span class="math inline">\(\sigma_{ij}\)</span>. Define the new random variable <span class="math inline">\(Z\)</span> as a linear combination: <span class="math display">\[
 Z=a_{1}X_{1}+a_{2}X_{2}+\cdots+a_{N}X_{N}
@@ -2021,11 +2044,11 @@ Z=a_{1}X_{1}+a_{2}X_{2}+\cdots+a_{N}X_{N}
 \tag{2.42}\]</span></span> <span id="eq-variance-linear-combination"><span class="math display">\[
 \begin{aligned}
 \sigma_{Z}^{2} &amp; =\mathrm{var}(Z)=a_{1}^{2}\sigma_{1}^{2}+a_{2}^{2}\sigma_{2}^{2}+\cdots+a_{N}^{2}\sigma_{N}^{2}\\
-&amp; +2a_{1}a_{2}\sigma_{12}+2a_{1}a_{3}\sigma_{13}+\cdots+a_{1}a_{N}\sigma_{1N}\nonumber \\
-&amp; +2a_{2}a_{3}\sigma_{23}+2a_{2}a_{4}\sigma_{24}+\cdots+a_{2}a_{N}\sigma_{2N}\nonumber \\
+&amp; +2a_{1}a_{2}\sigma_{12}+2a_{1}a_{3}\sigma_{13}+\cdots+2a_{1}a_{N}\sigma_{1N}\nonumber \\
+&amp; +2a_{2}a_{3}\sigma_{23}+2a_{2}a_{4}\sigma_{24}+\cdots+2a_{2}a_{N}\sigma_{2N}\nonumber \\
 &amp; +\cdots+\nonumber \\
 &amp; +2a_{N-1}a_{N}\sigma_{(N-1)N}\nonumber \\
-&amp; =\sum_{i=1}^{N}a_{i}^{2}\sigma_{i}^{2}+2\sum_{i=1}^{N}\sum_{j\neq i}a_{i}a_{j}\sigma_{ij}.\nonumber
+&amp; =\sum_{i=1}^{N}a_{i}^{2}\sigma_{i}^{2}+\sum_{i=1}^{N}\sum_{j\neq i}a_{i}a_{j}\sigma_{ij}.\nonumber
 \end{aligned}
 \tag{2.43}\]</span></span></p>
 </div>
@@ -2063,13 +2086,13 @@ Z &amp; =cX_{3}+dX_{4},
 </section>
 <section id="further-reading-review-of-random-variables" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="further-reading-review-of-random-variables"><span class="header-section-number">2.4</span> Further Reading: Review of Random Variables</h2>
-<p>This material in this chapter is a selected survey of topics, with applications to finance, typically covered in an introductory probability and statistics course using calculus. A good textbook for such a course is <span class="citation" data-cites="degroot-2011">(<a href="references.html#ref-degroot-2011" role="doc-biblioref">DeGroot and Schervish 2011</a>)</span>. Chapter 1 of <span class="citation" data-cites="carmona-2014">(<a href="references.html#ref-carmona-2014" role="doc-biblioref">Carmona 2014</a>)</span> and the appendix of <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span> give a slightly more advanced review than is presented here. Two slightly more advanced books, oriented towards economics students, are <span class="citation" data-cites="amemiya-1994">(<a href="references.html#ref-amemiya-1994" role="doc-biblioref">Amemiya 1994</a>)</span> and <span class="citation" data-cites="goldberger-1991">(<a href="references.html#ref-goldberger-1991" role="doc-biblioref">Goldberger 1991</a>)</span>. Good introductory treatments of probability and statistics using R include <span class="citation" data-cites="dalgaard-2002">(<a href="references.html#ref-dalgaard-2002" role="doc-biblioref">Dalgaard 2002</a>)</span> and <span class="citation" data-cites="verzani-2005">(<a href="references.html#ref-verzani-2005" role="doc-biblioref">Verzani 2005</a>)</span>. <span class="citation" data-cites="pfaff-2013">(<a href="references.html#ref-pfaff-2013" role="doc-biblioref">Pfaff 2013</a>)</span> discusses some useful financial asset return distributions and their implementation in R.</p>
+<p>In this chapter I presented a selected survey of topics, with applications to finance, typically covered in an introductory probability and statistics course using calculus. A good textbook for such a course is <span class="citation" data-cites="degroot-2011">(<a href="references.html#ref-degroot-2011" role="doc-biblioref">DeGroot and Schervish 2011</a>)</span>. Chapter 1 of <span class="citation" data-cites="carmona-2014">(<a href="references.html#ref-carmona-2014" role="doc-biblioref">Carmona 2014</a>)</span> and the appendix of <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span> give a slightly more advanced review than I present here. Two slightly more advanced books, oriented towards economics students, are <span class="citation" data-cites="amemiya-1994">(<a href="references.html#ref-amemiya-1994" role="doc-biblioref">Amemiya 1994</a>)</span> and <span class="citation" data-cites="goldberger-1991">(<a href="references.html#ref-goldberger-1991" role="doc-biblioref">Goldberger 1991</a>)</span>. Good introductory treatments of probability and statistics using R include <span class="citation" data-cites="dalgaard-2002">(<a href="references.html#ref-dalgaard-2002" role="doc-biblioref">Dalgaard 2002</a>)</span> and <span class="citation" data-cites="verzani-2005">(<a href="references.html#ref-verzani-2005" role="doc-biblioref">Verzani 2005</a>)</span>. <span class="citation" data-cites="pfaff-2013">(<a href="references.html#ref-pfaff-2013" role="doc-biblioref">Pfaff 2013</a>)</span> discusses some useful financial asset return distributions and their implementation in R.</p>
 <div style="page-break-after: always;"></div>
 </section>
 <section id="exercises" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.5</span> Exercises</h2>
 <div id="exr-exercise1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2.1 </strong></span>Suppose <span class="math inline">\(X\)</span> is a normally distributed random variable with mean <span class="math inline">\(0.05\)</span> and variance <span class="math inline">\((0.10)^{2}.\)</span> That is, <span class="math inline">\(X\sim N(0.05,\,(0,10)^{2})\)</span>. Use the <code>pnorm()</code> and <code>qnorm()</code> functions in R to compute the following:</p>
+<p><span class="theorem-title"><strong>Exercise 2.1 </strong></span>Suppose <span class="math inline">\(X\)</span> is a normally distributed random variable with mean <span class="math inline">\(0.05\)</span> and variance <span class="math inline">\((0.10)^{2}.\)</span> That is, <span class="math inline">\(X\sim N(0.05,\,(0,10)^{2})\)</span>. Use the <code>pnorm()</code> and <code>qnorm()</code> functions in R to co(0.10)^{2})$ the following:</p>
 <ol type="1">
 <li><span class="math inline">\(\Pr(X\geq0.10)\)</span>, <span class="math inline">\(\Pr(X\leq-0.10)\)</span>.</li>
 <li><span class="math inline">\(\Pr(-0.05\leq X\leq0.15)\)</span>.</li>
@@ -2109,7 +2132,7 @@ Z &amp; =cX_{3}+dX_{4},
 <p><span class="theorem-title"><strong>Exercise 2.7 </strong></span>Let <span class="math inline">\(R_{t}\)</span> denote the simple monthly return and assume <span class="math inline">\(R_{t}\sim iid\,N(\mu,\sigma^{2}).\)</span> Consider the 2-period return <span class="math inline">\(R_{t}(2)=(1+R_{t})(1+R_{t-1})-1\)</span>.</p>
 <ol type="1">
 <li>Assuming that <span class="math inline">\(\mathrm{cov}(R_{t},R_{t-1})=0,\)</span> show that <span class="math inline">\(E[R_{t}R_{t-1}]=\mu^{2}.\)</span> Hint: use <span class="math inline">\(\mathrm{cov}(R_{t},R_{t-1})=E[R_{t}R_{t-1}]-E[R_{t}]E[R_{t-1}]\)</span>.</li>
-<li>Show that <span class="math inline">\(E[R_{t}(2)]=(1+\mu^{2})-1\)</span>.</li>
+<li>Show that <span class="math inline">\(E[R_{t}(2)]=(1+\mu)^2-1\)</span>.</li>
 <li>Is <span class="math inline">\(R_{t}(2)\)</span> normally distributed? Justify your answer.</li>
 </ol>
 </div>
@@ -2135,7 +2158,7 @@ Z &amp; =cX_{3}+dX_{4},
 <p><span class="theorem-title"><strong>Exercise 2.10 </strong></span>In this question, you will examine the chi-square and Students t distributions. A chi-square random variable with <span class="math inline">\(n\)</span> degrees of freedom, denoted <span class="math inline">\(X\sim\chi_{n}^{2},\)</span> is defined as <span class="math inline">\(X=Z_{1}^{2}+Z_{2}^{2}+\cdots+Z_{n}^{2}\)</span> where <span class="math inline">\(Z_{1},Z_{2},\ldots,Z_{n}\)</span> are <span class="math inline">\(iid\,N(0,1)\)</span> random variables. Notice that <span class="math inline">\(X\)</span> only takes positive values. A Student’s t random variable with <span class="math inline">\(n\)</span> degrees of freedom, denoted <span class="math inline">\(t\sim t_{n}\)</span>, is defined as <span class="math inline">\(t=Z/\sqrt{X/n}\)</span>, where <span class="math inline">\(Z\sim N(0,1)\)</span>, <span class="math inline">\(X\sim\chi_{n}^{2}\)</span> and <span class="math inline">\(Z\)</span> is independent of <span class="math inline">\(X\)</span>. The Student’s t distribution is similar to the standard normal except that it has fatter tails.</p>
 <ol type="1">
 <li>On the same graph, plot the probability curves of chi-squared distributed random variables with 1, 2, 5 and 10 degrees of freedom. Use different colors and line styles for each curve. Hint: In R the density of the chi-square distribution is computed using the function <code>dchisq()</code>.</li>
-<li>On the same graph, plot the probability curves of Student’s t distributed random variables with 1, 2, 5 and 10 degrees of freedom. Also include the probability curve for the standard normal distribution. Use different colors and line styles for each curve. Hint: In R the density of the chi-square distribution is computed using the function <code>dt()</code>.</li>
+<li>On the same graph, plot the probability curves of Student’s t distributed random variables with 1, 2, 5 and 10 degrees of freedom. Also include the probability curve for the standard normal distribution. Use different colors and line styles for each curve. Hint: In R the density of the Student’s t distribution is computed using the function <code>dt()</code>.</li>
 </ol>
 </div>
 <div id="exr-exercise11" class="theorem exercise">
@@ -2188,9 +2211,9 @@ Z &amp; =cX_{3}+dX_{4},
 <div id="exr-exercise12" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2.12 </strong></span>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be distributed bivariate normal with <span class="math inline">\(\mu_{X}=0.05\)</span>, <span class="math inline">\(\mu_{Y}=0.025\)</span>, <span class="math inline">\(\sigma_{X}=0.10\)</span>, and <span class="math inline">\(\sigma_{Y}=0.05\)</span>.</p>
 <ol type="1">
-<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=0.9\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(Pr(X\leq,\,Y\leq0)\)</span>.</li>
-<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=-0.9\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(Pr(X\leq,\,Y\leq0)\)</span>.</li>
-<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=0\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(Pr(X\leq,\,Y\leq0)\)</span>.</li>
+<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=0.9\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(\Pr(X\leq0,\,Y\leq0)\)</span>.</li>
+<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=-0.9\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(\Pr(X\leq0,\,Y\leq0)\)</span>.</li>
+<li>Using R package <strong>mvtnorm</strong> function <code>rmvnorm()</code>, simulate 100 observations from the bivariate normal distribution with <span class="math inline">\(\rho_{XY}=0\)</span>. Using the <code>plot()</code> function create a scatterplot of the observations and comment on the direction and strength of the linear association. Using the function <code>pmvnorm()</code>, compute the joint probability <span class="math inline">\(\Pr(X\leq0,\,Y\leq0)\)</span>.</li>
 </ol>
 </div>
 

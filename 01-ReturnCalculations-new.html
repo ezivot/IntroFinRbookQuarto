@@ -327,13 +327,13 @@ div.csl-indent {
 </header>
 
 <!-- \mainmatter -->
-<p>Updated: September 1, 2026 Copyright © Eric Zivot 2026</p>
+<p>Updated: December 8, 2026 Copyright © Eric Zivot 2026</p>
 <p>Asset returns are the fundamental object of study in this book and in this chapter I review many important definitions and properties of asset returns with an emphasis on equity returns. It is important to understand the different ways in which asset returns are calculated as they impact model choices for asset returns. For example, simple returns are most commonly used for money and portfolio calculations in practice. However, simple returns have some undesirable properties for time aggregation that make mathematical and statistical modeling difficult. Continuously compounded returns, in contrast, have nicer aggregation properties that make mathematical and statistical modeling easier.</p>
 <p>This chapter is organized as follows. In <a href="#sec-TimeValueMoney"><span>Section&nbsp;1.1</span></a> I cover basic time value of money calculations. In <a href="#sec-AssetReturnCalculations"><span>Section&nbsp;1.2</span></a> I cover asset return calculations, including both simple and continuously compounded returns. I define portfolios and detail portfolio return calculations in <a href="#sec-portfolios-and-portfolio-returns"><span>Section&nbsp;1.3</span></a>. In <a href="#sec-ReturnCalculationsR"><span>Section&nbsp;1.4</span></a> I illustrate asset return calculations using R.</p>
 <p>In this chapter I use the following R packages: <strong>ggplot2</strong>, <strong>introcompfinr</strong>, <strong>methods</strong>, <strong>PerformanceAnalytics</strong>, <strong>quantmod</strong>, <strong>xts</strong>, and <strong>zoo</strong>. Make sure these packages are installed and loaded before replicating the chapter examples.</p>
 <section id="sec-TimeValueMoney" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="sec-TimeValueMoney"><span class="header-section-number">1.1</span> The Time Value of Money</h2>
-<p>In this section I review basic time value of money calculations. The concepts of future value, present value and the compounding of interest are defined and discussed.</p>
+<p>In this section I review basic time value of money calculations. I define and discuss the concepts of future value, present value and the compounding of interest.</p>
 <section id="future-value-present-value-and-simple-interest" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="future-value-present-value-and-simple-interest"><span class="header-section-number">1.1.1</span> Future value, present value and simple interest</h3>
 <p>I start with the definition of the <em>future value</em> of an investment.</p>
@@ -345,10 +345,10 @@ FV_{n}=\$V(1+R)\times\cdots\times(1+R)=\$V(1+R)^{n}.
 <p>Over the first year, <span class="math inline">\(\$V\)</span> grows to <span class="math inline">\(\$V(1+R)=\$V+\$V\times R\)</span> which represents the initial principal <span class="math inline">\(\$V\)</span> plus the payment of simple interest <span class="math inline">\(\$V\times R\)</span> for the year. Over the second year, the new principal <span class="math inline">\(\$V(1+R)\)</span> grows to <span class="math inline">\(\$V(1+R)(1+R)=\$V(1+R)^{2},\)</span> and so on.</p>
 <div id="exm-example0101" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.1 (Future value with simple interest) </strong></span>Consider putting $1,000 in an interest checking account that pays a simple annual percentage rate of 3%. The future value after <span class="math inline">\(n=1,5\)</span> and 10 years is, respectively, <span class="math display">\[\begin{align*}
-FV_{1} &amp; =\$1,000\cdot(1.03)^{1}=\$,1030,\\
+FV_{1} &amp; =\$1,000\cdot(1.03)^{1}=\$1,030,\\
 FV_{5} &amp; =\$1,000\cdot(1.03)^{5}=\$1,159.27,\\
 FV_{10} &amp; =\$1,000\cdot(1.03)^{10}=\$1,343.92.
-\end{align*}\]</span> Over the first year, $30 in interest is accrued; over three years, $159.27 in interest is accrued; over five years, $343.92 in interest is accrued. These calculations are easy to perform in R:</p>
+\end{align*}\]</span> Over the first year, $30 in interest is accrued; over five years, $159.27 in interest is accrued; over ten years, $343.92 in interest is accrued. These calculations are easy to perform in R:</p>
 </div>
 <div class="cell">
 <details open="">
@@ -417,14 +417,14 @@ FV_{n}^{c}=\lim_{m\rightarrow\infty}\$V\cdot\left(1+\frac{R}{m}\right)^{m\cdot n
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>V <span class="ot">=</span> <span class="dv">1000</span> </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>R <span class="ot">=</span> <span class="fl">0.1</span> </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">356</span>, <span class="dv">10000</span>) </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">365</span>, <span class="dv">10000</span>) </span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>FV <span class="ot">=</span> V<span class="sc">*</span>(<span class="dv">1</span> <span class="sc">+</span> R<span class="sc">/</span>m)<span class="sc">^</span>(m) </span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">cbind</span>(m, FV), <span class="at">digits=</span><span class="dv">7</span>)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          m       FV</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,]     1 1100.000</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,]     2 1102.500</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,]     4 1103.813</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,]   356 1105.155</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,]   365 1105.156</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5,] 10000 1105.170</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
@@ -447,9 +447,13 @@ n  =\frac{1}{R}\ln\left(\frac{FV_{n}}{V}\right).
 </section>
 <section id="effective-annual-rate" class="level3" data-number="1.1.3">
 <h3 data-number="1.1.3" class="anchored" data-anchor-id="effective-annual-rate"><span class="header-section-number">1.1.3</span> Effective annual rate</h3>
-<p>I now consider the relationship between simple interest rates, periodic rates, effective annual rates and continuously compounded rates. Suppose an investment pays a periodic interest rate of 2% each quarter. This gives rise to a simple annual rate of 8% (2% <span class="math inline">\(\times\)</span> 4 quarters). At the end of the year, $1,000 invested accrues to: <span class="math display">\[\$1000\cdot\left(1+\frac{0.08}{4}\right)^{4\cdot1}=\$1082.40.\]</span> Here, compounding the periodic rate 2% for 4 quarters produces $82.20 of interest on a $1,000 investment. What simple interest rate <span class="math inline">\(R_A\)</span>, compounded once per year, would produce the same amount of interest? This <em>effective annual rate</em>, <span class="math inline">\(R_{A}\)</span>, is determined by the relationship: <span class="math display">\[\$1,000\cdot(1+R_{A})=\$1,082.40.\]</span> Solving for <span class="math inline">\(R_{A}\)</span> gives: <span class="math display">\[
-R_{A}=\frac{\$1,082.40}{\$1,000}-1=0.0824,
-\]</span> or <span class="math inline">\(R_{A}=8.24\%.\)</span> Here, the effective annual rate 8.4% is the simple interest rate with annual compounding that gives the same future value as the simple rate 8% compounded four times per year. The effective annual rate is greater than the simple annual to account for the payment of interest on interest.</p>
+<p>I now consider the relationship between simple interest rates, periodic rates, effective annual rates and continuously compounded rates. Suppose an investment pays a periodic interest rate of 2% each quarter. This gives rise to a simple annual rate of 8% (2% <span class="math inline">\(\times\)</span> 4 quarters). At the end of the year, $1,000 invested accrues to: <span class="math display">\[
+\$1,000\cdot\left(1+\frac{0.08}{4}\right)^{4\cdot1}=\$1082.43.
+\]</span> Here, compounding the periodic rate 2% for 4 quarters produces $82.43 of interest on a $1,000 investment. What simple interest rate <span class="math inline">\(R_A\)</span>, compounded once per year, would produce the same amount of interest? This <em>effective annual rate</em>, <span class="math inline">\(R_{A}\)</span>, is determined by the relationship: <span class="math display">\[
+\$1,000\cdot(1+R_{A})=\$1,082.43.
+\]</span> Solving for <span class="math inline">\(R_{A}\)</span> gives: <span class="math display">\[
+R_{A}=\frac{\$1,082.43}{\$1,000}-1=0.0824,
+\]</span> or <span class="math inline">\(R_{A}=8.24\%.\)</span> Here, the effective annual rate 8.24% is the simple interest rate with annual compounding that gives the same future value as the simple rate 8% compounded four times per year. The effective annual rate is greater than the simple annual to account for the payment of interest on interest.</p>
 <p>The general relationship between the simple annual rate <span class="math inline">\(R\)</span> with interest compounded <span class="math inline">\(m\)</span> times per year and the effective annual rate, <span class="math inline">\(R_{A}\)</span>, compounded once per year is given in the following definition.</p>
 <div id="def-effectiveAnnualRate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.3 (Effective annual rate) </strong></span>Let <span class="math inline">\(R\)</span> be a simple annual interest rate with interest compounded <span class="math inline">\(m\)</span> times per year and let <span class="math inline">\(R_{A}\)</span> be the effective annual rate. The relationship between the simple annual rate and the effective annual rate is given by:</p>
@@ -478,7 +482,7 @@ R =\ln(1+R_{A}).
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,]     1 1100.000 0.1000000</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,]     2 1102.500 0.1025000</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,]     4 1103.813 0.1038129</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,]   356 1105.155 0.1051554</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,]   365 1105.156 0.1051558</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5,] 10000 1105.170 0.1051704</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
@@ -492,7 +496,7 @@ R =\ln(1+R_{A}).
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 <div id="exm-example0105" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 1.5 (Determine continuously compounded rate from effective annual rate) </strong></span>Suppose an investment pays a periodic interest rate of 5% every six months (<span class="math inline">\(m=2,R/2=0.05\)</span>). In the market this would be quoted as having an annual percentage rate, <span class="math inline">\(R_{A}\)</span>, of 10%. An investment of $100 yields <span class="math inline">\(\$100\cdot(1.05)^{2}=\$110.25\)</span> after one year. The effective annual rate, <span class="math inline">\(R_{A}\)</span>, is then 10.25%. To find the continuously compounded simple rate that gives the same future value as investing at the effective annual rate you solve: <span class="math inline">\(R=\ln(1.1025)=0.09758.\)</span> That is, if interest is compounded continuously at a simple annual rate of 9.758% then $100 invested today would grow to <span class="math inline">\(\$100\cdot e^{0.09758}=\$110.25\)</span></p>
+<p><span class="theorem-title"><strong>Example 1.5 (Determine continuously compounded rate from effective annual rate) </strong></span>Suppose an investment pays a periodic interest rate of 5% every six months (<span class="math inline">\(m=2,R/2=0.05\)</span>). In the market this would be quoted as having a simple annual rate, <span class="math inline">\(R\)</span>, of 10%. An investment of $100 yields <span class="math inline">\(\$100\cdot(1.05)^{2}=\$110.25\)</span> after one year. The effective annual rate, <span class="math inline">\(R_{A}\)</span>, is then 10.25%. To find the continuously compounded simple rate that gives the same future value as investing at the effective annual rate you solve: <span class="math inline">\(R=\ln(1.1025)=0.09758.\)</span> That is, if interest is compounded continuously at a simple annual rate of 9.758% then $100 invested today would grow to <span class="math inline">\(\$100\cdot e^{0.09758}=\$110.25\)</span></p>
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </section>
@@ -512,7 +516,7 @@ R =\ln(1+R_{A}).
 <p><em>Exchange Traded Funds and Notes</em></p>
 <p>An <em>exchange traded fund</em> (ETF) is similar in many ways to a mutual fund, except that an ETF can be bought and sold throughout the day on stock exchanges. Most ETFs are index funds, that is, they hold the same securities in the same proportions as a certain stock market index or bond market index. The most popular ETFs in the U.S. replicate the S&amp;P 500 Index, the total market index, the NASDAQ-100 index, the price of gold, the “growth” stocks in the Russell 1000 Index, or the index of the largest technology companies. ETNs are similar to ETFs. The main companies issuing ETFs and ETNs are Barclays Capital Inc.&nbsp;(iPath), BlackRock (iShares), Credit Swisse, Direxion, StateStreet (SPDR), Invesco (PowerShares), and ProShares. Each of these companies provide online information on their ETFs and ETNs. You can easily find ETFs and ETNs for particular asset categories and investment strategies at www.etf.com.</p>
 <p><em>Derivative Securities</em></p>
-<p>A <em>derivative security</em> is an asset whose value is derived from the behavior of other underlying assets such as bonds, stocks, ETFs, etc. Common derivative securities are forwards, futures, options and swaps. I will not consider derivative securities is this book.</p>
+<p>A <em>derivative security</em> is an asset whose value is derived from the behavior of other underlying assets such as bonds, stocks, ETFs, etc. Common derivative securities are forwards, futures, options and swaps. I will not consider derivative securities in this book.</p>
 <p>Information and historical price data on many publicly traded assets is freely available at https://finance.yahoo.com/.</p>
 </section>
 <section id="simple-returns" class="level3" data-number="1.2.2">
@@ -522,7 +526,7 @@ R(t_{0},t_{1})=\frac{P_{t_{1}}-P_{t_{0}}}{P_{t_{0}}}.
 \tag{1.12}\]</span></span> The time between <span class="math inline">\(t_{0}\)</span> and <span class="math inline">\(t_{1}\)</span> is called the <em>holding period</em> and <a href="#eq-holding-period-return">Equation&nbsp;<span>1.12</span></a> is called the <em>holding period return</em>. In principle, the holding period can be any amount of time: one second, five minutes, eight hours, two days six minutes and two seconds, fifteen years, etc.. To simplify matters, in this chapter and throughout the book I will assume that the holding period is some increment of calendar time; e.g., one day, one month or one year. In particular, I will often assume a default holding period of one month.</p>
 <div id="def-simpleNetReturn" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.4 (Simple net return) </strong></span>Let <span class="math inline">\(P_{t}\)</span> denote the price at the end of month <span class="math inline">\(t\)</span> of an asset that pays no dividends and let <span class="math inline">\(P_{t-1}\)</span> denote the price at the end of month <span class="math inline">\(t-1\)</span>. Then the one-month <em>simple net return</em> on an investment in the asset between months <span class="math inline">\(t-1\)</span> and <span class="math inline">\(t\)</span> is defined as: <span id="eq-simple-net-return"><span class="math display">\[
-R_{t}=\frac{P_{t}-P_{t-1}}{P_{t-1}}=\Delta P_{t}.
+R_{t}=\frac{P_{t}-P_{t-1}}{P_{t-1}}=\%\Delta P_{t}.
 \tag{1.13}\]</span></span> Writing <span class="math inline">\((P_{t}-P_{t-1})/P_{t-1}=P_{t}/P_{t-1}-1\)</span>, the <em>simple gross return</em> is defined as: <span id="eq-simple-gross-return"><span class="math display">\[
 1+R_{t}=\frac{P_{t}}{P_{t-1}}.
 \tag{1.14}\]</span></span></p>
@@ -632,8 +636,8 @@ R_{t}^{\textrm{total}}=\frac{P_{t}+D_{t}-P_{t-1}}{P_{t-1}}=\frac{P_{t}-P_{t-1}}{
 <p><span class="theorem-title"><strong>Example 1.8 (Compute total return when dividends are paid) </strong></span>Consider a one-month investment in Microsoft stock. Suppose you buy the stock in month <span class="math inline">\(t-1\)</span> at <span class="math inline">\(P_{t-1}=\$85\)</span> and sell the stock the next month for <span class="math inline">\(P_{t}=\$90\)</span>. Further assume that Microsoft pays a $1 dividend between months <span class="math inline">\(t-1\)</span> and <span class="math inline">\(t\)</span>. The capital gain, dividend yield and total return are then: <span class="math display">\[\begin{align*}
 R_{t} &amp; =\frac{\$90+\$1-\$85}{\$85}=\frac{\$90-\$85}{\$85}+\frac{\$1}{\$85}\\
 &amp; =0.0588+0.0118\\
-&amp; =0.0707.
-\end{align*}\]</span> The one-month investment in Microsoft yields a 7.07% per month total return. The capital gain component is <span class="math inline">\(5.88\%\)</span> and the dividend yield component is 1.18%</p>
+&amp; =0.0706.
+\end{align*}\]</span> The one-month investment in Microsoft yields a 7.06% per month total return. The capital gain component is <span class="math inline">\(5.88\%\)</span> and the dividend yield component is 1.18%</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </section>
@@ -684,7 +688,7 @@ R_{t}^{\textrm{Real}}=\frac{1.0588}{1.01}-1=0.0483.
 \tag{1.25}\]</span></span></p>
 <p>Hence, the after tax return is the before tax return multiplied by one minus the tax rate.</p>
 <div id="exm-example0110b" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 1.10 (Compute after tax return) </strong></span>Let <span class="math inline">\(V_{t}=\$100\)</span>, <span class="math inline">\(R_{t}=0.05\)</span>, and <span class="math inline">\(\tau=0.20\)</span>. Then the after tax return is <span class="math display">\[R_{t}^{Atax} = (0.05)(1-0.20) = (0.05)(0.80) = 0.04.  \]</span> The amount paid in taxes is <span class="math inline">\(\$1000\times(0.05)\times(0.2)=\$10\)</span>, and the after tax profit is <span class="math inline">\(\$50 - \$10 = \$40\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="theorem-title"><strong>Example 1.10 (Compute after tax return) </strong></span>Let <span class="math inline">\(V_{t}=\$100\)</span>, <span class="math inline">\(R_{t}=0.05\)</span>, and <span class="math inline">\(\tau=0.20\)</span>. Then the after tax return is <span class="math display">\[R_{t}^{Atax} = (0.05)(1-0.20) = (0.05)(0.80) = 0.04.  \]</span> The amount paid in taxes is <span class="math inline">\(\$100\times(0.05)\times(0.2)=\$1\)</span>, and the after tax profit is <span class="math inline">\(\$5 - \$1 = \$4\)</span> (4% of $100). <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </section>
 <section id="sec-return-on-foreign-investment" class="level4" data-number="1.2.2.6">
@@ -752,19 +756,19 @@ R_{A}=(1+R)^{12}-1.
 </div>
 <p>In the above example, it is important to recognize that this annualization calculation assumes the same monthly return <span class="math inline">\(R\)</span> for each of the 12 months. This can be highly inaccurate and misleading if the actual future monthly returns are much different than <span class="math inline">\(R\)</span>. The following examples illustrate.</p>
 <div id="exm-example0111" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 1.13 (Compute annualized return from one-month return) </strong></span>In the first example, the one-month return, <span class="math inline">\(R_{t}\)</span>, on Microsoft stock was 5.88%. If you assume that you can get this return for 12 months then the annualized return is: <span class="math inline">\(R_{A}=(1.0588)^{12}-1=1.9850-1=0.9850,\)</span> or 98.50% per year. Pretty good! However, this is likely to be highly inaccurate since getting 5% every month for a year is highly unlikely for a risky stock like Microsoft.</p>
+<p><span class="theorem-title"><strong>Example 1.13 (Compute annualized return from one-month return) </strong></span>In the first example, the one-month return, <span class="math inline">\(R_{t}\)</span>, on Microsoft stock was 5.88%. If you assume that you can get this return for 12 months then the annualized return is: <span class="math inline">\(R_{A}=(1.0588)^{12}-1=1.9850-1=0.9850,\)</span> or 98.50% per year. Pretty good! However, this is likely to be highly inaccurate since getting 5.88% every month for a year is highly unlikely for a risky stock like Microsoft.</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>Now, consider a two-month investment with return <span class="math inline">\(R_{t}(2).\)</span> If you assume that you receive the same two-month return <span class="math inline">\(R(2)=R_{t}(2)\)</span> for the next six two-month periods, then the gross and net annual returns are: <span class="math display">\[\begin{align*}
 1+R_{A} &amp; =(1+R(2))^{6},\\
 R_{A} &amp; =(1+R(2))^{6}-1.
-\end{align*}\]</span> Here the annual gross return is defined as the two-month return compounded for 6 months.</p>
+\end{align*}\]</span> Here the annual gross return is defined as the two-month return compounded for 6 two-month periods.</p>
 <div id="exm-example0112" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 1.14 (Compute annualized return from two-month return) </strong></span>Suppose the two-month return, <span class="math inline">\(R_{t}(2),\)</span> on Microsoft stock is 12.5%. If you assume that you can get this two-month return for the next 6 two-month periods then the annualized return is: <span class="math inline">\(R_{A}=(1.1250)^{6}-1=2.0273-1=1.0273,\)</span> or 102.73% per year. As with the previous example, this result is likely to be inaccurate as it is highly unlikely to get 12.5% every two months for the rest of the year.</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-example0112b" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 1.15 (Compute annualized return from 6 two-month returns) </strong></span>Suppose your investment horizon is two years. That is, you start your investment at month <span class="math inline">\(t-24\)</span> and cash out at month <span class="math inline">\(t\)</span>. The two-year gross return is then <span class="math inline">\(1+R_{t}(24)=P_{t}/P_{t-24}\)</span>. What is the annual return on this two-year investment? The process is the same as computing the effective annual rate. To determine the annual return you solve the following relationship for <span class="math inline">\(R_{A}\)</span>: <span class="math display">\[\begin{align*}
+<p><span class="theorem-title"><strong>Example 1.15 (Compute annualized return from two-year return) </strong></span>Suppose your investment horizon is two years. That is, you start your investment at month <span class="math inline">\(t-24\)</span> and cash out at month <span class="math inline">\(t\)</span>. The two-year gross return is then <span class="math inline">\(1+R_{t}(24)=P_{t}/P_{t-24}\)</span>. What is the annual return on this two-year investment? The process is the same as computing the effective annual rate. To determine the annual return you solve the following relationship for <span class="math inline">\(R_{A}\)</span>: <span class="math display">\[\begin{align*}
 (1+R_{A})^{2} &amp; =1+R_{t}(24)\Rightarrow\\
 R_{A} &amp; =\left(1+R_{t}(24)\right)^{1/2}-1.
 \end{align*}\]</span> In this case, the annual return is compounded twice to get the two-year return and the relationship is then solved for the annual return.</p>
@@ -789,7 +793,7 @@ R_{A}=(1.800)^{1/2}-1=1.3416-1=0.3416
 \]</span> As a measure of average investment performance, the geometric average return is preferred to the arithmetic average return. To see why, consider a two-month investment horizon with monthly returns <span class="math inline">\(R_{1}=0.5\)</span> and <span class="math inline">\(R_{2}=-0.5\)</span>. One dollar invested over these two months grows to <span class="math display">\[
 (1+R_{1})(1+R_{2})=(1.5)(0.5)=0.75,
 \]</span> for a two-period return of <span class="math inline">\(R(2)=0.75-1=-0.25\)</span>. Hence, the two-month investment loses 25%. The arithmetic average return is <span class="math display">\[\bar{R}^{Arith}=\frac{1}{2}\left(0.5+(-0.5)\right)=0.\]</span> As a measure of investment performance, this is misleading because the investment loses money over the two-month horizon. The average return indicates the investment breaks even. The geometric average return is <span class="math display">\[\bar{R}^{Geo}=\left[(1.5)(0.5)\right]^{1/2}-1=-0.134.\]</span> This is a more accurate measure of investment performance because it indicates that the investment eventually loses money. In addition, the compound two-month return using <span class="math inline">\(\bar{R}^{Geo}=-0.134\)</span> is equal to <span class="math inline">\(R(2)=-0.25.\)</span></p>
-<p>While the arithmetic average return may not be the most appropriate measure of actual average investment performance, you shall see in the following chapters that it is a useful estimate of expected performance.</p>
+<p>While the arithmetic average return may not be the most appropriate measure of actual average investment performance, you will see in the following chapters that it is a useful estimate of expected performance.</p>
 </section>
 </section>
 <section id="continuously-compounded-returns" class="level3" data-number="1.2.3">
@@ -805,7 +809,7 @@ r_{t}=\ln(1+R_{t})=\ln\left(\frac{P_{t}}{P_{t-1}}\right),
 <p>To see why <span class="math inline">\(r_{t}\)</span> is called the continuously compounded return, take the exponential of both sides of <a href="#eq-cc-return">Equation&nbsp;<span>1.29</span></a> to give: <span class="math display">\[
 e^{r_{t}}=1+R_{t}=\frac{P_{t}}{P_{t-1}}.
 \]</span> Rearranging and solving for <span class="math inline">\(P_{t}\)</span> gives <span class="math display">\[
-P_{t}=P_{t-1}e^{r_{t}}=P_{t-t}(1+R_{t}),
+P_{t}=P_{t-1}e^{r_{t}}=P_{t-1}(1+R_{t}),
 \]</span> so that <span class="math inline">\(r_{t}\)</span> is the continuously compounded growth rate in prices between months <span class="math inline">\(t-1\)</span> and <span class="math inline">\(t\)</span>. This is to be contrasted with <span class="math inline">\(R_{t}\)</span>, which is the simple growth rate in prices between months <span class="math inline">\(t-1\)</span> and <span class="math inline">\(t\)</span> without any compounding. As a result, <span class="math inline">\(r_{t}\)</span> is always smaller than <span class="math inline">\(R_{t}\)</span>.</p>
 <p>Using the result <span class="math inline">\(\ln\left(x/y\right)=\ln(x)-\ln(y)\)</span> you can alternatively compute the continuously compounded return as: <span id="eq-cc-return2"><span class="math display">\[
 r_{t} =\ln\left(\frac{P_{t}}{P_{t-1}}\right) =\ln(P_{t})-\ln(P_{t-1}) = p_{t}-p_{t-1},
@@ -814,7 +818,8 @@ r_{t} =\ln\left(\frac{P_{t}}{P_{t-1}}\right) =\ln(P_{t})-\ln(P_{t-1}) = p_{t}-p_
 r_{t}=\mathrm{ln}(1+R_{t})\approx R_{t}
 \]</span>. ::: The above result can be derived using a first order Taylor series approximation to the function <span class="math inline">\(f(x)=\mathrm{ln}(1+x).\)</span> Recall, for a continuous and differentiable function <span class="math inline">\(f(x)\)</span> the <em>first order Taylor series approximation</em> of <span class="math inline">\(f(x)\)</span> about the point <span class="math inline">\(x=x_{0}\)</span> is <span id="eq-taylor-series"><span class="math display">\[
 f(x)=f(x_{0})+f^{\prime}(x_{0})(x-x_{0})+\mathrm{remainder},
-\tag{1.31}\]</span></span> where <span class="math inline">\(f^{\prime}(x_{0})\)</span> denotes the derivative of <span class="math inline">\(f(x)\)</span> evaluated at <span class="math inline">\(x_{0}\)</span>. Let <span class="math inline">\(f(x)=\mathrm{ln}(1+x)\)</span> and set <span class="math inline">\(x_{0}=0\)</span>. Then <span class="math display">\[
+\tag{1.31}\]</span></span> where <span class="math inline">\(f^{\prime}(x_{0})\)</span> denotes the derivative of <span class="math inline">\(f(x)\)</span> evaluated at <span class="math inline">\(x_{0}\)</span>. Let <span class="math inline">\(f(x)=\mathrm{ln}(1+x)\)</span> and set <span class="math inline">\(x_{0}=0\)</span>. Then <span class="math inline">\(f(0)=\mathrm{ln}(1)=0\)</span> and <span class="math inline">\(f^{\prime}(x)=1/(1+x)\)</span>, so <span class="math inline">\(f^{\prime}(0)=1\)</span>, and <span class="math display">\[
+\mathrm{ln}(1+x)=f(0)+f^{\prime}(0)(x-0)+\mathrm{remainder}=x+\mathrm{remainder}.
 \]</span> Using the first order Taylor series approximation <a href="#eq-taylor-series">Equation&nbsp;<span>1.31</span></a>, the remainder term is small when <span class="math inline">\(x\approx0\)</span> and <span class="math inline">\(\mathrm{ln}(1+x)\approx x\)</span> when <span class="math inline">\(x\approx0.\)</span></p>
 <div id="exm-example0114" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 1.17 (Compute continuously compounded returns) </strong></span>Using the price and return data from <a href="#exm-example0106">Example&nbsp;<span>1.6</span></a>, the continuously compounded monthly return on Microsoft stock can be computed in two ways: <span class="math display">\[\begin{eqnarray*}
@@ -838,7 +843,7 @@ R_{t}=e^{r_{t}}-1.
 <p><span class="theorem-title"><strong>Example 1.18 (Determine simple returns from continuously compounded returns) </strong></span>In the previous example, the continuously compounded monthly return on Microsoft stock is <span class="math inline">\(r_{t}=5.71\%\)</span>. The simple net return is then: <span class="math inline">\(R_{t}=e^{.0571}-1=0.0588.\)</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>For asset return modeling and statistical analysis it is often more convenient to use continuously compounded returns than simple returns. One reason is that continuously compounded returns take values on the entire real line, <span class="math inline">\(-\infty &lt; r_{t} &lt; \infty\)</span>, whereas simple returns are only defined for values larger than -1, <span class="math inline">\(-1 \le R_{t} &lt; \infty\)</span>. Another reason is due to the additivity property of multi-period continuously compounded returns discussed in the next sub-section.</p>
+<p>For asset return modeling and statistical analysis it is often more convenient to use continuously compounded returns than simple returns. One reason is that continuously compounded returns take values on the entire real line, <span class="math inline">\(-\infty &lt; r_{t} &lt; \infty\)</span>, whereas simple returns are only defined for values greater than or equal to -1, <span class="math inline">\(-1 \le R_{t} &lt; \infty\)</span>. Another reason is due to the additivity property of multi-period continuously compounded returns discussed in the next sub-section.</p>
 </section>
 <section id="multi-period-returns-1" class="level4" data-number="1.2.3.2">
 <h4 data-number="1.2.3.2" class="anchored" data-anchor-id="multi-period-returns-1"><span class="header-section-number">1.2.3.2</span> Multi-period returns</h4>
@@ -894,9 +899,9 @@ r_{t}^{\textrm{Real}}=\ln(1+R_{t}^{\textrm{Real}}).
 \tag{1.35}\]</span></span> where <span class="math inline">\(r_{t}=\ln(P_{t})-\ln(P_{t-1})=\ln(1+R_{t})\)</span> is the nominal continuously compounded one-period return and <span class="math inline">\(\pi_{t}^{c}=\ln(CPI_{t})-\ln(CPI_{t-1})=\ln(1+\pi_{t})\)</span> is the one-period continuously compounded growth rate in the general price level (continuously compounded one-period inflation rate). Hence, the real continuously compounded return is simply the nominal continuously compounded return minus the the continuously compounded inflation rate.</p>
 <div id="exm-example0119" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 1.21 (Compute continuously compounded real returns) </strong></span>From Example <a href="#exm-example0110">Example&nbsp;<span>1.9</span></a>, the nominal simple return is <span class="math inline">\(R_{t}=0.0588\)</span>, the monthly inflation rate is <span class="math inline">\(\pi_{t}=0.01\)</span>, and the real simple return is <span class="math inline">\(R_{t}^{\textrm{Real}}=0.0483.\)</span> Using <a href="#eq-cc-return-real">Equation&nbsp;<span>1.34</span></a>, the real continuously compounded return is: <span class="math display">\[
-r\_{t}^{^\textrm{Real}}=\ln(1+R\_{t}{\textrm{Real}})=\ln(1.0483)=0.047.
+r_{t}^{^\textrm{Real}}=\ln(1+R_{t}^{\textrm{Real}})=\ln(1.0483)=0.047.
 \]</span> Equivalently, using (<a href="#eq-cc-return-real-2">Equation&nbsp;<span>1.35</span></a>) the real return may also be computed as: <span class="math display">\[
-r_{t}^{\textrm{Real}}=r_{t}-\pi_{t}{c}=\ln(1.0588)-\ln(1.01)=0.047.
+r_{t}^{\textrm{Real}}=r_{t}-\pi_{t}^{c}=\ln(1.0588)-\ln(1.01)=0.047.
 \]</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -904,7 +909,7 @@ r_{t}^{\textrm{Real}}=r_{t}-\pi_{t}{c}=\ln(1.0588)-\ln(1.01)=0.047.
 <section id="adjusting-for-taxes-1" class="level4" data-number="1.2.3.5">
 <h4 data-number="1.2.3.5" class="anchored" data-anchor-id="adjusting-for-taxes-1"><span class="header-section-number">1.2.3.5</span> Adjusting for taxes</h4>
 <p>Using <a href="#eq-afterTaxReturn">Equation&nbsp;<span>1.25</span></a>, the continuously compounded return adjusted for taxes is <span class="math display">\[
-r_{t}^{Atax} = ln \left(R_{t}(1-\tau) \right) = ln(R_{t}) + ln(1-\tau) = r_{t} + ln(1-\tau)
+r_{t}^{Atax} = ln \left(1+ R_{t}(1-\tau) \right) = ln(1 + (e^{r_t} - 1)(1-\tau)) \approx r_t(1-\tau)
 \]</span></p>
 </section>
 <section id="return-on-a-foreign-investment" class="level4" data-number="1.2.3.6">
@@ -935,13 +940,13 @@ r_{A} &amp; =r_{t}(12)=r_{t}+r_{t-1}+\cdots+r_{t-11}\\
 </section>
 <section id="sec-portfolios-and-portfolio-returns" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-portfolios-and-portfolio-returns"><span class="header-section-number">1.3</span> Portfolios and Portfolio Returns</h2>
-<p> Consider an investment in two assets named asset <span class="math inline">\(A\)</span> and asset <span class="math inline">\(B\)</span> (e.g.&nbsp;Amazon and Boeing stock). Let <span class="math inline">\(V_{A}\)</span> and <span class="math inline">\(V_{B}\)</span> denote the dollar amounts invested in assets A and B, respectively. you call such an investment in multiple assets a <em>portfolio</em>. The total dollar amount invested in the portfolio is <span class="math inline">\(V_p = V_A + V_B\)</span>. The shares of dollars invested in assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are: <span class="math display">\[
+<p> Consider an investment in two assets named asset <span class="math inline">\(A\)</span> and asset <span class="math inline">\(B\)</span> (e.g.&nbsp;Amazon and Boeing stock). Let <span class="math inline">\(V_{A}\)</span> and <span class="math inline">\(V_{B}\)</span> denote the dollar amounts invested in assets A and B, respectively. I call such an investment in multiple assets a <em>portfolio</em>. The total dollar amount invested in the portfolio is <span class="math inline">\(V_p = V_A + V_B\)</span>. The shares of dollars invested in assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are: <span class="math display">\[
 x_A = \frac{V_A}{V_p}, \space x_B = \frac{V_B}{V_p}.
 \]</span> Notice that <span class="math inline">\(x_A + x_B = 1\)</span> by construction (<span class="math inline">\(100\%\)</span> of all wealth is invested in the two assets).</p>
 <p>In this book, the collection of investment shares <span class="math inline">\((x_{A},x_{B})\)</span> and initial wealth invested <span class="math inline">\(V_p\)</span> defines a portfolio. If <span class="math inline">\(V_p\)</span> is not specified then assume that <span class="math inline">\(V_p=\$1\)</span>. For example, one portfolio may be <span class="math inline">\((x_{A}=0.5,x_{B}=0.5)\)</span> (equally weighted portfolio) and another may be <span class="math inline">\((x_{A}=0,x_{B}=1)\)</span> (everything invested in asset B). Negative values for <span class="math inline">\(x_{A}\)</span> or <span class="math inline">\(x_{B}\)</span> are possible and represent short sales (to be discussed in later chapters). Given <span class="math inline">\(x_A\)</span>, <span class="math inline">\(x_B\)</span>, and <span class="math inline">\(V_p\)</span>, the dollar amounts invested in assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are: <span class="math display">\[
 V_A =  x_{A} \times V_p, V_B = x_{B} \times V_{p}.
 \]</span></p>
-<p>The rate of return on a portfolio can be represented as a share weighted average of the rates of returns on the assets in the portfolio. To see this, let <span class="math inline">\(R_{A}\)</span> and <span class="math inline">\(R_{B}\)</span> denote the simple one-period returns on assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. You want to determine the simple one-period return on the portfolio defined by <span class="math inline">\((x_{A},x_{B})\)</span> and initial wealth <span class="math inline">\(V_p\)</span>. To do this, note that at the end of the holding period, the investments in assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are worth <span class="math inline">\(V_p \times x_{A}(1+R_{A})\)</span> and <span class="math inline">\(V_p\times x_{B}(1+R_{B})\)</span>, respectively. Hence, at the end of the holding period the portfolio is worth: <span class="math display">\[
+<p>The rate of return on a portfolio can be represented as a share weighted average of the rates of returns on the assets in the portfolio. To see this, let <span class="math inline">\(R_{A}\)</span> and <span class="math inline">\(R_{B}\)</span> denote the simple one-period returns on assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. I want to determine the simple one-period return on the portfolio defined by <span class="math inline">\((x_{A},x_{B})\)</span> and initial wealth <span class="math inline">\(V_p\)</span>. To do this, note that at the end of the holding period, the investments in assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are worth <span class="math inline">\(V_p \times x_{A}(1+R_{A})\)</span> and <span class="math inline">\(V_p\times x_{B}(1+R_{B})\)</span>, respectively. Hence, at the end of the holding period the portfolio is worth: <span class="math display">\[
 V_p\times\left[x_{A}(1+R_{A})+x_{B}(1+R_{B})\right] = V_p \times (1 + R_{p}).
 \]</span> Hence, <span class="math inline">\(x_{A}(1+R_{A})+x_{B}(1+R_{B})=1+R_p\)</span> defines the <em>portfolio gross return</em>. The portfolio gross return is equal to a weighted average of the gross returns on assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, where the weights are the portfolio shares <span class="math inline">\(x_{A}\)</span> and <span class="math inline">\(x_{B}\)</span>.</p>
 <p>To determine the portfolio rate of return, re-write the portfolio gross return as: <span class="math display">\[
@@ -957,9 +962,9 @@ x_{\textrm{msft}}=\frac{\$850}{\$1,150}=0.7391, ~ x_{\textrm{sbux}}=\frac{\$300}
 R_{\textrm{msft},t} =\frac{\$90-\$85}{\$85}=0.0588, ~ R_{\textrm{sbux},t} =\frac{\$28-\$30}{\$30}=-0.0667.
 \]</span> The one-month rate of return on the portfolio is then: <span class="math display">\[
 R_{p,t}=(0.7391)(0.0588)+(0.2609)(-0.0667)=0.02609,
-\]</span> The contributions of assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> to the portfolio return are: <span class="math display">\[
-x_{A}R_{A} = (0.7391)(0.0588) = 0.0435, ~ x_{B}R_{B} = (0.2609)(-0.0667) = -0.0174.
-\]</span> Asset <span class="math inline">\(A\)</span> contributes positively and asset <span class="math inline">\(B\)</span> contributes negatively to the portfolio return. The portfolio value at the end of month <span class="math inline">\(t\)</span> is: <span class="math display">\[
+\]</span> The contributions of Microsoft and Starbucks to the portfolio return are: <span class="math display">\[
+x_{\textrm{msft}}R_{\textrm{msft}} = (0.7391)(0.0588) = 0.0435, ~ x_{\textrm{sbux}}R_{\textrm{sbux}} = (0.2609)(-0.0667) = -0.0174.
+\]</span> Microsoft contributes positively and Starbucks contributes negatively to the portfolio return. The portfolio value at the end of month <span class="math inline">\(t\)</span> is: <span class="math display">\[
 V_{t}=V_{t-1}(1+R_{p,t})=\$1,150\times(1.02609)=\$1,180
 \]</span></p>
 <p>In R, the portfolio calculations are:</p>
@@ -990,7 +995,9 @@ R_{p,t} =\sum_{i=1}^{n}x_{i}R_{i,t}.
 \tag{1.37}\]</span></span></p>
 <p>where <span class="math inline">\(R_{i,t}\)</span> is the one-period simple return on asset <span class="math inline">\(i\)</span>. Asset <span class="math inline">\(i\)</span>’s contribution to the portfolio return is <span id="eq-portfolio-contribution"><span class="math display">\[
 \mathrm{ctr}_{i,p} = x_{i}R_{i,t}.
-\tag{1.38}\]</span></span> and <span class="math display">\[\sum_{i=i}^n \mathrm{ctr}_{i,p} = \sum_{i=i}^n x_{i}R_{i,t} = R_{p,t}.\]</span></p>
+\tag{1.38}\]</span></span> and <span class="math display">\[
+\sum_{i=1}^n \mathrm{ctr}_{i,p} = \sum_{i=1}^n x_{i}R_{i,t} = R_{p,t}.
+\]</span></p>
 <section id="multiperiod-portfolio-returns-and-rebalancing" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="multiperiod-portfolio-returns-and-rebalancing"><span class="header-section-number">1.3.1</span> Multiperiod portfolio returns and rebalancing</h3>
 <p>How to compute multiperiod portfolio returns depends on the assumptions made about the portfolio weights each period. Several scenarios exist:</p>
@@ -1203,14 +1210,14 @@ x_{B,t-2} &amp;= \frac{V_{B,t-2}}{V_{p,t-2}} = \frac{550}{1250} = 0.44
 <p>At the end-of-month <span class="math inline">\(t-1\)</span>, for the rebalanced portfolio you have <span class="math display">\[\begin{align}
 V_{A,t-1} &amp;= V_{A,t-2}\times (1 + R_{A,t-1}) = 625 \times (1 - 0.1429) = 535.69 \\
 V_{B,t-1} &amp;= V_{B,t-2}\times (1 + R_{B,t-1}) = 625 \times (1 + 0.0909) = 681.81 \\
-V_{p,t-1} &amp;= V_{A,t-2} + V_{B,t-2} = 535.69 + 681.81 = 1217.50 \\
+V_{p,t-1} &amp;= V_{A,t-1} + V_{B,t-1} = 535.69 + 681.81 = 1217.50 \\
 x_{A,t-1} &amp;= \frac{V_{A,t-1}}{V_{p,t-1}} = \frac{535.69}{1217.50} = 0.44 \\
 x_{B,t-1} &amp;= \frac{V_{B,t-1}}{V_{p,t-1}} = \frac{681.81}{1217.50} = 0.56
 \end{align}\]</span> The end-of-month portfolio weights are <span class="math inline">\(x_{A,t-1} = 0.44\)</span> and <span class="math inline">\(x_{B,t-1} = 0.56\)</span>. Since <span class="math inline">\(V_{p,t-1} = 1217.50\)</span>, to rebalance the portfolio you need <span class="math inline">\(V_{A,t-1} = V_{B,t-1} = 608.75\)</span>. This requires selling <span class="math inline">\(73.06\)</span> of asset B and purchasing <span class="math inline">\(73.06\)</span> of asset A and the end-of-month t-1. Then, at the beginning of month <span class="math inline">\(t\)</span> you have <span class="math inline">\(V_{A,t-1} = V_{B,t-1} = 608.75\)</span> and <span class="math inline">\(x_{A,t-1} = x_{B,t-1} = 0.5\)</span>.</p>
 <p>Finally, at the end-of-month <span class="math inline">\(t\)</span>, for the rebalanced portfolio you have <span class="math display">\[\begin{align}
 V_{A,t} &amp;= V_{A,t-1}\times (1 + R_{A,t}) = 608.75 \times (1 + 0.1667) = 710.23 \\
 V_{B,t} &amp;= V_{B,t-1}\times (1 + R_{B,t}) = 608.75 \times (1 - 0.3333) = 405.85 \\
-V_{p,t} &amp;= V_{A,t-1} + V_{B,t-1} = 710.23 + 405.85 = 1116.08 \\
+V_{p,t} &amp;= V_{A,t} + V_{B,t} = 710.23 + 405.85 = 1116.08 \\
 x_{A,t} &amp;= \frac{V_{A,t}}{V_{p,t}} = \frac{710.23}{1116.08} = 0.64 \\
 x_{B,t} &amp;= \frac{V_{B,t}}{V_{p,t}} = \frac{405.85}{1116.08} = 0.36
 \end{align}\]</span> The end-of-month portfolio weights are <span class="math inline">\(x_{A,t} = 0.64\)</span> and <span class="math inline">\(x_{B,t} = 0.36\)</span>. Since <span class="math inline">\(V_{p,t} = 1116.08\)</span>, to rebalance the portfolio you need <span class="math inline">\(V_{A,t} = V_{B,t} = 558.04\)</span>. This requires selling <span class="math inline">\(152.19\)</span> of asset A and purchasing <span class="math inline">\(152.19\)</span> of asset B and the end-of-month t. Then, at the beginning of month <span class="math inline">\(t+1\)</span> you have <span class="math inline">\(V_{A,t} = V_{B,t} = 558.04\)</span> and <span class="math inline">\(x_{A,t} = x_{B,t} = 0.5\)</span>.</p>
@@ -1281,7 +1288,7 @@ x_{B,t} &amp;= \frac{V_{B,t}}{V_{p,t}} = \frac{405.85}{1116.08} = 0.36
 r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1}^{n}x_{i}r_{i,t},
 \tag{1.39}\]</span></span> where <span class="math inline">\(r_{i,t}\)</span> denotes the continuously compounded one-period return on asset <span class="math inline">\(i\)</span>. Hence, the continuously compounded portfolio return is not a share weighted average of the individual asset continuously compounded returns. However, if the portfolio return <span class="math inline">\(R_{p,t}=\sum_{i=1}^{n}x_{i}R_{i,t}\)</span> is not too large then <span class="math inline">\(r_{p,t}\approx R_{p,t}\)</span> otherwise, <span class="math inline">\(R_{p,t}&gt;r_{p,t}\)</span>.</p>
 <div id="exm-example0117" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 1.23 (Compute continuously compounded portfolio returns) </strong></span>Consider a portfolio of Microsoft and Starbucks stock with <span class="math inline">\(x_{\textrm{msft}}=0.25\)</span>, <span class="math inline">\(x_{\textrm{sbux}}=0.75\)</span>, <span class="math inline">\(R_{\textrm{msft},t}=0.0588\)</span>, <span class="math inline">\(R_{\textrm{sbux},t}=-0.0503\)</span> and <span class="math inline">\(R_{p,t}=-0.02302\)</span>. Using (<a href="#eq-cc-portfolio-return">Equation&nbsp;<span>1.39</span></a>), the continuously compounded portfolio return is: <span class="math inline">\(r_{p,t}=\ln(1-0.02302)=\ln(0.977)=-0.02329.\)</span> Using <span class="math inline">\(r_{\textrm{msft},t}=\ln(1+0.0588)=0.0572\)</span> and <span class="math inline">\(r_{\textrm{sbux},t}=\ln(1-0.0503)=-0.05161,\)</span> notice that: <span class="math inline">\(x_{\textrm{msft}}r_{\textrm{msft}}+x_{\textrm{sbux}}r_{\textrm{sbux}}=-0.02442\neq r_{p,t}\)</span></p>
+<p><span class="theorem-title"><strong>Example 1.23 (Compute continuously compounded portfolio returns) </strong></span>Consider a portfolio of Microsoft and Starbucks stock with <span class="math inline">\(x_{\textrm{msft}}=0.25\)</span>, <span class="math inline">\(x_{\textrm{sbux}}=0.75\)</span>, <span class="math inline">\(R_{\textrm{msft},t}=0.0588\)</span>, <span class="math inline">\(R_{\textrm{sbux},t}=-0.0503\)</span> and <span class="math inline">\(R_{p,t}=-0.02302\)</span>. Using (<a href="#eq-cc-portfolio-return">Equation&nbsp;<span>1.39</span></a>), the continuously compounded portfolio return is: <span class="math inline">\(r_{p,t}=\ln(1-0.02302)=\ln(0.977)=-0.02329.\)</span> Using <span class="math inline">\(r_{\textrm{msft},t}=\ln(1+0.0588)=0.0571\)</span> and <span class="math inline">\(r_{\textrm{sbux},t}=\ln(1-0.0503)=-0.05161,\)</span> notice that: <span class="math inline">\(x_{\textrm{msft}}r_{\textrm{msft}}+x_{\textrm{sbux}}r_{\textrm{sbux}}=-0.02442\neq r_{p,t}\)</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>Because the continuously compounded portfolio return is not a share weighted average of the individual asset continuously compounded returns, the analysis of portfolios is typically performed using simple returns and not continuously compounded returns.</p>
@@ -1289,7 +1296,7 @@ r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1
 </section>
 <section id="sec-ReturnCalculationsR" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="sec-ReturnCalculationsR"><span class="header-section-number">1.4</span> Return Calculations with Data in R</h2>
-<p>This section discusses representing time series data in R using <code>xts</code> objects, the calculation of returns from historical prices in R, as well as the graphical display of prices and returns.</p>
+<p>In this section I discuss representing time series data in R using <code>xts</code> objects, calculating returns from historical prices in R, and displaying prices and returns graphically.</p>
 <section id="representing-time-series-data-using-xts-objects" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="representing-time-series-data-using-xts-objects"><span class="header-section-number">1.4.1</span> Representing time series data using <code>xts</code> objects</h3>
 <p>The examples in this section are based on the daily adjusted closing price data for Microsoft and Starbucks stock over the period January 4, 1993 through December 31, 2014<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. These data are available as the <code>xts</code> objects <code>msftDailyPrices</code> and <code>sbuxDailyPrices</code> in the R package <strong>introcompfinr</strong> <a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
@@ -1753,7 +1760,7 @@ r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1
 </section>
 <section id="equity-curves" class="level4" data-number="1.4.2.3">
 <h4 data-number="1.4.2.3" class="anchored" data-anchor-id="equity-curves"><span class="header-section-number">1.4.2.3</span> Equity curves</h4>
-<p> To directly compare the investment performance of two or more assets, plot the simple multi-period cumulative returns of each asset on the same graph. This type of graph, sometimes called an <em>equity curve</em>, shows how a one dollar investment amount in each asset grows over time. Better performing assets have higher equity curves. For simple returns, the <em>k</em>-period returns are <span class="math inline">\(R_{t}(k)=\prod\limits _{j=0}^{k-1}(1+R_{t-j})\)</span> and represent the growth of one dollar invested for <span class="math inline">\(k\)</span> periods. For continuously compounded returns, the <em>k</em>-period returns are <span class="math inline">\(r_{t}(k)=\sum\limits _{j=0}^{k-1}r_{t-j}\)</span>. However, this continuously compounded <span class="math inline">\(k\)</span>-period return must be converted to a simple <span class="math inline">\(k\)</span>-period return, using <span class="math inline">\(R_{t}(k)=\exp\left(r_{t}(k)\right)-1\)</span>, to properly represent the growth of one dollar invested for <span class="math inline">\(k\)</span> periods.</p>
+<p> To directly compare the investment performance of two or more assets, plot the simple multi-period cumulative returns of each asset on the same graph. This type of graph, sometimes called an <em>equity curve</em>, shows how a one dollar investment amount in each asset grows over time. Better performing assets have higher equity curves. For simple returns, the <em>k</em>-period gross returns are <span class="math inline">\(1+ R_{t}(k)=\prod\limits _{j=0}^{k-1}(1+R_{t-j})\)</span> and represent the growth of one dollar invested for <span class="math inline">\(k\)</span> periods. For continuously compounded returns, the <em>k</em>-period returns are <span class="math inline">\(r_{t}(k)=\sum\limits _{j=0}^{k-1}r_{t-j}\)</span>. However, this continuously compounded <span class="math inline">\(k\)</span>-period return must be converted to a simple <span class="math inline">\(k\)</span>-period return, using <span class="math inline">\(R_{t}(k)=\exp\left(r_{t}(k)\right)-1\)</span>, to properly represent the growth of one dollar invested for <span class="math inline">\(k\)</span> periods.</p>
 <div id="exm-example0506" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 1.24 (Equity curves for Microsoft and Starbucks monthly returns) </strong></span>To create the equity curves for Microsoft and Starbucks based on simple returns use (You can also use the <strong>PerformanceAnalytics</strong> function <code>chart.CumReturns()</code>)</p>
 </div>
@@ -1915,7 +1922,7 @@ r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1
 </section>
 <section id="downloading-financial-data-from-the-internet" class="level3" data-number="1.4.4">
 <h3 data-number="1.4.4" class="anchored" data-anchor-id="downloading-financial-data-from-the-internet"><span class="header-section-number">1.4.4</span> Downloading financial data from the internet</h3>
-<p>The data for the examples in this book, available in the <strong>introcompFinr</strong> package, were downloaded from <a href="https://finance.yahoo.com/">finance.yahoo.com</a> using the <code>getSymbols()</code> function from the <strong>quantmod</strong> package.</p>
+<p>I downloaded the data for the examples in this book, available in the <strong>introcompfinr</strong> package, from <a href="https://finance.yahoo.com/">finance.yahoo.com</a> using the <code>getSymbols()</code> function from the <strong>quantmod</strong> package.</p>
 <p>For example, to download daily data on Amazon and Google stock (ticker symbols AMZN and GOOG) from January 3, 2007 through January 3, 2020 use <code>getSymbols()</code> as follows:</p>
 <div class="cell">
 <details open="">
@@ -1954,14 +1961,14 @@ r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1
 </section>
 <section id="further-reading-return-calculations" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="further-reading-return-calculations"><span class="header-section-number">1.5</span> Further Reading: Return Calculations</h2>
-<p>This chapter describes basic asset return calculations with an emphasis on equity calculations. Similar material is covered in Chapter 2 of <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span>. Comprehensive coverage of general return calculations is given in <span class="citation" data-cites="Bacon-2008">(<a href="references.html#ref-Bacon-2008" role="doc-biblioref">Bacon 2008</a>)</span> and <span class="citation" data-cites="CCF-2009">(<a href="references.html#ref-CCF-2009" role="doc-biblioref">Christopherson, Carino, and Ferson 2009</a>)</span>. The virtues of portfolio rebalancing are discussed in <span class="citation" data-cites="Ang-2014">(<a href="references.html#ref-Ang-2014" role="doc-biblioref">Ang 2014</a>)</span> and <span class="citation" data-cites="Qian-2019">(<a href="references.html#ref-Qian-2019" role="doc-biblioref">Qian 2019</a>)</span>.</p>
-<p>This chapter introduced you to the R packages <strong>PerformanceAnalytics</strong>, <strong>quantmod</strong>, and <strong>xts</strong> for working with financial time series. It is recommended to read the vignettes included in each of these packages. Jeff Ryan’s original <a href="http://www.quantmod.com/">quantmod page</a>, while a bit outdated, has many useful examples of working with <strong>quantmod</strong> and <strong>xts</strong>. A good <a href="http://joshuaulrich.github.io/xts/index.html">online tutorial</a> for the <strong>xts</strong> package is provided by Joshua Ulrich, one of the creators of <strong>xts</strong>.</p>
+<p>In this chapter I described basic asset return calculations with an emphasis on equity returns. Similar material is covered in Chapter 2 of <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span>. Comprehensive coverage of general return calculations is given in <span class="citation" data-cites="Bacon-2008">(<a href="references.html#ref-Bacon-2008" role="doc-biblioref">Bacon 2008</a>)</span> and <span class="citation" data-cites="CCF-2009">(<a href="references.html#ref-CCF-2009" role="doc-biblioref">Christopherson, Carino, and Ferson 2009</a>)</span>. The virtues of portfolio rebalancing are discussed in <span class="citation" data-cites="Ang-2014">(<a href="references.html#ref-Ang-2014" role="doc-biblioref">Ang 2014</a>)</span> and <span class="citation" data-cites="Qian-2019">(<a href="references.html#ref-Qian-2019" role="doc-biblioref">Qian 2019</a>)</span>.</p>
+<p>In this chapter I introduced you to the R packages <strong>PerformanceAnalytics</strong>, <strong>quantmod</strong>, and <strong>xts</strong> for working with financial time series. I recommend that you read the vignettes included in each of these packages. Jeff Ryan’s original <a href="http://www.quantmod.com/">quantmod page</a>, while a bit outdated, has many useful examples of working with <strong>quantmod</strong> and <strong>xts</strong>. A good <a href="http://joshuaulrich.github.io/xts/index.html">online tutorial</a> for the <strong>xts</strong> package is provided by Joshua Ulrich, one of the creators of <strong>xts</strong>.</p>
 <p>There are many useful R packages for the analysis of financial data. An up-to-date list of R packages relevant for finance is given on the <a href="https://cran.r-project.org/web/views/Finance.html">Empirical Finance Task View</a> on the comprehensive R archive network (CRAN).</p>
 <div style="page-break-after: always;"></div>
 </section>
 <section id="appendix-properties-of-exponentials-and-logarithms" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="appendix-properties-of-exponentials-and-logarithms"><span class="header-section-number">1.6</span> Appendix: Properties of Exponentials and Logarithms</h2>
-<p>The computation of continuously compounded returns requires the use of natural logarithms. The natural logarithm function, <span class="math inline">\(\ln(\cdot),\)</span> is the inverse of the exponential function, <span class="math inline">\(e^{(\cdot)}=\exp(\cdot),\)</span> where <span class="math inline">\(e^{1}=2.718.\)</span> That is, <span class="math inline">\(\ln(x)\)</span> is defined such that <span class="math inline">\(x=\ln(e^{x}).\)</span> <a href="#fig-logexp">Figure&nbsp;<span>1.6</span></a> plots <span class="math inline">\(e^{x}\)</span> and <span class="math inline">\(\ln(x)\)</span>. Notice that <span class="math inline">\(e^{x}\)</span> is always positive and increasing in <span class="math inline">\(x\)</span>. <span class="math inline">\(\ln(x)\)</span> is monotonically increasing in <span class="math inline">\(x\)</span> and is only defined for <span class="math inline">\(x&gt;0.\)</span> Also note that <span class="math inline">\(\ln(1)=0\)</span> and <span class="math inline">\(\ln(0)=-\infty.\)</span></p>
+<p>The computation of continuously compounded returns requires the use of natural logarithms. The natural logarithm function, <span class="math inline">\(\ln(\cdot),\)</span> is the inverse of the exponential function, <span class="math inline">\(e^{(\cdot)}=\exp(\cdot),\)</span> where <span class="math inline">\(e^{1}=2.718.\)</span> That is, <span class="math inline">\(\ln(x)\)</span> is defined such that <span class="math inline">\(x=e^{\ln(x)}).\)</span> <a href="#fig-logexp">Figure&nbsp;<span>1.6</span></a> plots <span class="math inline">\(e^{x}\)</span> and <span class="math inline">\(\ln(x)\)</span>. Notice that <span class="math inline">\(e^{x}\)</span> is always positive and increasing in <span class="math inline">\(x\)</span>. <span class="math inline">\(\ln(x)\)</span> is monotonically increasing in <span class="math inline">\(x\)</span> and is only defined for <span class="math inline">\(x&gt;0.\)</span> Also note that <span class="math inline">\(\ln(1)=0\)</span> and <span class="math inline">\(\ln(0)=-\infty.\)</span></p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-logexp" class="quarto-figure quarto-figure-center anchored">
@@ -2118,7 +2125,9 @@ r_{p,t}=\ln(1+R_{p,t})=\ln\left(1+\sum_{i=1}^{n}x_{i}R_{i,t}\right)\neq\sum_{i=1
 <li>What are the simple 60-month (5-year) returns for the two investments?</li>
 <li>What are the continuously compounded 60-month (5-year) returns for the two investments?</li>
 <li>Are the simple and continuously compounded returns close to each other?</li>
-<li>Suppose you invested $1,000 in each asset at the end of January,</li>
+</ol>
+<p>Suppose you invested $1,000 in each asset at the end of January,</p>
+<ol start="4" type="1">
 <li>How much would each investment be worth at the end of January, 2015?</li>
 <li>What is the compound annual return on the two 5 year investments?</li>
 <li>At the end of January, 2010, suppose you have <span class="math inline">\(\$1,000\)</span> to invest in VFINX and AAPL over the next 60 months (5 years). Suppose you purchase <span class="math inline">\(\$400\)</span> worth of VFINX and the remainder in AAPL. What are the portfolio weights in the two assets? Using the results from parts 1 and 2, compute the 5-year simple and continuously compounded portfolio returns.</li>
@@ -2214,11 +2223,11 @@ Ruppert, D., and D. S. Matteson. 2015. <em>Statistics and Data Analysis for Fina
 <hr>
 <ol>
 <li id="fn1"><p>The CPI is usually normalized to 1 or 100 in some base year. I assume that the CPI is normalized to 1 in the base year for simplicity.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>The continuously compounded return is always defined since asset prices, <span class="math inline">\(P_{t}\)</span>, are always non-negative. Properties of logarithms and exponentials are discussed in the appendix to this chapter.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The continuously compounded return is always defined since asset prices, <span class="math inline">\(P_{t}\)</span>, are always strictly positive. Properties of logarithms and exponentials are discussed in the appendix to this chapter.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Show formula from Campbell, Lo and MacKinlay.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>This example is inspired by the <code>return.portfolio</code> vignette in <strong>PerformanceAnalytics</strong>).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>These are prices that are adjusted for dividends and stock splits. That is, any dividend payments have been included in the prices and historical prices have been divided by the split ratio associated with any stock splits.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>See the Appendix Working with Time Series Data in R for an overview of <code>xts</code> objects and Zivot (2016) for a comprehensive coverage.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>See the Appendix Working with Time Series Data in R for an overview of <code>xts</code> objects and my book Zivot (2016) for comprehensive coverage.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>The method function <code>lag.xts()</code> works differently than generic <code>lag()</code> function and the method function <code>lag.zoo()</code>. In particular, <code>lag.xts()</code> with optional argument <code>k=1</code> gives the same result as <code>lag()</code> and <code>lag.zoo()</code> with <code>k=-1</code>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>

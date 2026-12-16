@@ -323,10 +323,10 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: September 4, 2026</p>
+<p>Updated: December 11, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
 <p>In this chapter I use graphical and numerical descriptive statistics to study the distribution and dependence properties of daily and monthly asset returns on two representative assets representing a single stock and a large diversified portfolio of stocks. The purpose of this chapter is to introduce the techniques of exploratory data analysis for financial time series and to document a set of stylized facts for monthly and daily asset returns that will be used in later chapters to motivate probability models for asset returns.</p>
-<p>This chapter is organized as follows. In <a href="#sec-Univariate-Descriptive-Statistic"><span>Section&nbsp;5.1</span></a> I introduce the example data and reviews graphical and numerical descriptive statistics for univariate data. Graphical descriptive statistics include time plots, histograms, QQ-plots and boxplots. Numerical statistics are the sample statistics associated with the analagous characteristics of univariate distributions reviewed in <a href="02-probReview-new.html"><span>Chapter&nbsp;2</span></a>. In <a href="#sec-Time-Series-Descriptive"><span>Section&nbsp;5.2</span></a> I cover univariate time series descriptive statistics including sample autocovariances, autocorrelations and the sample autocorrelation function. In <a href="#sec-Bivariate-Descriptive-Statistics"><span>Section&nbsp;5.3</span></a> I present bivariate descriptive statistics including scatterplots, sample covariance and correlation, and sample cross-lag covariances and correlations. In <a href="#sec-Stylized-facts"><span>Section&nbsp;5.5</span></a> I conclude with a summary of some stylized facts for monthly and daily returns.</p>
+<p>This chapter is organized as follows. In <a href="#sec-Univariate-Descriptive-Statistic"><span>Section&nbsp;5.1</span></a> I introduce the example data and review graphical and numerical descriptive statistics for univariate data. Graphical descriptive statistics include time plots, histograms, QQ-plots and boxplots. Numerical statistics are the sample statistics associated with the analogous characteristics of univariate distributions reviewed in <a href="02-probReview-new.html"><span>Chapter&nbsp;2</span></a>. In <a href="#sec-Time-Series-Descriptive"><span>Section&nbsp;5.2</span></a> I cover univariate time series descriptive statistics including sample autocovariances, autocorrelations and the sample autocorrelation function. In <a href="#sec-Bivariate-Descriptive-Statistics"><span>Section&nbsp;5.3</span></a> I present bivariate descriptive statistics including scatterplots, sample covariance and correlation, and sample cross-lag covariances and correlations. In <a href="#sec-Stylized-facts"><span>Section&nbsp;5.5</span></a> I conclude with a summary of some stylized facts for monthly and daily returns.</p>
 <p>The R packages I use in this chapter are <strong>car</strong>, <strong>corrplot</strong>, <strong>introcompfinR</strong>, <strong>PerformanceAnalytics</strong>, <strong>sn</strong>, <strong>tseries</strong>, <strong>zoo</strong> and <strong>xts</strong>. Make sure these packages are installed and loaded before running the R examples in the chapter.</p>
 <section id="sec-Univariate-Descriptive-Statistic" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-Univariate-Descriptive-Statistic"><span class="header-section-number">5.1</span> Univariate Descriptive Statistics</h2>
@@ -341,7 +341,7 @@ E[R_{t}] &amp; =\mu\textrm{ independent of }t,\\
 \]</span> The goal of <em>exploratory data analysis</em> (eda) is to use the observed sample <span class="math inline">\(\{r_{t}\}_{t=1}^{T}\)</span> to learn about the unknown pdf <span class="math inline">\(f_{R}(r)\)</span> as well as the time dependence properties of <span class="math inline">\(\{R_{t}\}\)</span>.</p>
 <section id="example-data" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="example-data"><span class="header-section-number">5.1.1</span> Example data</h3>
-<p>I illustrate the descriptive statistical analysis of financial data using daily and monthly adjusted closing prices on Microsoft stock (ticker symbol <code>msft</code>) and the S&amp;P 500 index (ticker symbol <code>^gspc</code>) over the period January 2, 1998 and May 31, 2012.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> These data are obtained from (finance.yahoo.com) and are available in the R package <strong>introcompfinr.</strong> I first use the daily and monthly data to illustrate descriptive statistical analysis and to establish a number of stylized facts about the distribution and time dependence in daily and monthly returns.</p>
+<p>I illustrate the descriptive statistical analysis of financial data using daily and monthly adjusted closing prices on Microsoft stock (ticker symbol <code>msft</code>) and the S&amp;P 500 index (ticker symbol <code>^gspc</code>) over the period January 2, 1998 through May 31, 2012.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> These data are obtained from <a href="https://finance.yahoo.com">finance.yahoo.com</a> and are available in the R package <strong>introcompfinr.</strong> I first use the daily and monthly data to illustrate descriptive statistical analysis and to establish a number of stylized facts about the distribution and time dependence in daily and monthly returns.</p>
 <div id="exm-example0501" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.1 (Constructing example data) </strong></span>Daily adjusted closing price data on Microsoft and the S&amp;P 500 index over the period January 4, 1993 through December 31, 2014 are available in the <strong>introcompfinr</strong> package as the <code>xts</code> objects <code>msftDailyPrices</code> and <code>sp500DailyPrices</code>, respectively.</p>
 <p>I restrict the sample period to January 2, 1998 and May 31, 2012 using:</p>
@@ -553,7 +553,7 @@ E[R_{t}] &amp; =\mu\textrm{ independent of }t,\\
 </div>
 </div>
 </div>
-<p>The common bins for each histogram are specified using the optional argument <code>breaks=msftHist$breaks</code> in the call to <code>hist()</code>. Using the same bins for all histograms allows us to see more clearly that the distribution of monthly returns is more spread out than the distributions for daily returns, and that the distribution of S&amp;P 500 returns is more tightly concentrated around zero than the distribution of Microsoft returns. <span class="math inline">\(\blacksquare\)</span></p>
+<p>The common bins for each histogram are specified using the optional argument <code>breaks=msftHist$breaks</code> in the call to <code>hist()</code>. Using the same bins for all histograms allows you to see more clearly that the distribution of monthly returns is more spread out than the distributions for daily returns, and that the distribution of S&amp;P 500 returns is more tightly concentrated around zero than the distribution of Microsoft returns. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-example0508" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.7 (Are Microsoft returns normally distributed? A first look) </strong></span>The shape of the histogram for Microsoft returns suggests that a normal distribution might be a good candidate for the unknown distribution of Microsoft returns. To investigate this conjecture, I simulate random returns from a normal distribution with mean and standard deviation calibrated to the Microsoft daily and monthly returns using:</p>
@@ -773,8 +773,7 @@ x_{(1)}&lt;x_{(2)}&lt;\cdots&lt;x_{(T)}.
 </div>
 </div>
 <div id="exm-example0512b" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5.12 (QQ-plots for non-normal data) </strong></span><a href="#fig-DSqqplotfat">Figure&nbsp;<span>5.12</span></a> shows a normal QQ-plot for data simulated from a Student’s t distribution with 3 degrees-of-freedom which has fatter tails than the normal distribution. Notice how the normal QQ-plot deviates from the straight line for both large and small quantiles of the normal distribution. This S-shape tells us that both extremely small and extremely large empirical quantiles (on the vertical axis) are larger (in absolute value) than the corresponding theoretical quantiles of the normal distribution.</p>
-</div>
+<p><span class="theorem-title"><strong>Example 5.12 (QQ-plots for non-normal data) </strong></span><a href="#fig-DSqqplotfat">Figure&nbsp;<span>5.12</span></a> shows a normal QQ-plot for data simulated from a Student’s t distribution with 3 degrees-of-freedom which has fatter tails than the normal distribution. Notice how the normal QQ-plot deviates from the straight line for both large and small quantiles of the normal distribution. This S-shape tells you that both extremely small and extremely large empirical quantiles (on the vertical axis) are larger (in absolute value) than the corresponding theoretical quantiles of the normal distribution.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
 <div class="cell-output-display">
 <div id="fig-DSqqplotrightskew" class="quarto-figure quarto-figure-center anchored">
@@ -796,7 +795,8 @@ x_{(1)}&lt;x_{(2)}&lt;\cdots&lt;x_{(T)}.
 </div>
 </div>
 </div>
-<p><a href="#fig-DSqqplotleftskew">Figure&nbsp;<span>5.14</span></a> shows a normal QQ-plot for data simulated from a distribution with negative skewness which has more density in the left tail than in the right tail. Here the normal QQ-plot has a concave shape relative to the straight line indicating that the lower (upper) empirical quantiles are farther from (closer to) zero than the corresponding theoretical quantiles of the normal distribution. <span class="math inline">\(\blacksquare\)</span> :::</p>
+<p><a href="#fig-DSqqplotleftskew">Figure&nbsp;<span>5.14</span></a> shows a normal QQ-plot for data simulated from a distribution with negative skewness which has more density in the left tail than in the right tail. Here the normal QQ-plot has a concave shape relative to the straight line indicating that the lower (upper) empirical quantiles are farther from (closer to) zero than the corresponding theoretical quantiles of the normal distribution. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
 <div id="exm-example0513" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.13 (Normal QQ-plots for GWN Microsoft and S&amp;P 500 returns) </strong></span>The R function <code>qqnorm()</code> creates a QQ-plot for a data sample using the normal distribution as the reference distribution. <a href="#fig-DSqqplots">Figure&nbsp;<span>5.15</span></a> shows normal QQ-plots for the simulated GWN data, Microsoft returns and S&amp;P 500 returns.</p>
 <div class="cell" data-layout-align="center" data-fig.asp="0.75">
@@ -1512,7 +1512,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Max  0.0487  0.0260  0.0362</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Interestingly, the rolling estimates for Microsoft and the S&amp;P 500 index exhibit a similar pattern of time variation. The estimates start positive at the end of the dot-com boom, decrease from 2000 to mid 2002 (Microsoft and the S&amp;P 500 index become negative), increase from 2003 to 2006 during the booming economy, fall sharply during the financial crisis period 2007 to 2009, and increase from 2009 to 2011, and decrease afterward. The Microsoft and S&amp;P 500 estimates follow each other very closely due to their moderately strong positive correlation of 0.614. Somewhat surprisingly, the rolling means for the simulated GWN data also show substantial time variation over the sample. Since the true mean of the simulated GWN data is constant, the variation observed in the rolling means represents sampling uncertainty due to the small sample sizes of the rolling means. The magnitude of the variation in the rolling mean estimates for the GWN data should make us pause in concluding there is substantial change in the mean estimates of Microsoft (and possibly the S&amp;P 500). However, the fact that the rolling estimates for Microsoft and the S&amp;P 500 index behave as expected during the booms and busts strongly suggests that the underlying mean values for these assets are not constant over the full sample. <span class="math inline">\(\blacksquare\)</span></p>
+<p>Interestingly, the rolling estimates for Microsoft and the S&amp;P 500 index exhibit a similar pattern of time variation. The estimates start positive at the end of the dot-com boom, decrease from 2000 to mid 2002 (Microsoft and the S&amp;P 500 index become negative), increase from 2003 to 2006 during the booming economy, fall sharply during the financial crisis period 2007 to 2009, and increase from 2009 to 2011, and decrease afterward. The Microsoft and S&amp;P 500 estimates follow each other very closely due to their moderately strong positive correlation of 0.614. Somewhat surprisingly, the rolling means for the simulated GWN data also show substantial time variation over the sample. Since the true mean of the simulated GWN data is constant, the variation observed in the rolling means represents sampling uncertainty due to the small sample sizes of the rolling means. The magnitude of the variation in the rolling mean estimates for the GWN data should make you pause in concluding there is substantial change in the mean estimates of Microsoft (and possibly the S&amp;P 500). However, the fact that the rolling estimates for Microsoft and the S&amp;P 500 index behave as expected during the booms and busts strongly suggests that the underlying mean values for these assets are not constant over the full sample. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>To investigate time variation in return volatility, I compute rolling estimates of <span class="math inline">\(\sigma^{2}\)</span> and <span class="math inline">\(\sigma\)</span> over fixed windows of size <span class="math inline">\(n&lt;T\)</span>: <span id="eq-DSrollingsigma2"><span class="math display">\[
 \hat{\sigma}_{t}^{2}(n) =\frac{1}{n-1}\sum_{k=0}^{n-1}(r_{t-k}-\hat{\mu}_{t}(n))^{2},
@@ -1553,7 +1553,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 </div>
 <p>The rolling volatilities for Microsoft peak at about <span class="math inline">\(18\%\)</span> per month at the end of the dot-com boom, fall sharply to about <span class="math inline">\(4\%\)</span> per month at the beginning of 2005, then level off until the beginning of the financial crisis, and increase during the financial crisis to about <span class="math inline">\(10\%\)</span> per month and fall slightly afterward. The S&amp;P 500 volatilities have a similar pattern as the Microsoft volatilities but their movements are not as extreme. In contrast, the rolling volatilities of the GWN series are fairly stable bouncing between <span class="math inline">\(7\%\)</span> and <span class="math inline">\(12\%\)</span>. The time variation exhibited by the rolling volatilities of Microsoft and the S&amp;P 500 index places additional doubt on the covariance stationarity assumption for returns. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>To investigate time variation in the correlation between two asset returns, <span class="math inline">\(\rho_{ij}\)</span>, one can compute the rolling covariances and correlations over fixed windows of size <span class="math inline">\(n&lt;T\)</span>: <span id="eq-DSrollingcovariance"><span class="math display">\[
+<p>To investigate time variation in the correlation between two asset returns, <span class="math inline">\(\rho_{ij}\)</span>, you can compute the rolling covariances and correlations over fixed windows of size <span class="math inline">\(n&lt;T\)</span>: <span id="eq-DSrollingcovariance"><span class="math display">\[
 \hat{\sigma}_{ij,t}(n)  =\frac{1}{n-1}\sum_{k=0}^{n-1}(r_{i,t-k}-\hat{\mu}_{i}(n))(r_{j,t-k}-\hat{\mu}_{j}(n)),
 \tag{5.21}\]</span></span> <span id="eq-DSrollingcorrelation"><span class="math display">\[
 \hat{\rho}_{ij,t}(n)  =\frac{\hat{\sigma}_{ij,t}(n)}{\hat{\sigma}_{i,t}(n)\hat{\sigma}_{j,t}(n)}.
@@ -1609,7 +1609,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 </div>
 <p>The rolling correlations between Microsoft and the S&amp;P 500 index show an interesting pattern. They start moderately high, around 0.6, then plunge to about 0.05 in early 2005, and then gradually pick back up to about 0.8 at the end of the sample. The rolling correlations are highest during the financial crisis periods and lowest during the calm periods. Interestingly, the rolling correlations between the GWN series and Microsoft, and the GWN series and the S&amp;P 500 index fluctuate somewhat randomly between -0.5 and 0.5 and show no particular pattern. There is compelling evidence that the correlation between Microsoft and the S&amp;P 500 index is not constant over time. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>It must be kept in mind that the rolling descriptive statistics are <em>informal diagnostics</em> for evaluating the assumption of covariance stationarity. As you have seen, there is considerably sampling variability in the rolling statistics due to the small window size which can make it difficult to untangle statistical noise from true changes in the underlying parameters. In <a href="09-hypothesisTestingGWNModel-new.html"><span>Chapter&nbsp;9</span></a> I will consider formal statistical tests for constant parameters that can give better evidence for or against the assumption of covariance stationarity.</p>
+<p>Keep in mind that the rolling descriptive statistics are <em>informal diagnostics</em> for evaluating the assumption of covariance stationarity. As you have seen, there is considerably sampling variability in the rolling statistics due to the small window size which can make it difficult to untangle statistical noise from true changes in the underlying parameters. In <a href="09-hypothesisTestingGWNModel-new.html"><span>Chapter&nbsp;9</span></a> I will consider formal statistical tests for constant parameters that can give better evidence for or against the assumption of covariance stationarity.</p>
 <section id="practical-issues-associated-with-rolling-estimates" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="practical-issues-associated-with-rolling-estimates"><span class="header-section-number">5.4.1</span> Practical issues associated with rolling estimates</h3>
 <p>To be completed</p>
@@ -1624,26 +1624,22 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <section id="sec-Stylized-facts" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-Stylized-facts"><span class="header-section-number">5.5</span> Stylized facts for daily and monthly asset returns</h2>
 <p>A <em>stylized fact</em> is something that is generally true but not always. From the data analysis of the daily and monthly returns on Microsoft and the S&amp;P 500 index I observe a number of stylized facts that tend to be true for other individual assets and portfolios of assets. For monthly data I observe the following stylized facts:</p>
-<ol type="1">
-<li>M1. Prices appear to be random walk non-stationary and returns appear to be mostly covariance stationary. There is evidence that return volatility changes over time.</li>
-<li>M2. Returns appear to be approximately normally distributed. There is some negative skewness and excess kurtosis.</li>
-<li>M3. Assets that have high average returns tend to have high standard deviations (volatilities) and vice-versa. This is the <em>no free lunch</em> principle.</li>
-<li>M4. Returns on individual assets (stocks) have higher standard deviations than returns on diversified portfolios of assets (stocks).</li>
-<li>M5. Returns on different assets tend to be positively correlated. It is unusual for returns on different assets to be negatively correlated.</li>
-<li>M6. Returns are approximately uncorrelated over time. That is, there is little evidence of linear time dependence in asset returns.</li>
-<li>M7. Returns do not exhibit dynamic feedback. That is, there are no strong lead-lag effects between pairs of returns.</li>
-<li>M8 There is some informal evidence of non-constant volatilities and correlations, particularly during financial crisis periods.</li>
-</ol>
+<p><strong>M1</strong>. Prices appear to be random walk non-stationary and returns appear to be mostly covariance stationary. There is evidence that return volatility changes over time.</p>
+<p><strong>M2</strong>. Returns appear to be approximately normally distributed. There is some negative skewness and excess kurtosis.</p>
+<p><strong>M3</strong>. Assets that have high average returns tend to have high standard deviations (volatilities) and vice-versa. This is the <em>no free lunch</em> principle.</p>
+<p><strong>M4</strong>. Returns on individual assets (stocks) have higher standard deviations than returns on diversified portfolios of assets (stocks).</p>
+<p><strong>M5</strong>. Returns on different assets tend to be positively correlated. It is unusual for returns on different assets to be negatively correlated.</p>
+<p><strong>M6</strong>. Returns are approximately uncorrelated over time. That is, there is little evidence of linear time dependence in asset returns.</p>
+<p><strong>M7</strong>. Returns do not exhibit dynamic feedback. That is, there are no strong lead-lag effects between pairs of returns.</p>
+<p><strong>M8</strong>. There is some informal evidence of non-constant volatilities and correlations, particularly during financial crisis periods.</p>
 <p>Daily returns have some features in common with monthly returns and some not. The common features are M1 and M3-M7 above. The stylized facts that are specific to daily returns are:</p>
-<ol type="1">
-<li>D2. Returns are not normally distributed. Empirical distributions have much fatter tails than the normal distribution (excess kurtosis).</li>
-<li>D8. Returns are not independent over time. Absolute and squared returns are positively auto correlated and the correlation dies out very slowly. Volatility appears to be auto correlated and, hence, predictable.</li>
-</ol>
+<p><strong>D2</strong>. Returns are not normally distributed. Empirical distributions have much fatter tails than the normal distribution (excess kurtosis).</p>
+<p><strong>D8</strong>. Returns are not independent over time. Absolute and squared returns are positively autocorrelated and the correlation dies out very slowly. Volatility appears to be auto correlated and, hence, predictable.</p>
 <p>These stylized facts of daily and monthly asset returns are the main features of returns that models of assets returns should capture. A <em>good model</em> is one that can explain many stylized facts of the data. A bad model does not capture important stylized facts.</p>
 </section>
 <section id="further-reading-descriptive-statistics" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="further-reading-descriptive-statistics"><span class="header-section-number">5.6</span> Further Reading: Descriptive Statistics</h2>
-<p><span class="citation" data-cites="fama-1976">(<a href="references.html#ref-fama-1976" role="doc-biblioref">Fama 1976</a>)</span> is the first book that provides a comprehensive descriptive statistical analysis of asset returns. Much of the material in this chapter, and this book, is motivated by Fama’s book. Several recent textbooks discuss exploratory data analysis of finance time series. This discussion in this chapter is similar to that presented in <span class="citation" data-cites="carmona-2014">(<a href="references.html#ref-carmona-2014" role="doc-biblioref">Carmona 2014</a>)</span>, <span class="citation" data-cites="JPR-2007">(<a href="references.html#ref-JPR-2007" role="doc-biblioref">Jondeau, Poon, and Rockinger 2007</a>)</span>, <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span>, <span class="citation" data-cites="tsay-2010">(<a href="references.html#ref-tsay-2010" role="doc-biblioref">Tsay 2010</a>)</span>, <span class="citation" data-cites="tsay-2014">(<a href="references.html#ref-tsay-2014" role="doc-biblioref">Tsay 2014</a>)</span>, and <span class="citation" data-cites="zivot-2016">(<a href="references.html#ref-zivot-2016" role="doc-biblioref">Zivot 2016</a>)</span>.</p>
+<p>In this chapter I present a discussion similar to that in <span class="citation" data-cites="fama-1976">(<a href="references.html#ref-fama-1976" role="doc-biblioref">Fama 1976</a>)</span>, which is the first book that provides a comprehensive descriptive statistical analysis of asset returns. Much of the material in this chapter, and this book, is motivated by Fama’s book. Several recent textbooks discuss exploratory data analysis of finance time series. The material in this chapter is similar to that presented in <span class="citation" data-cites="carmona-2014">(<a href="references.html#ref-carmona-2014" role="doc-biblioref">Carmona 2014</a>)</span>, <span class="citation" data-cites="JPR-2007">(<a href="references.html#ref-JPR-2007" role="doc-biblioref">Jondeau, Poon, and Rockinger 2007</a>)</span>, <span class="citation" data-cites="RuppertMatteson-2015">(<a href="references.html#ref-RuppertMatteson-2015" role="doc-biblioref">Ruppert and Matteson 2015</a>)</span>, <span class="citation" data-cites="tsay-2010">(<a href="references.html#ref-tsay-2010" role="doc-biblioref">Tsay 2010</a>)</span>, <span class="citation" data-cites="tsay-2014">(<a href="references.html#ref-tsay-2014" role="doc-biblioref">Tsay 2014</a>)</span>, and <span class="citation" data-cites="zivot-2016">(<a href="references.html#ref-zivot-2016" role="doc-biblioref">Zivot 2016</a>)</span>.</p>
 <ul>
 <li><p>Mention books by Carol Alexander</p></li>
 <li><p>Mention R packages for descriptive statistics: dataExplorer,</p></li>
@@ -1690,12 +1686,12 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <p><span class="theorem-title"><strong>Exercise 5.4 </strong></span>In this question, you will compute descriptive statistics for the continuously compounded daily return data on the Vanguard long term bond index fund (VBLTX), Fidelity Magellan stock mutual fund (FMAGX), and Starbucks stock (SBUX). Repeat the analysis for the monthly returns but use instead daily returns computed from end-of-day adjusted closing prices.</p>
 </div>
 <div id="exr-05" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5.5 </strong></span>In this problem you will analyze the monthly simple returns on the Vanguard S&amp;P 500 index (VFINX) and Amazon stock (AMZN) over the 5-year period January 2010, through January 2015. For this period there are T=60 monthly returns. The monthly prices for VFINX are in the <strong>IntroCompFinR</strong> object <code>VangardPrices</code> and the daily prices for AMZN are in the <strong>IntroCompFinR</strong> object <code>amznDailyPrices</code>.</p>
+<p><span class="theorem-title"><strong>Exercise 5.5 </strong></span>In this problem you will analyze the monthly simple returns on the Vanguard S&amp;P 500 index (VFINX) and Amazon stock (AMZN) over the 5-year period January 2010, through January 2015. For this period there are T=60 monthly returns. The monthly prices for VFINX are in the <strong>introcompfinr</strong> object <code>VangardPrices</code> and the daily prices for AMZN are in the <strong>introcompfinr</strong> object <code>amznDailyPrices</code>.</p>
 <ol type="1">
 <li>Compute simple monthly returns on AMZN and VFINX and plot these returns together in a single plot. Do the monthly returns from the two assets look like realizations from a covariance stationary stochastic process? Why or why not?</li>
 <li>Compare and contrast the return characteristics of the two assets. In addition, comment on any common features, if any, of the two return series.</li>
 <li>Plot the cumulative simple returns (equity curve) for each fund, which represents the growth of $1 invested in each fund over the sample period, and plot these returns in the same graph. Which fund performed better over the sample?</li>
-<li>Using the <strong>IntroCompFinR</strong> function <code>fourPanelPlot()</code>, create descriptive statistics plots for each asset. In addition, compute Based on statistics, do the returns on VFINX and AMZN look normally distributed? Is there any evidence of linear time dependence? Briefly justify your answer.</li>
+<li>Using the <strong>introcompfinr</strong> function <code>fourPanelPlot()</code>, create descriptive statistics plots for each asset. Do the returns on VFINX and AMZN look normally distributed? Is there any evidence of linear time dependence? Briefly justify your answer.</li>
 <li>Which asset appears to be riskier? Briefly justify your answer.</li>
 </ol>
 </div>
@@ -1712,7 +1708,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 </div>
 <div id="exr-06" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5.8 </strong></span>Loading data and computing returns</p>
-<p>Load the daily price data from <strong>IntroCompFinR</strong>, and create monthly returns over the period Jan 1998 through Dec 2014:</p>
+<p>Load the daily price data from <strong>introcompfinr</strong>, and create monthly returns over the period Jan 1998 through Dec 2014:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1721,7 +1717,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>fiveStocks <span class="ot">=</span> <span class="fu">to.monthly</span>(fiveStocks, <span class="at">OHLC=</span><span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Let’s look at the data</p>
+<p>I look at the data first:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1742,7 +1738,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Dec 2014  310 129  137  79 81.8</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Next, let’s compute monthly simple returns using the <strong>PerformanceAnalytics</strong> function <code>Return.Calculate()</code></p>
+<p>Next, I compute monthly simple returns using the <strong>PerformanceAnalytics</strong> function <code>Return.calculate()</code></p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1759,7 +1755,7 @@ x &amp; &lt;\hat{q}_{.25}-3\cdot\mathrm{IQR}.
 <ol type="1">
 <li><p>Make time plots of the return data using the <strong>zoo</strong> function <code>plot.zoo()</code>. Comment on any relationships between the returns suggested by the plots.</p></li>
 <li><p>Make a cumulative return plot (equity curve) showing the future value of $1 invested in each asset. Which assets gave the best and worst future values over the investment horizon? Hint: you can use the <code>cumprod()</code> function or the <strong>PerformanceAnalytics</strong> function <code>chart.CumReturns()</code>.</p></li>
-<li><p>For each return series, make a four panel plot containing a histogram, boxplot, normal QQ-plot and SACF. Do the return series look normally distributed? Is there any evidence of time dependence? Briefly compare the return distributions. Hint: the <code>fourPanelPlot()</code> function only works on one asset at a time. So call the function for each asset. For example, <code>fourPanelPlot(fiveStocksRet[, "AMZN])</code></p></li>
+<li><p>For each return series, make a four panel plot containing a histogram, boxplot, normal QQ-plot and SACF. Do the return series look normally distributed? Is there any evidence of time dependence? Briefly compare the return distributions. Hint: the <code>fourPanelPlot()</code> function only works on one asset at a time. So call the function for each asset. For example, <code>fourPanelPlot(fiveStocksRet[, "AMZN"])</code>.</p></li>
 </ol>
 <p>Part II: Univariate Numerical Summaries</p>
 <ol type="1">

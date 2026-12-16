@@ -328,9 +328,9 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: September 3, 2026</p>
+<p>Updated: December 11, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
-<p>This chapter reviews some basic matrix algebra concepts that we will use throughout the book. Many of the formulas that involve multiple variables that we derive in the book can be simplified using matrix algebra. This aids in understanding general concepts. For example, portfolio risk and return calculations for portfolios with more than two assets is easy to express using matrix algebra. If returns are jointly normally distributed, then this multivariate normal distribution can be expressed concisely using matrix algebra. The first order conditions involving the portfolio weights for mean-variance optimized portfolios is a system of linear equations that can be set-up and solved using matrix algebra. In addition, R is a matrix programming language. Pretty much anything that you can represent in matrix algebra you can evaluate in R using matrix calculations that have a syntax very much like the matrix algebra representation. Lastly, many R calculations can be efficiently evaluated if they are <em>vectorized</em> - that is, if they operate on vectors of elements instead of looping over individual elements.</p>
+<p>This chapter reviews some basic matrix algebra concepts that I will use throughout the book. Many of the formulas that involve multiple variables that I derive in the book can be simplified using matrix algebra. This aids in understanding general concepts. For example, portfolio risk and return calculations for portfolios with more than two assets is easy to express using matrix algebra. If returns are jointly normally distributed, then this multivariate normal distribution can be expressed concisely using matrix algebra. The first order conditions involving the portfolio weights for mean-variance optimized portfolios is a system of linear equations that can be set-up and solved using matrix algebra. In addition, R is a matrix programming language. Pretty much anything that you can represent in matrix algebra you can evaluate in R using matrix calculations that have a syntax very much like the matrix algebra representation. Lastly, many R calculations can be efficiently evaluated if they are <em>vectorized</em> - that is, if they operate on vectors of elements instead of looping over individual elements.</p>
 <p>This chapter is organized as follows. <a href="#sec-Matrices-and-Vectors"><span>Section&nbsp;3.1</span></a> gives definitions of matrices and vectors and shows how to represent these objects in R. <a href="#sec-Basic-Matrix-Operations"><span>Section&nbsp;3.2</span></a> reviews basic matrix operations (addition, subtraction, multiplication), and <a href="#sec-Representing-Summation-Using-Matrix-Notation"><span>Section&nbsp;3.3</span></a> shows how common summation calculations can be represented using matrix notation. <a href="#sec-Systems-of-Linear-Equations"><span>Section&nbsp;3.4</span></a> covers systems of linear equations and shows how the inverse of a matrix is related to the solutions to a system of linear equations. <a href="#sec-Positive-Definite-Matrices"><span>Section&nbsp;3.5</span></a> discusses positive definite matrices and Cholesky decomposition. The use of matrix algebra for representing multivariate probability distributions is presented in <a href="#sec-Multivariate-Probability-Distributions-Using-Matrix-Algebra"><span>Section&nbsp;3.6</span></a>, and portfolio calculations using matrix algebra is presented in<br>
 <a href="#sec-Portfolio-Math-Using-Matrix-Algebra"><span>Section&nbsp;3.7</span></a>. <a href="#sec-Derivatives-of-Simple-Matrix-Functions"><span>Section&nbsp;3.8</span></a> concludes with a discussion of derivatives of some simple matrix functions.</p>
 <p>The R packages used in this chapter are <strong>Matrix</strong> and <strong>mvtnorm</strong>. Make sure these packages are downloaded and installed prior to replicating the R examples in this chapter.</p>
@@ -560,7 +560,7 @@ x_{n}
 </section>
 <section id="sec-Basic-Matrix-Operations" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="sec-Basic-Matrix-Operations"><span class="header-section-number">3.2</span> Basic Matrix Operations</h2>
-<p>In this section we review the basic matrix operations of addition, subtraction, scalar multiplication and multiplication.</p>
+<p>In this section I review the basic matrix operations of addition, subtraction, scalar multiplication and multiplication.</p>
 <section id="addition-and-subtraction" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="addition-and-subtraction"><span class="header-section-number">3.2.1</span> Addition and subtraction</h3>
 <p></p>
@@ -640,7 +640,7 @@ x_{n}
 <section id="scalar-multiplication" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="scalar-multiplication"><span class="header-section-number">3.2.2</span> Scalar multiplication</h3>
 <p></p>
-<p>Here we refer to the multiplication of a matrix by a scalar number. This is also an element-by-element operation. For example, let <span class="math inline">\(c=2\)</span> and, <span class="math display">\[
+<p>Here I refer to the multiplication of a matrix by a scalar number. This is also an element-by-element operation. For example, let <span class="math inline">\(c=2\)</span> and, <span class="math display">\[
 \mathbf{A}=\left[\begin{array}{cc}
 3 &amp; -1\\
 0 &amp; 5
@@ -761,7 +761,7 @@ c\cdot\mathbf{A}=\left[\begin{array}{cc}
 \end{array}\right]=1\cdot4+2\cdot5+3\cdot6=32
 \]</span></p>
 <div id="exm-matrix-multiplication-in-r" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 3.6 (Matrix multiplication in R) </strong></span>In R, matrix multiplication is performed with the <code>% * %</code> operator. For example:</p>
+<p><span class="theorem-title"><strong>Example 3.6 (Matrix multiplication in R) </strong></span>In R, matrix multiplication is performed with the <code>%*%</code> operator. For example:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -920,7 +920,7 @@ d_{1} &amp; u_{12} &amp; u_{13} &amp; \cdots &amp; u_{1n}\\
 \end{array}\right].
 \]</span></p>
 <div id="exm-creating-a-diagonal-matrix-in-r" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 3.8 (Creating a diagonal matrix in R) </strong></span>Diagonal matrices can be created with the <code>diag()</code> function. To create a <span class="math inline">\(3\times3\)</span> diagonal matrix with <span class="math inline">\(\mbox{d}=(1,2,3)\)</span> along the main diagonal, use</p>
+<p><span class="theorem-title"><strong>Example 3.8 (Creating a diagonal matrix in R) </strong></span>Diagonal matrices can be created with the <code>diag()</code> function. To create a <span class="math inline">\(3\times3\)</span> diagonal matrix with <span class="math inline">\(\mathbf{d}=(1,2,3)\)</span> along the main diagonal, use</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -993,10 +993,10 @@ x_{1}\\
 x_{n}
 \end{array}\right]=x_{1}^{2}+\cdots+x_{n}^{2}=\sum_{k=1}^{n}x_{k}^{2}.
 \]</span> Last, consider the sum of cross products, <span class="math display">\[
-\sum_{k=1}^{n}x_{k}y_{k}=x_{1}y_{1}+\cdots x_{n}y_{n}.
+\sum_{k=1}^{n}x_{k}y_{k}=x_{1}y_{1}+\cdots + x_{n}y_{n}.
 \]</span> This sum can be compactly represented by, <span class="math display">\[
 \mathbf{x}^{\prime}\mathbf{y}=\left[\begin{array}{ccc}
-x_{1} &amp; \ldots &amp; x_{n}:\end{array}\right]\cdot\left[\begin{array}{c}
+x_{1} &amp; \ldots &amp; x_{n} \end{array}\right]\cdot\left[\begin{array}{c}
 y_{1}\\
 \vdots\\
 y_{n}
@@ -1103,7 +1103,7 @@ y
 1
 \end{array}\right].
 \]</span></p>
-<p>If there was a <span class="math inline">\((2\times2)\)</span> matrix <span class="math inline">\(\mathbf{B},\)</span> with elements <span class="math inline">\(b_{ij}\)</span>, such that <span class="math inline">\(\mathbf{B\cdot A=I}_{2},\)</span> where <span class="math inline">\(\mathbf{I}_{2}\)</span> is the <span class="math inline">\((2\times2)\)</span> identity matrix, then we could <em>solve</em> for the elements in <span class="math inline">\(\mathbf{z}\)</span> as follows. In the equation <span class="math inline">\(\mathbf{A\cdot z=b}\)</span>, pre-multiply both sides by <span class="math inline">\(\mathbf{B}\)</span> to give: <span class="math display">\[
+<p>If there was a <span class="math inline">\((2\times2)\)</span> matrix <span class="math inline">\(\mathbf{B},\)</span> with elements <span class="math inline">\(b_{ij}\)</span>, such that <span class="math inline">\(\mathbf{B\cdot A=I}_{2},\)</span> where <span class="math inline">\(\mathbf{I}_{2}\)</span> is the <span class="math inline">\((2\times2)\)</span> identity matrix, then you could <em>solve</em> for the elements in <span class="math inline">\(\mathbf{z}\)</span> as follows. In the equation <span class="math inline">\(\mathbf{A\cdot z=b}\)</span>, pre-multiply both sides by <span class="math inline">\(\mathbf{B}\)</span> to give: <span class="math display">\[
 \begin{aligned}
 \mathbf{B\cdot A\cdot z} &amp; =\mathbf{B\cdot b}\\
 &amp; \Longrightarrow\mathbf{I\cdot z=B\cdot b}\\
@@ -1123,10 +1123,10 @@ b_{21} &amp; b_{22}
 b_{11}\cdot1+b_{12}\cdot1\\
 b_{21}\cdot1+b_{22}\cdot1
 \end{array}\right].
-\]</span> If such a matrix <span class="math inline">\(\mathbf{B}\)</span> exists it is called the <em>inverse</em> of <span class="math inline">\(\mathbf{A}\)</span> and is denoted <span class="math inline">\(\mathbf{A}^{-1}\)</span>. Intuitively, the inverse matrix <span class="math inline">\(\mathbf{A}^{-1}\)</span> plays a similar role as the inverse of a number. Suppose <span class="math inline">\(a\)</span> is a number; e.g., <span class="math inline">\(a=2\)</span>. Then we know that <span class="math inline">\((1/a)\cdot a=a^{-1}a=1\)</span>. Similarly, in matrix algebra <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A=I}_{2}\)</span> where <span class="math inline">\(\mathbf{I}_{2}\)</span> is the identity matrix. Now, consider solving the equation <span class="math inline">\(a\cdot x=b\)</span>. By simple division we have that <span class="math inline">\(x=(1/a)\cdot b=a^{-1}\cdot b\)</span>. Similarly, in matrix algebra, if we want to solve the system of linear equations <span class="math inline">\(\mathbf{Ax=b}\)</span> we pre-multiply by <span class="math inline">\(\mathbf{A}^{-1}\)</span> and get the solution <span class="math inline">\(\mathbf{x=A}^{-1}\mathbf{b}\)</span>.</p>
-<p>Using <span class="math inline">\(\mathbf{B=A}^{-1}\)</span>, we may express the solution for <span class="math inline">\(\mathbf{z}\)</span> as: <span class="math display">\[
+\]</span> If such a matrix <span class="math inline">\(\mathbf{B}\)</span> exists it is called the <em>inverse</em> of <span class="math inline">\(\mathbf{A}\)</span> and is denoted <span class="math inline">\(\mathbf{A}^{-1}\)</span>. Intuitively, the inverse matrix <span class="math inline">\(\mathbf{A}^{-1}\)</span> plays a similar role as the inverse of a number. Suppose <span class="math inline">\(a\)</span> is a number; e.g., <span class="math inline">\(a=2\)</span>. Then you know that <span class="math inline">\((1/a)\cdot a=a^{-1}a=1\)</span>. Similarly, in matrix algebra <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A=I}_{2}\)</span> where <span class="math inline">\(\mathbf{I}_{2}\)</span> is the identity matrix. Now, consider solving the equation <span class="math inline">\(a\cdot x=b\)</span>. By simple division we have that <span class="math inline">\(x=(1/a)\cdot b=a^{-1}\cdot b\)</span>. Similarly, in matrix algebra, if you want to solve the system of linear equations <span class="math inline">\(\mathbf{Ax=b}\)</span> we pre-multiply by <span class="math inline">\(\mathbf{A}^{-1}\)</span> and get the solution <span class="math inline">\(\mathbf{x=A}^{-1}\mathbf{b}\)</span>.</p>
+<p>Using <span class="math inline">\(\mathbf{B=A}^{-1}\)</span>, you may express the solution for <span class="math inline">\(\mathbf{z}\)</span> as: <span class="math display">\[
 \mathbf{z=A}^{-1}\mathbf{b}.
-\]</span> As long as we can determine the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span> then we can solve for the values of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> in the vector <span class="math inline">\(\mathbf{z}\)</span>. The system of linear equations has a solution as long as the two lines intersect, so we can determine the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span> provided the two lines are not parallel. If the two lines are parallel, then one of the equations is a multiple of the other. In this case, we say that <span class="math inline">\(\mathbf{A}\)</span> is <em>not invertible</em>. </p>
+\]</span> As long as you can determine the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span> then you can solve for the values of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> in the vector <span class="math inline">\(\mathbf{z}\)</span>. The system of linear equations has a solution as long as the two lines intersect, so you can determine the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span> provided the two lines are not parallel. If the two lines are parallel, then one of the equations is a multiple of the other. In this case, <span class="math inline">\(\mathbf{A}\)</span> is said to be <em>not invertible</em>. </p>
 <p>There are general numerical algorithms for finding the elements of <span class="math inline">\(\mathbf{A}^{-1}\)</span> (e.g., Gaussian elimination) and R has these algorithms available. However, if <span class="math inline">\(\mathbf{A}\)</span> is a <span class="math inline">\((2\times2)\)</span> matrix then there is a simple formula for <span class="math inline">\(\mathbf{A}^{-1}\)</span>. Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\((2\times2)\)</span> matrix such that: <span class="math display">\[
 \mathbf{A}=\left[\begin{array}{cc}
 a_{11} &amp; a_{12}\\
@@ -1137,7 +1137,7 @@ a_{21} &amp; a_{22}
 a_{22} &amp; -a_{12}\\
 -a_{21} &amp; a_{11}
 \end{array}\right],
-\tag{3.5}\]</span></span> where <span class="math inline">\(\det(\mathbf{A})=a_{11}a_{22}-a_{21}a_{12}\)</span> denotes the determinant of <span class="math inline">\(\mathbf{A}\)</span> and is assumed to be not equal to zero. By brute force matrix multiplication we can verify this formula: <span class="math display">\[
+\tag{3.5}\]</span></span> where <span class="math inline">\(\det(\mathbf{A})=a_{11}a_{22}-a_{21}a_{12}\)</span> denotes the determinant of <span class="math inline">\(\mathbf{A}\)</span> and is assumed to be not equal to zero. By brute force matrix multiplication you can verify this formula: <span class="math display">\[
 \begin{aligned}
 \mathbf{A}^{-1}\mathbf{A} &amp; =\frac{1}{a_{11}a_{22}-a_{21}a_{12}}\left[\begin{array}{cc}
 a_{22} &amp; -a_{12}\\
@@ -1163,7 +1163,7 @@ a_{22}a_{11}-a_{12}a_{21} &amp; 0\\
 0 &amp; 1
 \end{array}\right].
 \end{aligned}
-\]</span> Let’s apply the above rule to find the inverse of <span class="math inline">\(\mathbf{A}\)</span> in our example linear system <a href="#eq-eq1">Equation&nbsp;<span>3.3</span></a> and <a href="#eq-eq2">Equation&nbsp;<span>3.4</span></a>: <span class="math display">\[
+\]</span> Apply the above rule to find the inverse of <span class="math inline">\(\mathbf{A}\)</span> in the example linear system <a href="#eq-eq1">Equation&nbsp;<span>3.3</span></a> and <a href="#eq-eq2">Equation&nbsp;<span>3.4</span></a>: <span class="math display">\[
 \mathbf{A}^{-1}=\frac{1}{-1-2}\left[\begin{array}{cc}
 -1 &amp; -1\\
 -2 &amp; 1
@@ -1182,7 +1182,7 @@ a_{22}a_{11}-a_{12}a_{21} &amp; 0\\
 1 &amp; 0\\
 0 &amp; 1
 \end{array}\right].
-\]</span> Our solution for <span class="math inline">\(\mathbf{z}\)</span> is then, <span class="math display">\[
+\]</span> The solution for <span class="math inline">\(\mathbf{z}\)</span> is then, <span class="math display">\[
 \begin{aligned}
 \mathbf{z} &amp; =\mathbf{A}^{-1}\mathbf{b}\\
 &amp; =\left[\begin{array}{cc}
@@ -1210,7 +1210,7 @@ y
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>vecB <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>First we solve for <span class="math inline">\(\mathbf{A}^{-1}\)</span>:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>First solve for <span class="math inline">\(\mathbf{A}^{-1}\)</span>:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1229,7 +1229,7 @@ y
 <span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,]    0 1.00e+00</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Then we solve the system <span class="math inline">\(\mathbf{z}=\mathbf{A}^{-1}\mathbf{b}\)</span>:</p>
+<p>Then solve the system <span class="math inline">\(\mathbf{z}=\mathbf{A}^{-1}\mathbf{b}\)</span>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1242,14 +1242,14 @@ y
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>In general, if we have <span class="math inline">\(n\)</span> linear equations in <span class="math inline">\(n\)</span> unknown variables we may write the system of equations as <span class="math display">\[
+<p>In general, if you have <span class="math inline">\(n\)</span> linear equations in <span class="math inline">\(n\)</span> unknown variables you may write the system of equations as <span class="math display">\[
 \begin{aligned}
 a_{11}x_{1}+a_{12}x_{2}+\cdots+a_{1n}x_{n} &amp; =b_{1}\\
 a_{21}x_{1}+a_{22}x_{2}+\cdots+a_{2n}x_{n} &amp; =b_{2}\\
 \vdots &amp; =\vdots\\
 a_{n1}x_{1}+a_{n2}x_{2}+\cdots+a_{nn}x_{n} &amp; =b_{n}
 \end{aligned}
-\]</span> which we may then express in matrix form as <span class="math display">\[
+\]</span> which you may then express in matrix form as <span class="math display">\[
 \left[\begin{array}{cccc}
 a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
 a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
@@ -1270,7 +1270,7 @@ b_{n}
 \underset{(n\times n)}{\mathbf{A}}\cdot\underset{(n\times1)}{\mathbf{x}}=\underset{(n\times1)}{\mathbf{b}}.
 \]</span> The solution to the system of equations is given by: <span class="math display">\[
 \mathbf{x=A}^{-1}\mathbf{b},
-\]</span> where <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}_n\)</span> and <span class="math inline">\(\mathbf{I}_{n}\)</span> is the <span class="math inline">\((n\times n)\)</span> identity matrix. If the number of equations is greater than two, then we generally use numerical algorithms to find the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span>.</p>
+\]</span> where <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}_n\)</span> and <span class="math inline">\(\mathbf{I}_{n}\)</span> is the <span class="math inline">\((n\times n)\)</span> identity matrix. If the number of equations is greater than two, then you generally use numerical algorithms to find the elements in <span class="math inline">\(\mathbf{A}^{-1}\)</span>.</p>
 <section id="rank-of-a-matrix" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="rank-of-a-matrix"><span class="header-section-number">3.4.1</span> Rank of a matrix</h3>
 <p></p>
@@ -1283,12 +1283,12 @@ a_{21} &amp; a_{22} &amp; \ldots &amp; a_{2m}\\
 a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{nm}
 \end{array}\right]=\left[\begin{array}{cccc}
 \mathbf{a}_{1} &amp; \mathbf{a}_{2} &amp; \ldots &amp; \mathbf{a}_{m}\end{array}\right].
-\]</span> Two vectors <span class="math inline">\(\mathbf{a}_{1}\)</span> and <span class="math inline">\(\mathbf{a}_{2}\)</span> are linearly independent if <span class="math inline">\(c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}=0\)</span> implies that <span class="math inline">\(c_{1}=c_{2}=0\)</span>. A set of vectors <span class="math inline">\(\mathbf{a}_{1},\mathbf{a}_{2},\ldots,\mathbf{a}_{m}\)</span> are linearly independent if <span class="math inline">\(c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}+\cdots+c_{m}\mathbf{a}_{m}=0\)</span> implies that <span class="math inline">\(c_{1}=c_{2}=\cdots=c_{m}=0\)</span>. That is, no vector <span class="math inline">\(\mathbf{a}_{i}\)</span> can be expressed as a non-trivial linear combination of the other vectors.</p>
+\]</span> Two vectors <span class="math inline">\(\mathbf{a}_{1}\)</span> and <span class="math inline">\(\mathbf{a}_{2}\)</span> are linearly independent if <span class="math inline">\(c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}=\mathbf{0}\)</span> implies that <span class="math inline">\(c_{1}=c_{2}=0\)</span>. A set of vectors <span class="math inline">\(\mathbf{a}_{1},\mathbf{a}_{2},\ldots,\mathbf{a}_{m}\)</span> are linearly independent if <span class="math inline">\(c_{1}\mathbf{a}_{1}+c_{2}\mathbf{a}_{2}+\cdots+c_{m}\mathbf{a}_{m}=0\)</span> implies that <span class="math inline">\(c_{1}=c_{2}=\cdots=c_{m}=0\)</span>. That is, no vector <span class="math inline">\(\mathbf{a}_{i}\)</span> can be expressed as a non-trivial linear combination of the other vectors.</p>
 </div>
 <div id="def-rank-of-a-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.8 (Rank of a matrix) </strong></span>The <em>column rank</em> of the <span class="math inline">\(n\times m\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, denoted <span class="math inline">\(\mathrm{rank}(\mathbf{A})\)</span>, is equal to the maximum number of linearly independent columns. The row rank of a matrix is equal to the maximum number of linearly independent rows, and is given by <span class="math inline">\(\mathrm{rank}(\mathbf{A}^{\prime})\)</span>.</p>
 </div>
-<p>It turns out that the column rank and row rank of a matrix are the same. Hence, <span class="math inline">\(\mathrm{rank}(\mathbf{A})\)</span><span class="math inline">\(=\mathrm{rank}(\mathbf{A}^{\prime})\leq\mathrm{min}(m,n)\)</span>. If <span class="math inline">\(\mathrm{rank}(\mathbf{A})=m\)</span> then <span class="math inline">\(\mathbf{A}\)</span> is called <em>full column rank</em>, and if <span class="math inline">\(\mathrm{rank}(\mathbf{A})=n\)</span> then <span class="math inline">\(\mathbf{A}\)</span> is called <em>full row rank</em>. If <span class="math inline">\(\mathbf{A}\)</span> is not full rank then it is called <em>reduced rank</em>.</p>
+<p>It turns out that the column rank and row rank of a matrix are the same. Hence, <span class="math inline">\(\mathrm{rank}(\mathbf{A})=\mathrm{rank}(\mathbf{A}^{\prime})\leq\mathrm{min}(m,n)\)</span>. If <span class="math inline">\(\mathrm{rank}(\mathbf{A})=m\)</span> then <span class="math inline">\(\mathbf{A}\)</span> is called <em>full column rank</em>, and if <span class="math inline">\(\mathrm{rank}(\mathbf{A})=n\)</span> then <span class="math inline">\(\mathbf{A}\)</span> is called <em>full row rank</em>. If <span class="math inline">\(\mathbf{A}\)</span> is not full rank then it is called <em>reduced rank</em>.</p>
 <div id="exm-determining-the-rank-of-a-matrix-in-r" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 3.12 (Determining the rank of a matrix in R) </strong></span>Consider the <span class="math inline">\(2\times3\)</span> matrix <span class="math display">\[
 \mathbf{A}=\left(\begin{array}{ccc}
@@ -1318,7 +1318,7 @@ a_{21} &amp; a_{22} &amp; \ldots &amp; a_{2m}\\
 \vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
 a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{nm}
 \end{array}\right].
-\]</span> In some situations we might want to partition <span class="math inline">\(\mathbf{A}\)</span> into sub-matrices containing sub-blocks of the elements of <span class="math inline">\(\mathbf{A}\)</span>: <span class="math display">\[
+\]</span> In some situations you might want to partition <span class="math inline">\(\mathbf{A}\)</span> into sub-matrices containing sub-blocks of the elements of <span class="math inline">\(\mathbf{A}\)</span>: <span class="math display">\[
 \mathbf{A}=\left[\begin{array}{cc}
 \mathbf{A}_{11} &amp; \mathbf{A}_{12}\\
 \mathbf{A}_{21} &amp; \mathbf{A}_{22}
@@ -1385,7 +1385,7 @@ a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{nm}
 \mathbf{A}_{11}+\mathbf{B}_{11} &amp; \mathbf{A}_{12}+\mathbf{B}_{12}\\
 \mathbf{A}_{21}+\mathbf{B}_{21} &amp; \mathbf{A}_{22}+\mathbf{B}_{22}
 \end{array}\right].
-\]</span> If all of the sub-matrices of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are comformable then <span class="math display">\[
+\]</span> If all of the sub-matrices of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are conformable then <span class="math display">\[
 \mathbf{AB}=\left[\begin{array}{cc}
 \mathbf{A}_{11} &amp; \mathbf{A}_{12}\\
 \mathbf{A}_{21} &amp; \mathbf{A}_{22}
@@ -1406,21 +1406,21 @@ a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{nm}
 \mathbf{A}_{12}^{\prime} &amp; \mathbf{A}_{22}^{\prime}
 \end{array}\right].
 \]</span> Notice the interchange of the two off-diagonal blocks.</p>
-<p>A partitioned matrix <span class="math inline">\(\mathbf{A}\)</span> with appropriate invertible sub-matrices <span class="math inline">\(\mathbf{A}_{11}\)</span> and <span class="math inline">\(\mathbf{A}_{22}\)</span> has a partitioned inverse of the form <span class="math display">\[
+<p>A partitioned matrix <span class="math inline">\(\mathbf{A}\)</span> has a partitioned inverse of the form <span class="math display">\[
 \mathbf{A}^{-1}=\left[\begin{array}{cc}
 \mathbf{A}_{11} &amp; \mathbf{A}_{12}\\
 \mathbf{A}_{21} &amp; \mathbf{A}_{22}
 \end{array}\right]^{-1}=\left[\begin{array}{cc}
-\mathbf{A}_{11}^{-1}+\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} &amp; -\mathbf{A}_{11}\mathbf{A}_{12}\mathbf{C}^{-1}\\
+\mathbf{A}_{11}^{-1}+\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} &amp; -\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{C}^{-1}\\
 -\mathbf{C}^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} &amp; \mathbf{C}^{-1}
 \end{array}\right],
-\]</span> where <span class="math inline">\(\mathbf{C}=\mathbf{A}_{22}-\mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\)</span>. This formula can be verified by direct calculation.</p>
+\]</span> where <span class="math inline">\(\mathbf{C}=\mathbf{A}_{22}-\mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\)</span>. This inverse requires the sub-matrices <span class="math inline">\(\mathbf{A}_{11}\)</span> and <span class="math inline">\(\mathbf{C}\)</span> to be invertible. This formula can be verified by direct calculation.</p>
 </section>
 </section>
 <section id="sec-Positive-Definite-Matrices" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="sec-Positive-Definite-Matrices"><span class="header-section-number">3.5</span> Positive Definite Matrices</h2>
 <div id="def-positive-definite-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3.9 (Positive definite matrix) </strong></span>Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(n\times n\)</span> symmetrix matrix. The matrix <span class="math inline">\(\mathbf{A}\)</span> is <em>positive definite</em> if for any <span class="math inline">\(n\times1\)</span> vector <span class="math inline">\(\mathbf{x\neq0}\)</span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.9 (Positive definite matrix) </strong></span>Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(n\times n\)</span> symmetric matrix. The matrix <span class="math inline">\(\mathbf{A}\)</span> is <em>positive definite</em> if for any <span class="math inline">\(n\times1\)</span> vector <span class="math inline">\(\mathbf{x\neq0}\)</span> <span class="math display">\[
 \mathbf{x}^{\prime}\mathbf{A}\mathbf{x}&gt;0.
 \]</span></p>
 </div>
@@ -1430,16 +1430,16 @@ a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{nm}
 \mathbf{x}^{\prime}\mathbf{A}\mathbf{x}\geq0.
 \]</span></p>
 </div>
-<p>Hence, if <span class="math inline">\(\mathbf{A}\)</span> is positive semi-definite then there exists some <span class="math inline">\(n\times1\)</span> vector <span class="math inline">\(\mathbf{x}\)</span> such that <span class="math inline">\(\mathbf{Ax}=\mathbf{0}\)</span>, which implies that <span class="math inline">\(\mathbf{A}\)</span> does not have full rank <span class="math inline">\(n\)</span>.</p>
+<p>Hence, if <span class="math inline">\(\mathbf{A}\)</span> is positive semi-definite then there may exist some <span class="math inline">\(n\times1\)</span> vector <span class="math inline">\(\mathbf{x}\)</span> such that <span class="math inline">\(\mathbf{Ax}=\mathbf{0}\)</span>, which implies that <span class="math inline">\(\mathbf{A}\)</span> does not have full rank <span class="math inline">\(n\)</span>.</p>
 <section id="matrix-square-root" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="matrix-square-root"><span class="header-section-number">3.5.1</span> Matrix square root</h3>
 <p>To motivate the idea of the square root of a matrix, consider the square root factorization of a positive number <span class="math inline">\(a:\)</span> <span class="math display">\[
 a=\sqrt{a}\times\sqrt{a}=a^{1/2}\times a^{1/2}.
-\]</span> That is, we can factorize any positive number into the product of its square root. It turns out we can do a similar factorization for a positive definite and symmetric matrix.</p>
+\]</span> That is, you can factorize any positive number into the product of its square root. It turns out you can do a similar factorization for a positive definite and symmetric matrix.</p>
 <div id="prp-cholesky-factorization" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 3.1 (Cholesky factorization) </strong></span>Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(n\times n\)</span> positive definite and symmetric matrix. Then it is possible to factor <span class="math inline">\(\mathbf{A}\)</span> as <span class="math display">\[
 \mathbf{A}=\mathbf{C^{\prime}}\mathbf{C},
-\]</span> where <span class="math inline">\(\mathbf{C}\)</span> is an <span class="math inline">\(n\times n\)</span> upper triangular matrix with non-negative diagonal elements called the <em>Cholesky factor</em> of <span class="math inline">\(\mathbf{A}\)</span>. This factorization is also called a <em>matrix square root factorization</em> by defining the square root matrix <span class="math inline">\(\mathbf{A}^{1/2}=\mathbf{C}\)</span>. Then we can write <span class="math inline">\(\mathbf{A}=\mathbf{A}^{1/2\prime}\mathbf{A}^{1/2}\)</span>. <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> If all of the diagonal elements of <span class="math inline">\(\mathbf{C}\)</span> are positive then <span class="math inline">\(\mathbf{A}\)</span> is positive definite. Otherwise, <span class="math inline">\(\mathbf{A}\)</span> is positive semi-definite.</p>
+\]</span> where <span class="math inline">\(\mathbf{C}\)</span> is an <span class="math inline">\(n\times n\)</span> upper triangular matrix with non-negative diagonal elements called the <em>Cholesky factor</em> of <span class="math inline">\(\mathbf{A}\)</span>. This factorization is also called a <em>matrix square root factorization</em> by defining the square root matrix <span class="math inline">\(\mathbf{A}^{1/2}=\mathbf{C}\)</span>. Then you can write <span class="math inline">\(\mathbf{A}=\mathbf{A}^{1/2\prime}\mathbf{A}^{1/2}\)</span>. <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> If all of the diagonal elements of <span class="math inline">\(\mathbf{C}\)</span> are positive then <span class="math inline">\(\mathbf{A}\)</span> is positive definite. Otherwise, <span class="math inline">\(\mathbf{A}\)</span> is positive semi-definite.</p>
 </div>
 <div id="exm-cholesky-decomposition-in-r" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 3.14 (Cholesky decomposition in R) </strong></span>The R function <code>chol()</code> computes the Cholesky factorization of a square symmetrix matrix. For example, consider the <span class="math inline">\(2\times2\)</span> correlation matrix:</p>
@@ -1493,14 +1493,14 @@ a=\sqrt{a}\times\sqrt{a}=a^{1/2}\times a^{1/2}.
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Here, we see that one of the diagonal elements of the Cholesky factor is zero and that the correlation matrix is rank deficient.</p>
+<p>Here, you see that one of the diagonal elements of the Cholesky factor is zero and that the correlation matrix is rank deficient.</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </section>
 </section>
 <section id="sec-Multivariate-Probability-Distributions-Using-Matrix-Algebra" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-Multivariate-Probability-Distributions-Using-Matrix-Algebra"><span class="header-section-number">3.6</span> Multivariate Probability Distributions Using Matrix Algebra</h2>
-<p>In this section, we show how matrix algebra can be used to simplify many of the messy expressions concerning expectations and covariances between multiple random variables, and we show how certain multivariate probability distributions (e.g., the multivariate normal distribution) can be expressed using matrix algebra.</p>
+<p>In this section, I show how matrix algebra can be used to simplify many of the messy expressions concerning expectations and covariances between multiple random variables, and I show how certain multivariate probability distributions (e.g., the multivariate normal distribution) can be expressed using matrix algebra.</p>
 <section id="random-vectors" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="random-vectors"><span class="header-section-number">3.6.1</span> Random vectors</h3>
 <p>Let <span class="math inline">\(X_{1},\ldots,X_{n}\)</span> denote <span class="math inline">\(n\)</span> random variables. For <span class="math inline">\(i=1,\ldots,n\)</span> let <span class="math inline">\(\mu_{i}=E[X_{i}]\)</span> and <span class="math inline">\(\sigma_{i}^{2}=\mathrm{var}(X_{i})\)</span>, and let <span class="math inline">\(\sigma_{ij}=\mathrm{cov}(X_{i},X_{j})\)</span> for <span class="math inline">\(i\neq j\)</span>. Define the <span class="math inline">\(n\times1\)</span> random vector <span class="math inline">\(\mathbf{X}=(X_{1},\ldots,X_{n})^{\prime}\)</span>. Associated with <span class="math inline">\(\mathbf{X}\)</span> is the <span class="math inline">\(n\times1\)</span> vector of expected values: <span id="eq-vector-expected-return"><span class="math display">\[
@@ -1530,7 +1530,7 @@ vector <span class="math inline">\(\mu\)</span> is defined as: <span id="eq-vect
 \sigma_{1n} &amp; \sigma_{2n} &amp; \cdots &amp; \sigma_{n}^{2}
 \end{array}\right) .
 \tag{3.8}\]</span></span></p>
-<p>For the case <span class="math inline">\(n=2\)</span>, we have by direct calculation <span class="math display">\[
+<p>For the case <span class="math inline">\(n=2\)</span>, you get by direct calculation <span class="math display">\[
 \begin{aligned}
 E[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}] &amp; =E\left[\left(\begin{array}{l}
 X_{1}-\mu_{1}\\
@@ -1608,7 +1608,7 @@ E[(X_{2}-\mu_{2})(X_{1}-\mu_{1})] &amp; E[(X_{2}-\mu_{2})^{2}]
 <p>The variance of <span class="math inline">\(Y\)</span> is <span id="eq-variance-linear-combination"><span class="math display">\[
 \mathrm{var}(Y)=\mathrm{var}(\mathbf{a}^{\prime}\mathbf{X}) = E[(\mathbf{a}^{\prime}\mathbf{X}-\mathbf{a}^{\prime}\boldsymbol{\mu})^{2}]
 =E[(\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu}))^{2}]
-\tag{3.12}\]</span></span> since <span class="math inline">\(Y=\mathbf{a}^{\prime}\mathbf{X}\)</span> is a scalar. Now we use a trick from matrix algebra. If <span class="math inline">\(z\)</span> is a scalar (think of <span class="math inline">\(z=2\)</span>) then <span class="math inline">\(z^{\prime}z=z\cdot z^{\prime}=z^{2}\)</span>. Let <span class="math inline">\(z=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> and so <span class="math inline">\(z\cdot z^{\prime}=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{a}\)</span>. Then, <span id="eq-variance-linear-combination"><span class="math display">\[
+\tag{3.12}\]</span></span> since <span class="math inline">\(Y=\mathbf{a}^{\prime}\mathbf{X}\)</span> is a scalar. Now you can use a trick from matrix algebra. If <span class="math inline">\(z\)</span> is a scalar (think of <span class="math inline">\(z=2\)</span>) then <span class="math inline">\(z^{\prime}z=z\cdot z^{\prime}=z^{2}\)</span>. Let <span class="math inline">\(z=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> and so <span class="math inline">\(z\cdot z^{\prime}=\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{a}\)</span>. Then, <span id="eq-variance-linear-combination"><span class="math display">\[
 \begin{aligned}
 \mathrm{var}(Y) &amp; =E[z^{2}]=E[z\cdot z^{\prime}]\\
 &amp; =E[\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{a}]  \\
@@ -1619,24 +1619,24 @@ E[(X_{2}-\mu_{2})(X_{1}-\mu_{1})] &amp; E[(X_{2}-\mu_{2})^{2}]
 </section>
 <section id="covariance-between-linear-combination-of-two-random-vectors" class="level3" data-number="3.6.5">
 <h3 data-number="3.6.5" class="anchored" data-anchor-id="covariance-between-linear-combination-of-two-random-vectors"><span class="header-section-number">3.6.5</span> Covariance between linear combination of two random vectors</h3>
-<p>Consider the <span class="math inline">\(n\times1\)</span> random vector <span class="math inline">\(\mathbf{X}\)</span> with mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Let <span class="math inline">\(\mathbf{a}=(a_{1},\ldots,a_{n})^{\prime}\)</span> and <span class="math inline">\(\mathbf{b}=(b_{1},\ldots,b_{n})^{\prime}\)</span> be <span class="math inline">\(n\times1\)</span> vectors of constants, and consider the random variable <span class="math inline">\(Y=\mathbf{a}^{\prime}\mathbf{X}=a_{1}X_{1}+\cdots+a_{n}X_{n}\)</span> and <span class="math inline">\(Z=\mathbf{b}^{\prime}\mathbf{X}=b_{1}X_{1}+\cdots+b_{n}X_{n}\)</span>. From the definition of covariance we have: <span class="math display">\[
+<p>Consider the <span class="math inline">\(n\times1\)</span> random vector <span class="math inline">\(\mathbf{X}\)</span> with mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Let <span class="math inline">\(\mathbf{a}=(a_{1},\ldots,a_{n})^{\prime}\)</span> and <span class="math inline">\(\mathbf{b}=(b_{1},\ldots,b_{n})^{\prime}\)</span> be <span class="math inline">\(n\times1\)</span> vectors of constants, and consider the random variable <span class="math inline">\(Y=\mathbf{a}^{\prime}\mathbf{X}=a_{1}X_{1}+\cdots+a_{n}X_{n}\)</span> and <span class="math inline">\(Z=\mathbf{b}^{\prime}\mathbf{X}=b_{1}X_{1}+\cdots+b_{n}X_{n}\)</span>. From the definition of covariance you have: <span class="math display">\[
 \mathrm{cov}(Y,Z)=E[(Y-E[Y])(Z-E[Z])]
 \]</span> which may be rewritten in matrix notation as, <span id="eq-variance-two-linear-combinations"><span class="math display">\[
 \begin{aligned}
 \mathrm{cov}(\mathbf{a}^{\prime}\mathbf{X,b}^{\prime}\mathbf{X}) &amp; =E[(\mathbf{a}^{\prime}\mathbf{X}-\mathbf{a}^{\prime}\boldsymbol{\mu})(\mathbf{b}^{\prime}\mathbf{X-b}^{\prime}\boldsymbol{\mu})] \\
 &amp; =E[\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})] \\
-&amp; =E[\mathbf{a}^{\prime}(\mathbf{X}-\mu)(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{b}]  \\
-&amp; =\mathbf{a}^{\prime}E[(\mathbf{X}\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}]\mathbf{b}  \\
+&amp; =E[\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}\mathbf{b}]  \\
+&amp; =\mathbf{a}^{\prime}E[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^{\prime}]\mathbf{b}  \\
 &amp; =\mathbf{a}^{\prime}\boldsymbol{\Sigma} \mathbf{b}.
 \end{aligned}
-\tag{3.14}\]</span></span> Since <span class="math inline">\(\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> and <span class="math inline">\(\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> are scalars, we can use the trick: <span class="math display">\[
+\tag{3.14}\]</span></span> Since <span class="math inline">\(\mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> and <span class="math inline">\(\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\)</span> are scalars, you can use the trick: <span class="math display">\[
 \mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})\mathbf{b}^{\prime}(\mathbf{X}-\boldsymbol{\mu})=
 \mathbf{a}^{\prime}(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}\boldsymbol{\mu})^{\prime}\mathbf{b}.
 \]</span></p>
 </section>
 <section id="variance-of-a-vector-of-linear-functions-of-a-random-vector" class="level3" data-number="3.6.6">
 <h3 data-number="3.6.6" class="anchored" data-anchor-id="variance-of-a-vector-of-linear-functions-of-a-random-vector"><span class="header-section-number">3.6.6</span> Variance of a vector of linear functions of a random vector</h3>
-<p>Consider the <span class="math inline">\(n\times 1\)</span> random vector <span class="math inline">\(\mathbf{X}\)</span> with mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(m\times n\)</span> matrix. Then the <span class="math inline">\(m\times 1\)</span> random vector <span class="math inline">\(\mathbf{Y}=\mathbf{AX}\)</span> represents <span class="math inline">\(m\)</span> linear functions of <span class="math inline">\(\mathbf{X}\)</span>. By the linearity of expectation, we have <span class="math inline">\(E[\mathbf{Y}]=\mathbf{A}E[\mathbf{X}]=\mathbf{A}\boldsymbol{\mu}.\)</span> The <span class="math inline">\(m\times m\)</span> covariance matrix of <span class="math inline">\(\mathbf{Y}\)</span> is given by <span id="eq-variance-vector-linear-combinations"><span class="math display">\[
+<p>Consider the <span class="math inline">\(n\times 1\)</span> random vector <span class="math inline">\(\mathbf{X}\)</span> with mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(m\times n\)</span> matrix. Then the <span class="math inline">\(m\times 1\)</span> random vector <span class="math inline">\(\mathbf{Y}=\mathbf{AX}\)</span> represents <span class="math inline">\(m\)</span> linear functions of <span class="math inline">\(\mathbf{X}\)</span>. By the linearity of expectation, you have <span class="math inline">\(E[\mathbf{Y}]=\mathbf{A}E[\mathbf{X}]=\mathbf{A}\boldsymbol{\mu}.\)</span> The <span class="math inline">\(m\times m\)</span> covariance matrix of <span class="math inline">\(\mathbf{Y}\)</span> is given by <span id="eq-variance-vector-linear-combinations"><span class="math display">\[
 \begin{aligned}
 \mathrm{var}(\mathbf{Y}) &amp; = E[(\mathbf{Y}-E[\mathbf{Y}])(\mathbf{Y}-E[\mathbf{Y}])^{\prime}]  \\
 &amp; = E[(\mathbf{AX}-\mathbf{A}\boldsymbol{\mu})(\mathbf{AX}-\mathbf{A}\boldsymbol{\mu})^{\prime}]  \\
@@ -1649,7 +1649,7 @@ E[(X_{2}-\mu_{2})(X_{1}-\mu_{1})] &amp; E[(X_{2}-\mu_{2})^{2}]
 </section>
 <section id="multivariate-normal-distribution" class="level3" data-number="3.6.7">
 <h3 data-number="3.6.7" class="anchored" data-anchor-id="multivariate-normal-distribution"><span class="header-section-number">3.6.7</span> Multivariate normal distribution</h3>
-<p>Consider <span class="math inline">\(n\)</span> random variables <span class="math inline">\(X_{1},\ldots,X_{n}\)</span> and assume they are jointly normally distributed. Define the <span class="math inline">\(n\times1\)</span> vectors <span class="math inline">\(\mathbf{X}=(X_{1},\ldots,X_{n})^{\prime}\)</span>, <span class="math inline">\(\mathbf{x}=(x_{1},\ldots,x_{n})^{\prime}\)</span> and <span class="math inline">\(\mu=(\mu_{1},\ldots,\mu_{n})^{\prime}\)</span>, and the <span class="math inline">\(n\times n\)</span> covariance matrix: <span class="math display">\[
+<p>Consider <span class="math inline">\(n\)</span> random variables <span class="math inline">\(X_{1},\ldots,X_{n}\)</span> and assume they are jointly normally distributed. Define the <span class="math inline">\(n\times1\)</span> vectors <span class="math inline">\(\mathbf{X}=(X_{1},\ldots,X_{n})^{\prime}\)</span>, <span class="math inline">\(\mathbf{x}=(x_{1},\ldots,x_{n})^{\prime}\)</span> and <span class="math inline">\(\boldsymbol{\mu}=(\mu_{1},\ldots,\mu_{n})^{\prime}\)</span>, and the <span class="math inline">\(n\times n\)</span> covariance matrix: <span class="math display">\[
 \boldsymbol{\Sigma}=\left(\begin{array}{cccc}
 \sigma_{1}^{2} &amp; \sigma_{12} &amp; \cdots &amp; \sigma_{1n}\\
 \sigma_{12} &amp; \sigma_{2}^{2} &amp; \cdots &amp; \sigma_{2n}\\
@@ -1657,25 +1657,25 @@ E[(X_{2}-\mu_{2})(X_{1}-\mu_{1})] &amp; E[(X_{2}-\mu_{2})^{2}]
 \sigma_{1n} &amp; \sigma_{2n} &amp; \cdots &amp; \sigma_{n}^{2}
 \end{array}\right).
 \]</span> Then <span class="math inline">\(\mathbf{X}\sim N(\boldsymbol{\mu},\boldsymbol{\Sigma})\)</span> means that the random vector <span class="math inline">\(\mathbf{X}\)</span> has a <em>multivariate normal distribution</em> with mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. The pdf of the multivariate normal distribution can be compactly expressed as: <span class="math display">\[\begin{align*}
-f(\mathbf{x}) &amp; =\frac{1}{2\pi^{n/2}\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}\\
+f(\mathbf{x}) &amp; =\frac{1}{(2\pi)^{n/2}\det(\boldsymbol{\Sigma})^{1/2}}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}\\
 &amp; =(2\pi)^{-n/2}\det(\boldsymbol{\Sigma})^{-1/2}e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\prime}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}.
 \end{align*}\]</span></p>
 <div id="exm-creating-a-multivariate-normal-random-vector-from-a-vector-of-independent-standard-normal-random-variables" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 3.16 (Creating a multivariate normal random vector from a vector of independent standard normal random variables) </strong></span>Let <span class="math inline">\(\mathbf{Z}=(Z_{1},\ldots,Z_{n})^{\prime}\)</span> denote a vector of <span class="math inline">\(n\)</span> iid standard normal random variables. Then <span class="math inline">\(\mathbf{Z}\sim N(\mathbf{0},\,\mathbf{I}_{n})\)</span> where <span class="math inline">\(\mathbf{I}_{n}\)</span> denotes the <span class="math inline">\(n-\)</span>dimensional identity matrix. Given <span class="math inline">\(\mathbf{Z}\)</span>, we would like to create a random vector <span class="math inline">\(\mathbf{X}\)</span> such that <span class="math inline">\(\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).\)</span> Let <span class="math inline">\(\boldsymbol{\Sigma}^{1/2}\)</span> denote the upper triangular Cholesky factor of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> such that <span class="math inline">\(\boldsymbol{\Sigma}=\boldsymbol{\Sigma}^{1/2 \prime}\boldsymbol{\Sigma}^{1/2}.\)</span> Define <span class="math inline">\(\mathbf{X}\)</span> using <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 3.16 (Creating a multivariate normal random vector from a vector of independent standard normal random variables) </strong></span>Let <span class="math inline">\(\mathbf{Z}=(Z_{1},\ldots,Z_{n})^{\prime}\)</span> denote a vector of <span class="math inline">\(n\)</span> iid standard normal random variables. Then <span class="math inline">\(\mathbf{Z}\sim N(\mathbf{0},\,\mathbf{I}_{n})\)</span> where <span class="math inline">\(\mathbf{I}_{n}\)</span> denotes the <span class="math inline">\(n-\)</span>dimensional identity matrix. Given <span class="math inline">\(\mathbf{Z}\)</span>, you would like to create a random vector <span class="math inline">\(\mathbf{X}\)</span> such that <span class="math inline">\(\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).\)</span> Let <span class="math inline">\(\boldsymbol{\Sigma}^{1/2}\)</span> denote the upper triangular Cholesky factor of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> such that <span class="math inline">\(\boldsymbol{\Sigma}=\boldsymbol{\Sigma}^{1/2 \prime}\boldsymbol{\Sigma}^{1/2}.\)</span> Define <span class="math inline">\(\mathbf{X}\)</span> using <span class="math display">\[
 \mathbf{X}=\boldsymbol{\mu}+\boldsymbol{\Sigma}^{1/2 \prime}\mathbf{Z}.
 \]</span> Then <span class="math display">\[\begin{eqnarray*}
-E[\mathbf{X}] &amp; = &amp; \boldsymbol{\mu}+\boldsymbol{\Sigma}^{1/2}E[\mathbf{Z}]=\boldsymbol{\mu},\\
-\mathrm{var}(\mathbf{X}) &amp; = &amp; \mathrm{var}\left(\boldsymbol{\Sigma}^{1/2}\mathbf{Z}\right)=\boldsymbol{\Sigma}^{1/2 \prime}\mathrm{var}(\mathbf{Z})\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}^{1/2 \prime}\mathbf{I}_{n}\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}.
+E[\mathbf{X}] &amp; = &amp; \boldsymbol{\mu}+\boldsymbol{\Sigma}^{1/2\prime}E[\mathbf{Z}]=\boldsymbol{\mu},\\
+\mathrm{var}(\mathbf{X}) &amp; = &amp; \mathrm{var}\left(\boldsymbol{\Sigma}^{1/2\prime}\mathbf{Z}\right)=\boldsymbol{\Sigma}^{1/2 \prime}\mathrm{var}(\mathbf{Z})\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}^{1/2 \prime}\mathbf{I}_{n}\boldsymbol{\Sigma}^{1/2}=\boldsymbol{\Sigma}.
 \end{eqnarray*}\]</span> Hence, <span class="math inline">\(\mathbf{X}\sim N(\boldsymbol{\mu},\,\boldsymbol{\Sigma}).\)</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-simulating-multivariate-normal-random-vectors-in-r" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 3.17 (Simulating multivariate normal random vectors in R) </strong></span>Here, we illustrate how to simulate <span class="math inline">\(\mathbf{X} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})\)</span> where <span class="math inline">\(\boldsymbol{\mu} = (1,1)^{\prime}\)</span> and <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 3.17 (Simulating multivariate normal random vectors in R) </strong></span>Here, I illustrate how to simulate <span class="math inline">\(\mathbf{X} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})\)</span> where <span class="math inline">\(\boldsymbol{\mu} = (1,1)^{\prime}\)</span> and <span class="math display">\[
 \boldsymbol{\Sigma} = \left(\begin{array}{ll}
 1 &amp; 1\\
 1 &amp; 4
 \end{array}\right)
-\]</span> First, specify the mean vector and covariance matrix for the the bivariate normal distribution:</p>
+\]</span> First, specify the mean vector and covariance matrix for the bivariate normal distribution:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1742,7 +1742,7 @@ R_{p,x}=x_{A}R_{A}+x_{B}R_{B}+x_{C}R_{C}.
 \sigma_{p,x}^{2}&amp;=\mathrm{var}(R_{p,x})=x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+x_{C}^{2}\sigma_{C}^{2}+2x_{A}x_{B}\sigma_{AB} \nonumber\\
 &amp;+2x_{A}x_{C}\sigma_{AC}+2x_{B}x_{C}\sigma_{BC}.
 \end{aligned}
-\tag{3.18}\]</span></span> Notice that variance of the portfolio return depends on three variance terms and six covariance terms. Hence, with three assets there are twice as many covariance terms than variance terms contributing to portfolio variance. Even with three assets, the algebra representing the portfolio characteristics <a href="#eq-Rpx">Equation&nbsp;<span>3.16</span></a> - <a href="#eq-var-px">Equation&nbsp;<span>3.18</span></a> is cumbersome. We can greatly simplify the portfolio algebra using matrix notation.</p>
+\tag{3.18}\]</span></span> Notice that variance of the portfolio return depends on three variance terms and six covariance terms. Hence, with three assets there are twice as many covariance terms than variance terms contributing to portfolio variance. Even with three assets, the algebra representing the portfolio characteristics <a href="#eq-Rpx">Equation&nbsp;<span>3.16</span></a> - <a href="#eq-var-px">Equation&nbsp;<span>3.18</span></a> is cumbersome. You can greatly simplify the portfolio algebra using matrix notation.</p>
 <p>Define the following <span class="math inline">\(3\times1\)</span> column vectors containing the asset returns and portfolio weights: <span class="math display">\[
 \mathbf{R}=\left(\begin{array}{c}
 R_{A}\\
@@ -1753,7 +1753,7 @@ x_{A}\\
 x_{B}\\
 x_{C}
 \end{array}\right).
-\]</span> The probability distribution of the random return vector <span class="math inline">\(\mathbf{R}\)</span> is simply the joint distribution of the elements of <span class="math inline">\(\mathbf{R}\)</span>. Here all returns are jointly normally distributed and this joint distribution is completely characterized by the means, variances and covariances of the returns. We can easily express these values using matrix notation as follows. The <span class="math inline">\(3\times1\)</span> vector of portfolio expected values is: <span class="math display">\[
+\]</span> The probability distribution of the random return vector <span class="math inline">\(\mathbf{R}\)</span> is simply the joint distribution of the elements of <span class="math inline">\(\mathbf{R}\)</span>. Here all returns are jointly normally distributed and this joint distribution is completely characterized by the means, variances and covariances of the returns. You can easily express these values using matrix notation as follows. The <span class="math inline">\(3\times1\)</span> vector of portfolio expected values is: <span class="math display">\[
 E[\mathbf{R}]=E\left[\left(\begin{array}{c}
 R_{A}\\
 R_{B}\\
@@ -1788,7 +1788,7 @@ R_{B}\\
 R_{C}
 \end{array}\right)=x_{A}R_{A}+x_{B}R_{B}+x_{C}R_{C}.
 \]</span> Similarly, the expected return on the portfolio is: <span class="math display">\[\begin{align*}
-\mu_{p,x} &amp; =E[\mathbf{x}^{\prime}\mathbf{R]=x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\mu\\
+\mu_{p,x} &amp; =E[\mathbf{x}^{\prime}\mathbf{R}] = \mathbf{x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\boldsymbol{\mu}\\
 &amp; =(x_{A},x_{B},x_{C})\cdot\left(\begin{array}{c}
 \mu_{A}\\
 \mu_{B}\\
@@ -1806,7 +1806,7 @@ x_{C}
 \end{array}\right)\\
 &amp; =x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+x_{C}^{2}\sigma_{C}^{2}+2x_{A}x_{B}\sigma_{AB}+2x_{A}x_{C}\sigma_{AC}+2x_{B}x_{C}\sigma_{BC}.
 \end{align*}\]</span> Finally, the condition that the portfolio weights sum to one can be expressed as: <span class="math display">\[
-\mathbf{x}^{\prime}\mathbf{1}=(x_{A},x_{B},x_{B})\cdot\left(\begin{array}{c}
+\mathbf{x}^{\prime}\mathbf{1}=(x_{A},x_{B},x_{C})\cdot\left(\begin{array}{c}
 1\\
 1\\
 1
@@ -1814,10 +1814,10 @@ x_{C}
 \]</span> where <span class="math inline">\(\mathbf{1}\)</span> is a <span class="math inline">\(3\times1\)</span> vector with each element equal to 1.</p>
 <p>Consider another portfolio with weights <span class="math inline">\(\mathbf{y}=(y_{A},y_{B},y_{C})^{\prime}\)</span>. The return on this portfolio is: <span class="math display">\[
 R_{p,y}=\mathbf{y}^{\prime}\mathbf{R}=y_{A}R_{A}+y_{B}R_{B}+y_{C}R_{C}.
-\]</span> We often need to compute the covariance between the return on portfolio <span class="math inline">\(\mathbf{x}\)</span> and the return on portfolio <span class="math inline">\(\mathbf{y}\)</span>, <span class="math inline">\(\mathrm{cov}(R_{p,x},R_{p,y})\)</span>. This can be easily expressed using matrix algebra: <span class="math display">\[
+\]</span> You often need to compute the covariance between the return on portfolio <span class="math inline">\(\mathbf{x}\)</span> and the return on portfolio <span class="math inline">\(\mathbf{y}\)</span>, <span class="math inline">\(\mathrm{cov}(R_{p,x},R_{p,y})\)</span>. This can be easily expressed using matrix algebra: <span class="math display">\[
 \begin{aligned}
 \sigma_{xy} &amp; =\mathrm{cov}(R_{p,x},R_{p,y})=\mathrm{cov}(\mathbf{x}^{\prime}\mathbf{R},\mathbf{y}^{\prime}\mathbf{R})\\
-&amp; =E[(\mathbf{x}^{\prime}\mathbf{R}-\mathbf{x}^{\prime}\boldsymbol{\mu}])(\mathbf{y}^{\prime}\mathbf{R}-\mathbf{y}^{\prime}\boldsymbol{\mu})]=E[\mathbf{x}^{\prime}(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}\mathbf{y}]\\
+&amp; =E[(\mathbf{x}^{\prime}\mathbf{R}-\mathbf{x}^{\prime}\boldsymbol{\mu})(\mathbf{y}^{\prime}\mathbf{R}-\mathbf{y}^{\prime}\boldsymbol{\mu})]=E[\mathbf{x}^{\prime}(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}\mathbf{y}]\\
 &amp; =\mathbf{x}^{\prime}E[(\mathbf{R}-\boldsymbol{\mu})(\mathbf{R}-\boldsymbol{\mu})^{\prime}]\mathbf{y}=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{y}.
 \end{aligned}
 \]</span> Notice that, <span class="math display">\[
@@ -1848,7 +1848,7 @@ y_{C}
 \end{aligned}
 \tag{3.19}\]</span></span> <span id="eq-matrix-deriv-2"><span class="math display">\[
 \begin{aligned}
-\underset{n\times1}{\frac{\partial}{\partial\mathbf{x}}}\mathbf{Ax} &amp; =\left(\begin{array}{c}
+\underset{n\times n}{\frac{\partial}{\partial\mathbf{x}}}\mathbf{Ax} &amp; =\left(\begin{array}{c}
 \frac{\partial}{\partial x_{1}}\left(\mathbf{Ax}\right)^{\prime}\\
 \vdots\\
 \frac{\partial}{\partial x_{n}}\left(\mathbf{Ax}\right)^{\prime}
@@ -1863,7 +1863,7 @@ y_{C}
 \end{array}\right)=2\mathbf{Ax}.
 \end{aligned}
 \tag{3.21}\]</span></span></p>
-<p>We will demonstrate these results with simple examples. Let, <span class="math display">\[
+<p>I will demonstrate these results with simple examples. Let, <span class="math display">\[
 \mathbf{A}=\left(\begin{array}{cc}
 a &amp; b\\
 b &amp; c
@@ -1908,7 +1908,7 @@ bx_{1}+cx_{2}
 a &amp; b\\
 b &amp; c
 \end{array}\right)=\mathbf{A.}
-\]</span> Finally, consider <a href="#eq-matrix-deriv-3">Equation&nbsp;<span>3.21</span></a>. We have, <span class="math display">\[
+\]</span> Finally, consider <a href="#eq-matrix-deriv-3">Equation&nbsp;<span>3.21</span></a>. You have, <span class="math display">\[
 \mathbf{x}^{\prime}\mathbf{Ax}=\left(\begin{array}{cc}
 x_{1} &amp; x_{2}\end{array}\right)\left(\begin{array}{cc}
 a &amp; b\\
@@ -1938,7 +1938,7 @@ x_{2}
 <div id="exm-calculating-asset-marginal-contribution-to-portfolio-volatility" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.18 (Calculating an asset’s marginal contribution to portfolio volatility) </strong></span>In portfolio risk budgeting (see chapter <a href="13-riskBudgeting-new.html"><span>Chapter&nbsp;13</span></a>), asset <em>i</em>’s marginal contribution to portfolio volatility <span class="math inline">\(\sigma_{p}=\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\)</span> is given by <span class="math display">\[
 \mathrm{MCR_{i}^{\sigma}}=\frac{\partial\sigma_{p}}{\partial x_{i}}=\frac{\partial \left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}}{\partial x_{i}},
-\]</span> and approximates how much portfolio volatility changes when the allocation to asset <em>i</em> increases by a small amount. Using the chain rule and matrix derivatives we can compute the entire vector of asset marginal contributions at once:</p>
+\]</span> and approximates how much portfolio volatility changes when the allocation to asset <em>i</em> increases by a small amount. Using the chain rule and matrix derivatives you can compute the entire vector of asset marginal contributions at once:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \frac{\partial \left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}}{\partial\mathbf{x}} &amp; =
@@ -1949,7 +1949,7 @@ x_{2}
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-finding-the-global-minimum-variance-portfolio" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 3.19 (Finding the global minimum variance portfolio) </strong></span>Let <span class="math inline">\(\mathbf{R}\)</span> denote an <span class="math inline">\(n\times1\)</span> random vector of asset returns with <span class="math inline">\(E[\mathbf{R}]=\mu\)</span> and <span class="math inline">\(\mathrm{var}(\mathbf{R})=\boldsymbol{\Sigma}\)</span>. The global minimum variance portfolio (see Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, <a href="10-introductionPortfolioTheory-new.html#sec-Efficient-portfolios-with-two-risky-assets"><span>Section&nbsp;10.3</span></a>) <span class="math inline">\(\mathbf{m}\)</span> solves the constrained minimization problem: <span id="eq-global-min-matrix-1"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 3.19 (Finding the global minimum variance portfolio) </strong></span>Let <span class="math inline">\(\mathbf{R}\)</span> denote an <span class="math inline">\(n\times1\)</span> random vector of asset returns with <span class="math inline">\(E[\mathbf{R}]=\boldsymbol{\mu}\)</span> and <span class="math inline">\(\mathrm{var}(\mathbf{R})=\boldsymbol{\Sigma}\)</span>. The global minimum variance portfolio (see Chapter <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, <a href="10-introductionPortfolioTheory-new.html#sec-Efficient-portfolios-with-two-risky-assets"><span>Section&nbsp;10.3</span></a>) <span class="math inline">\(\mathbf{m}\)</span> solves the constrained minimization problem: <span id="eq-global-min-matrix-1"><span class="math display">\[
 \min_{\mathbf{m}}~\sigma_{p,m}^{2}=\mathbf{m}^{\prime}\boldsymbol{\Sigma} \mathbf{m}\text{ s.t. }\mathbf{m}^{\prime}\mathbf{1}=1.
 \tag{3.22}\]</span></span> The Lagrangian function is: <span class="math display">\[
 L(\mathbf{m},\lambda)=\mathbf{m}^{\prime}\boldsymbol{\Sigma} \mathbf{m}+\lambda\mathbf{(m}^{\prime}\mathbf{1}-1).
@@ -2031,9 +2031,9 @@ x+y &amp; = &amp; 1\\
 0.04\\
 0.02
 \end{array}\right],\,\Sigma=\left[\begin{array}{ccc}
-0.10 &amp; 0.30 &amp; 0.10\\
-0.30 &amp; 0.15 &amp; -0.20\\
-0.10 &amp; -0.20 &amp; 0.08
+0.10 &amp; 0.03 &amp; 0.01\\
+0.03 &amp; 0.15 &amp; -0.02\\
+0.01 &amp; -0.02 &amp; 0.08
 \end{array}\right].
 \]</span> Use R to answer the following questions. 1. Create the vector of portfolio weights. 2. Compute the expected return on the portfolio. 3. Compute the variance and standard deviation of the portfolio.</p>
 </div>
@@ -2083,7 +2083,7 @@ Strang, G. 1980. <em>Linear Algebra and Its Applications</em>. Academic Press.
 <hr>
 <ol>
 <li id="fn1"><p>When specifying logical variables in R always spell out <code>TRUE</code> and <code>FALSE</code> instead of using <code>T</code> and <code>F</code>. Upon startup R defines the variables <code>T=TRUE</code> and <code>F=FALSE</code> so that <code>T</code> and <code>F</code> can be used as substitutes for <code>TRUE</code> and <code>FALSE</code>, respectively. However, this shortcut is not recommended because the variables <code>T</code> and <code>F</code> could be reassigned during subsequent programming.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Soving for <span class="math inline">\(x\)</span> gives <span class="math inline">\(x=2y\)</span>. Substituting this value into the equation <span class="math inline">\(x+y=1\)</span> gives <span class="math inline">\(2y+y=1\)</span> and solving for <span class="math inline">\(y\)</span> gives <span class="math inline">\(y=1/3\)</span>. Solving for <span class="math inline">\(x\)</span> then gives <span class="math inline">\(x=2/3\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Solving for <span class="math inline">\(x\)</span> gives <span class="math inline">\(x=2y\)</span>. Substituting this value into the equation <span class="math inline">\(x+y=1\)</span> gives <span class="math inline">\(2y+y=1\)</span> and solving for <span class="math inline">\(y\)</span> gives <span class="math inline">\(y=1/3\)</span>. Solving for <span class="math inline">\(x\)</span> then gives <span class="math inline">\(x=2/3\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Notice that the calculations in R do not show <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}\)</span> exactly. The (1,2) element of <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A}\)</span> is -5.552e-17, which for all practical purposes is zero. However, due to the limitations of machine calculations the result is not exactly zero.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>The Cholesky factorization is one way of defining the matrix square root, where the square root matrix is upper triangular. Other matrix square factorizations exist where the square root matrix is not necessarily upper triangular.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>

@@ -325,10 +325,10 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: October 27, 2026</p>
+<p>Updated: December 14, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
 <p>In the previous chapter, I considered estimation of the parameters of the GWN model for asset returns and the construction of estimated standard errors and confidence intervals for the estimated parameters. In this chapter, I consider estimation of functions of the parameters of the GWN model, and the construction of estimated standard errors and confidence intervals for these estimates. This is an important topic as you are often more interested in a function of the GWN model parameters (e.g., <span class="math inline">\(\mathrm{VaR}_{\alpha}\)</span>) than the GWN model parameters themselves. In order to do this, I introduce some new statistical tools including the analytic delta method based on asymptotic distribution theory, and two computer intensive resampling methods called the jackknife and the bootstrap.</p>
-<p>The R packages I use in this chapter are <strong>boot</strong>, <strong>bootstrap</strong>, <strong>car</strong>, <strong>introcompfinr</strong>, and <strong>PerformanceAnalytics</strong>. Have these packages installed and loaded in R before replicating the chapter examples.</p>
+<p>The R packages I use in this chapter are <strong>boot</strong>, <strong>bootstrap</strong>, <strong>car</strong>, <strong>introcompfinr</strong>, and <strong>PerformanceAnalytics</strong>. Make sure these packages are installed and loaded in R before replicating the chapter examples.</p>
 <section id="sec-Functions-of-GWN-Model-Parameters" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="sec-Functions-of-GWN-Model-Parameters"><span class="header-section-number">8.1</span> Functions of GWN Model Parameters</h2>
 <p>Consider the GWN model for returns (simple or continuously compounded):</p>
@@ -365,7 +365,7 @@ f_{3}(\boldsymbol{\theta}) = -W_{0}\times \left( \exp \left( \mu + \sigma \times
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>msftRetC <span class="ot">=</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> msftRetS)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>The GWN model estimates for <span class="math inline">\(\mu_{msft}\)</span> and <span class="math inline">\(\sigma_{msft}\)</span> for both the continuously compounded returns and the simple returns are computed using the <strong>introcompfinr</strong> function `estimate_gwn_model():</p>
+<p>The GWN model estimates for <span class="math inline">\(\mu_{msft}\)</span> and <span class="math inline">\(\sigma_{msft}\)</span> for both the continuously compounded returns and the simple returns are computed using the <strong>introcompfinr</strong> function <code>estimate_gwn_model()</code>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -454,22 +454,22 @@ f(\alpha \theta_1 + (1-\alpha) \theta_2) \le \alpha f(\theta_1) + (1 - \alpha)f(
 <p>For example, the function <span class="math inline">\(f(\theta) = - \theta^2\)</span> is concave. Other common concave functions are <span class="math inline">\(log(\theta)\)</span> and <span class="math inline">\(\sqrt{\theta}\)</span>.</p>
 <div id="prp-jensen-s-inequality" class="proposition theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 8.1 (Jensen’s inequality) </strong></span>Let <span class="math inline">\(\theta\)</span> be a scalar parameter and let <span class="math inline">\(\hat{\theta}\)</span> be an unbiased estimate of <span class="math inline">\(\theta\)</span> so that <span class="math inline">\(E[\hat{\theta}]=\theta\)</span>. Let <span class="math inline">\(f(\theta)\)</span> be a convex function of <span class="math inline">\(\theta\)</span>. Then <span class="math display">\[
-E[f(\hat{\theta)}] \ge f(E[\hat{\theta}]) = f(\theta).
+E[f(\hat{\theta})] \ge f(E[\hat{\theta}]) = f(\theta).
 \]</span></p>
 </div>
-<p>Jensen’s inequality tells you that if <span class="math inline">\(f\)</span> is convex (concave) and <span class="math inline">\(\hat{\theta}\)</span> is unbiased then <span class="math inline">\(f(\hat{\theta})\)</span> is positively (negatively) biased. For example, you know from <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a> that <span class="math inline">\(\hat{\sigma}^2\)</span> is unbiased for <span class="math inline">\(\sigma^2\)</span>. Now, <span class="math inline">\(\hat{\sigma} = f(\hat{\sigma}^2) = \sqrt{\hat{\sigma}^2}\)</span> is a concave function of <span class="math inline">\(\hat{\sigma}\)</span>. From Jensen’s inequality, you know that <span class="math inline">\(\hat{\sigma}\)</span> is negatively biased (i.e., too small).</p>
+<p>Jensen’s inequality tells you that if <span class="math inline">\(f\)</span> is convex (concave) and <span class="math inline">\(\hat{\theta}\)</span> is unbiased then <span class="math inline">\(f(\hat{\theta})\)</span> is positively (negatively) biased. For example, you know from <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a> that <span class="math inline">\(\hat{\sigma}^2\)</span> is unbiased for <span class="math inline">\(\sigma^2\)</span>. Now, <span class="math inline">\(\hat{\sigma} = f(\hat{\sigma}^2) = \sqrt{\hat{\sigma}^2}\)</span> is a concave function of <span class="math inline">\(\hat{\sigma}^2\)</span>. From Jensen’s inequality, you know that <span class="math inline">\(\hat{\sigma}\)</span> is negatively biased (i.e., too small).</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </section>
 <section id="consistency" class="level3" data-number="8.2.2">
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="consistency"><span class="header-section-number">8.2.2</span> Consistency</h3>
 <p>An important property of the plug-in estimators of the GWN model parameters is that they are <em>consistent</em>: as the sample size gets larger and larger the estimators get closer and closer to their true values and eventually equal their true values for an infinitely large sample.</p>
-<p>Consistency also holds for plug-in estimators of functions of GWN model parameters. The justification comes from <em>Slutsky’s Theorem</em>.</p>
-<div id="prp-slutsky-s-theorem" class="proposition theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 8.2 (Slutsky’s Theorem) </strong></span>Let <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> be consistent for <span class="math inline">\(\boldsymbol{\theta}\)</span>, and let <span class="math inline">\(f:\mathbb{R}^k \rightarrow \mathbb{R}\)</span> be continuous at <span class="math inline">\(\boldsymbol{\theta}\)</span>. Then <span class="math inline">\(f(\hat{\boldsymbol{\theta}})\)</span> is consistent for <span class="math inline">\(f(\boldsymbol{\theta})\)</span>.</p>
+<p>Consistency also holds for plug-in estimators of functions of GWN model parameters. The justification comes from <em>The Continuous Mapping Theorem</em> (CMT).</p>
+<div id="prp-continuous-mapping-theorem" class="proposition theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.2 (Continuous Mapping Theorem) </strong></span>Let <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> be consistent for <span class="math inline">\(\boldsymbol{\theta}\)</span>, and let <span class="math inline">\(f:\mathbb{R}^k \rightarrow \mathbb{R}\)</span> be continuous at <span class="math inline">\(\boldsymbol{\theta}\)</span>. Then <span class="math inline">\(f(\hat{\boldsymbol{\theta}})\)</span> is consistent for <span class="math inline">\(f(\boldsymbol{\theta})\)</span>.</p>
 </div>
 <p>The key condition on <span class="math inline">\(f(\boldsymbol{\theta})\)</span> is continuity at <span class="math inline">\(\boldsymbol{\theta}\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div id="exm-consistency-of-functions-of-gwn-model-parameters" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 8.3 (Consistency of functions of GWN model parameters) </strong></span>All of the functions <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a> are continuous at <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma)'\)</span>. By Slutsky’s Theorem, all of the plug-in estimators of the functions are also consistent.</p>
+<p><span class="theorem-title"><strong>Example 8.3 (Consistency of functions of GWN model parameters) </strong></span>All of the functions <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a> are continuous at <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma)'\)</span>. By the CMT, all of the plug-in estimators of the functions are also consistent.</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </section>
@@ -505,14 +505,14 @@ f(\hat{\theta}) \sim N(f(\theta),\widehat{\mathrm{se}}(f(\hat{\theta}))^{2}),
 <p><span class="math display">\[
 f'(\sigma^2) = \frac{1}{2} (\sigma^2)^{-1/2},
 \]</span></p>
-<p>so that <span class="math inline">\(f'(\sigma^2)^2 = \frac{1}{4}(\sigma^2)^{-1}\)</span>. Then,</p>
-<p><span class="math display">\[\begin{align*}
-\mathrm{se}(f(\hat{\theta}))^{2} = f'(\sigma^2)^2 \times \mathrm{se}(\hat{\sigma}^2)^2 &amp; = \frac{1}{4}(\sigma^2)^{-1} \times 2\sigma^4/T \\
+<p>so that <span class="math inline">\(f'(\sigma^2)^2 = \frac{1}{4}(\sigma^2)^{-1}\)</span>. Then, <span class="math display">\[
+\begin{aligned}
+\mathrm{se}(f(\hat{\sigma}^2))^{2} = f'(\sigma^2)^2 \times \mathrm{se}(\hat{\sigma}^2)^2 &amp; = \frac{1}{4}(\sigma^2)^{-1} \times 2\sigma^4/T \\
 &amp; = \frac{1}{2}\sigma^2/T = \sigma^2/2T \\
 &amp; = \mathrm{se}(\hat{\sigma})^2.
-\end{align*}\]</span></p>
-<p>The estimated squared standard error replaces <span class="math inline">\(\sigma^2\)</span> with its estimate <span class="math inline">\(\hat{\sigma}^2\)</span> and is given by <span class="math display">\[
-\widehat{\mathrm{se}}(\hat{\sigma}^2)^2 =  \hat{\sigma}^2/2T.
+\end{aligned}
+\]</span> The estimated squared standard error replaces <span class="math inline">\(\sigma^2\)</span> with its estimate <span class="math inline">\(\hat{\sigma}^2\)</span> and is given by <span class="math display">\[
+\widehat{\mathrm{se}}(\hat{\sigma})^2 =  \hat{\sigma}^2/2T.
 \]</span></p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
@@ -536,7 +536,7 @@ f(\hat{\boldsymbol{\theta}}) \sim N(f(\boldsymbol{\theta}), \widehat{\mathrm{se}
 <p><span class="math display">\[
 \widehat{\mathrm{se}}(f(\hat{\boldsymbol{\theta}}))^{2} = \mathbf{g}(\hat{\boldsymbol{\theta}})'\widehat{\mathrm{var}}(\hat{\boldsymbol{\theta}})\mathbf{g}(\hat{\boldsymbol{\theta}}).
 \]</span></p>
-<div id="exm-delta-method-standard-error-for-hat-q-alpha-z" class="example theorem example">
+<div id="exm-delta-method-standard-error-for-hat-q-alpha-R" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 8.5 (Delta method standard error for <span class="math inline">\(\hat{q}_{\alpha}^Z\)</span>) </strong></span>Let <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma)'\)</span> and consider <span class="math inline">\(f_1(\boldsymbol{\theta}) = q_{\alpha}^R = \mu + \sigma q_{\alpha}^Z\)</span> (normal simple return quantile). The gradient function <span class="math inline">\(\mathbf{g}_1(\boldsymbol{\theta})\)</span> for <span class="math inline">\(f_1(\boldsymbol{\theta})\)</span> is:</p>
 <p><span class="math display">\[\begin{align*}
 \mathbf{g}_1(\boldsymbol{\theta}) = \frac{\partial f_1(\boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \left( \begin{array}{c}
@@ -582,8 +582,8 @@ q_{\alpha}^Z
 0 &amp; \frac{\sigma^2}{2T}
 \end{array}\right)
 \]</span></p>
-<p>Then,</p>
-<p><span class="math display">\[\begin{align*}
+<p>Then, <span class="math display">\[
+\begin{aligned}
 \mathbf{g}_1(\boldsymbol{\theta})'\mathrm{var}(\hat{\boldsymbol{\theta}})\mathbf{g}_1(\boldsymbol{\theta}) &amp;= \left( \begin{array}{cc}
 1 &amp; q_{\alpha}^Z \end{array} \right) \left(\begin{array}{cc}
 \mathrm{se}(\hat{\mu})^{2} &amp; 0\\
@@ -592,14 +592,14 @@ q_{\alpha}^Z
 &amp;= \mathrm{se}(\hat{\mu})^{2} + (q_{\alpha}^Z)^2 \mathrm{se}(\hat{\sigma})^{2} \\
 &amp; =\frac{\sigma^{2}}{T}+\frac{\left(q_{\alpha}^{Z}\right)^{2}\sigma^{2}}{2T}\\
 &amp; =\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right] \\
-&amp;= \mathrm{se}(\hat{q}_{\alpha}^Z)^2.
-\end{align*}\]</span></p>
-<p>The standard error for <span class="math inline">\(\hat{q}_{\alpha}^Z\)</span> is: <span id="eq-se-qhat"><span class="math display">\[
+&amp;= \mathrm{se}(\hat{q}_{\alpha}^R)^2.
+\end{aligned}
+\]</span> The standard error for <span class="math inline">\(\hat{q}_{\alpha}^R\)</span> is: <span id="eq-se-qhat"><span class="math display">\[
 \mathrm{se}(\hat{q}_{\alpha}^{R})=\sqrt{\mathrm{var}(\hat{q}_{\alpha}^{R})}=\frac{\sigma}{\sqrt{T}}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]^{1/2}.
 \tag{8.5}\]</span></span></p>
-<p>The formula <a href="#eq-se-qhat">Equation&nbsp;<span>8.6</span></a> shows that <span class="math inline">\(\mathrm{se}(\hat{q}_{\alpha}^{R})\)</span> increases with <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(q_{\alpha}^{Z}\)</span>, and decreases with <span class="math inline">\(T\)</span>. In addition, for fixed <span class="math inline">\(T\)</span>, <span class="math inline">\(\mathrm{se}(\hat{q}_{\alpha}^{R})\rightarrow\infty\)</span> as <span class="math inline">\(\alpha\rightarrow0\)</span> or as <span class="math inline">\(\alpha\rightarrow1\)</span> because <span class="math inline">\(q_{\alpha}^{Z}\rightarrow-\infty\)</span> as <span class="math inline">\(\alpha\rightarrow0\)</span> and <span class="math inline">\(q_{\alpha}^{Z}\rightarrow\infty\)</span> as <span class="math inline">\(\alpha\rightarrow1\)</span>. Hence, there is very large estimation error in <span class="math inline">\(\hat{q}_{\alpha}^{R}\)</span> when <span class="math inline">\(\alpha\)</span> is very close to zero or one (for fixed values of <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(T\)</span>). This makes intuitive sense as you have very few observations in the extreme tails of the empirical distribution of the data for a fixed sample size and so you expect a larger estimation error.</p>
+<p>The formula <a href="#eq-se-qhat">Equation&nbsp;<span>8.5</span></a> shows that <span class="math inline">\(\mathrm{se}(\hat{q}_{\alpha}^{R})\)</span> increases with <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(| q_{\alpha}^{Z}|\)</span>, and decreases with <span class="math inline">\(T\)</span>. In addition, for fixed <span class="math inline">\(T\)</span>, <span class="math inline">\(\mathrm{se}(\hat{q}_{\alpha}^{R})\rightarrow\infty\)</span> as <span class="math inline">\(\alpha\rightarrow0\)</span> or as <span class="math inline">\(\alpha\rightarrow1\)</span> because <span class="math inline">\(q_{\alpha}^{Z}\rightarrow-\infty\)</span> as <span class="math inline">\(\alpha\rightarrow0\)</span> and <span class="math inline">\(q_{\alpha}^{Z}\rightarrow\infty\)</span> as <span class="math inline">\(\alpha\rightarrow1\)</span>. Hence, there is very large estimation error in <span class="math inline">\(\hat{q}_{\alpha}^{R}\)</span> when <span class="math inline">\(\alpha\)</span> is very close to zero or one (for fixed values of <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(T\)</span>). This makes intuitive sense as you have very few observations in the extreme tails of the empirical distribution of the data for a fixed sample size and so you expect a larger estimation error.</p>
 <p>Replacing <span class="math inline">\(\sigma\)</span> with its estimate <span class="math inline">\(\hat{\sigma}\)</span> gives the <em>practically useful</em> estimated standard error for <span class="math inline">\(\hat{q}_{\alpha}^{R}\)</span>:</p>
-<p><span id="eq-se-qhat"><span class="math display">\[
+<p><span id="eq-sehat-qhat"><span class="math display">\[
 \widehat{\mathrm{se}}(\hat{q}_{\alpha}^{R})=\frac{\hat{\sigma}}{\sqrt{T}}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]^{1/2}.
 \tag{8.6}\]</span></span></p>
 <p>Using the above results, the sampling distribution of <span class="math inline">\(\hat{q}_{\alpha}^{R}\)</span> can be approximated by the normal distribution: <span id="eq-qhat-distn-simple"><span class="math display">\[
@@ -654,12 +654,12 @@ q_{\alpha}^Z
 \end{align*}\]</span></p>
 <p>where</p>
 <p><span class="math display">\[
-\mathrm{se}(\hat{q}_{\alpha}^Z) = \sqrt{\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]}.
+\mathrm{se}(\hat{q}_{\alpha}^R) = \sqrt{\frac{\sigma^{2}}{T}\left[1+\frac{1}{2}\left(q_{\alpha}^{Z}\right)^{2}\right]}.
 \]</span></p>
 <p><strong>Remarks</strong>:</p>
 <ol type="1">
 <li><p><span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{N})\)</span> and <span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})\)</span> increase with <span class="math inline">\(W_{0}\)</span>, <span class="math inline">\(\sigma\)</span>, and <span class="math inline">\(q_{\alpha}^{Z}\)</span>, and decrease with <span class="math inline">\(T\)</span>.</p></li>
-<li><p>For fixed values of <span class="math inline">\(W_{0}\)</span>, <span class="math inline">\(\sigma\)</span>, and <span class="math inline">\(T\)</span>, <span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^N)\)</span> and <span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})\)</span> become very large as <span class="math inline">\(\alpha\)</span> approaches zero. That is, for very small loss probabilities you will have very imprecise estimates of <span class="math inline">\(\mathrm{VaR}_{\alpha}^N\)</span> and <span class="math inline">\(\mathrm{VaR}_{\alpha}^{LN}\)</span>.</p></li>
+<li><p>For fixed values of <span class="math inline">\(W_{0}\)</span>, <span class="math inline">\(\sigma\)</span>, and <span class="math inline">\(T\)</span>, <span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^N)\)</span> and <span class="math inline">\(\mathrm{se}(\widehat{\mathrm{VaR}}_{\alpha}^{LN})\)</span> become very large as <span class="math inline">\(\alpha\)</span> approaches zero. That is, for moderately small <span class="math inline">\(\alpha\)</span> you will have very imprecise estimates of <span class="math inline">\(\mathrm{VaR}_{\alpha}^N\)</span> and <span class="math inline">\(\mathrm{VaR}_{\alpha}^{LN}\)</span>.</p></li>
 <li><p>The practically useful estimated standard errors replace the unknown value of <span class="math inline">\(q_{\alpha}^R\)</span> with its estimated value <span class="math inline">\(\hat{q}_{\alpha}^R\)</span> and are given by:</p></li>
 </ol>
 <p><span id="eq-se-VaR-normal"><span class="math display">\[
@@ -725,7 +725,7 @@ q_{\alpha}^Z
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NULL</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>where <code>x</code> is an <code>xts</code> object of returns, <code>alpha</code> is the loss probability, and <code>w</code> is the initial investment. The argument <code>var_mathod</code> is the method used to calculate the VaR, either “normal” or “empirical”. If the argument <code>return_type="simple</code> and <code>var_method="normal"</code> then normal VaR is computed. If <code>return_type="cc"</code> and <code>var_method="normal"</code> then log-normal VaR is computed. If <code>var_type="return"</code> then the VaR is computed as <span class="math inline">\(-\hat{q}_{\alpha}\)</span>, and if <code>var_type="dollar"</code> then the VaR is computed as <span class="math inline">\(-\hat{q}_{\alpha}\times w\)</span>.</p>
+<p>where <code>x</code> is an <code>xts</code> object of returns, <code>alpha</code> is the loss probability, and <code>w</code> is the initial investment. The argument <code>var_mathod</code> is the method used to calculate the VaR, either “normal” or “empirical”. If the argument <code>return_type="simple"</code> and <code>var_method="normal"</code> then normal VaR is computed. If <code>return_type="cc"</code> and <code>var_method="normal"</code> then log-normal VaR is computed. If <code>var_type="return"</code> then the VaR is computed as <span class="math inline">\(-\hat{q}_{\alpha}\)</span>, and if <code>var_type="dollar"</code> then the VaR is computed as <span class="math inline">\(-\hat{q}_{\alpha}\times w\)</span>.</p>
 <p>To estimate <span class="math inline">\(5\%\)</span> normal VaR for Microsoft based on an initial investment of <span class="math inline">\(\$100,000\)</span> use:</p>
 <div class="cell">
 <details open="">
@@ -864,7 +864,7 @@ q_{\alpha}^Z
 = \begin{pmatrix} f_1(\boldsymbol{\theta}) \\ f_2(\boldsymbol{\theta}) \\ \vdots \\ f_j(\boldsymbol{\theta}) \end{pmatrix}.
 \]</span></p>
 <div id="exm-example-vector-functions-of-gwn-model-parameters" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 8.11 (Example vector functions of GWN model parameters) </strong></span>Let <span class="math inline">\(\boldsymbol{\theta}=(\sigma_1^2, \sigma_2^2)'\)</span>, and define the <span class="math inline">\(2 \times 1\)</span> vector of volatilities: <span class="math inline">\(\boldsymbol{\eta} = \mathbf{f}(\boldsymbol{\theta})=(\sigma_1, \sigma_2)'\)</span>. Then, <span class="math inline">\(\eta_1 = f_1(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}\)</span> and <span class="math inline">\(\eta_2 = f_2(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8.11 (Example vector functions of GWN model parameters) </strong></span>Let <span class="math inline">\(\boldsymbol{\theta}=(\sigma_1^2, \sigma_2^2)'\)</span>, and define the <span class="math inline">\(2 \times 1\)</span> vector of volatilities: <span class="math inline">\(\boldsymbol{\eta} = \mathbf{f}(\boldsymbol{\theta})=(\sigma_1, \sigma_2)'\)</span>. Then, <span class="math inline">\(\eta_1 = f_1(\boldsymbol{\theta}) = \sqrt{\sigma_1^2}\)</span> and <span class="math inline">\(\eta_2 = f_2(\boldsymbol{\theta}) = \sqrt{\sigma_2^2}\)</span>.</p>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>Define the <span class="math inline">\(j \times k\)</span> Jacobian matrix: <span id="eq-jacob"><span class="math display">\[
@@ -884,7 +884,7 @@ q_{\alpha}^Z
 <p><span class="theorem-title"><strong>Example 8.12 (Asymptotic distributions of example functions) </strong></span>Consider the first example function where <span class="math inline">\(\boldsymbol{\theta} = (\sigma_1^2,\sigma_2^2)'\)</span> and <span class="math inline">\(\boldsymbol{\eta} = \mathbf{f}(\boldsymbol{\theta})=(\sigma_1, \sigma_2)'\)</span>. Now, using the chain-rule:</p>
 <p><span class="math display">\[\begin{align*}
 \frac{\partial f_1(\boldsymbol{\theta})}{\partial \sigma_1^2} &amp; = \frac{1}{2}\sigma_1^{-1}, ~ \frac{\partial f_1(\boldsymbol{\theta})}{\partial \sigma_2^2} = 0, \\
-\frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_1^2} &amp; = 0, ~ \frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_2^2} = \frac{1}{2}\sigma_1^{-1}.
+\frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_1^2} &amp; = 0, ~ \frac{\partial f_2(\boldsymbol{\theta})}{\partial \sigma_2^2} = \frac{1}{2}\sigma_2^{-1}.
 \end{align*}\]</span></p>
 <p>The Jacobian matrix is</p>
 <p><span class="math display">\[
@@ -931,7 +931,7 @@ f(\hat{\theta}) &amp; = f(\theta) + f'(\theta)(\hat{\theta} - \theta) + \text{re
 Z = f'(\theta)(\hat{\theta} - \theta) \sim N(0, f'(\theta)^2 \times \widehat{\mathrm{se}}(\hat{\theta})^{2}).
 \]</span></p>
 <p>Hence, for large enough <span class="math inline">\(T\)</span>, <span class="math inline">\(f(\hat{\theta})\)</span> is a linear function of the normally distributed random variable <span class="math inline">\(Z\)</span> and so is also normally distributed: <span class="math display">\[
-f(\hat{\theta}) \sim N(f(\theta), f'(\theta)^2 \widehat{\mathrm{se}}(\hat{\theta})^{2}).)
+f(\hat{\theta}) \sim N(f(\theta), f'(\theta)^2 \widehat{\mathrm{se}}(\hat{\theta})^{2})
 \]</span></p>
 <p>Since <span class="math inline">\(\hat{\theta}\)</span> is consistent for <span class="math inline">\(\theta\)</span> you can replace <span class="math inline">\(f'(\theta)^2\)</span> with <span class="math inline">\(f'(\hat{\theta})^2\)</span> giving the practically useful result</p>
 <p><span class="math display">\[
@@ -977,16 +977,16 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 &amp;= \frac{1}{T-1} \left( T \hat{\mu} - R_t \right) \\
 &amp;= \frac{T}{T-1}\hat{\mu} - \frac{1}{T-1}R_t.
 \end{align*}\]</span></p>
-<p>Next, plugging in the above to the definition of <span class="math inline">\(\bar{\mu}\)</span> I get</p>
-<p><span class="math display">\[\begin{align*}
-\bar{\mu} &amp;= \frac{1}{T} \sum_{j=1}^T \hat{\mu}_{-t} = \frac{1}{T}\sum_{t=1}^T \left(
+<p>Next, plugging in the above to the definition of <span class="math inline">\(\bar{\mu}\)</span> I get <span class="math display">\[
+\begin{aligned}
+\bar{\mu} &amp;= \frac{1}{T} \sum_{t=1}^T \hat{\mu}_{-t} = \frac{1}{T}\sum_{t=1}^T \left(
 \frac{T}{T-1}\hat{\mu} - \frac{1}{T-1}R_t \right) \\
 &amp;= \frac{1}{T-1} \sum_{t=1}^T \hat{\mu} - \frac{1}{T}\frac{1}{T-1} \sum_{t=1}^T R_t \\
 &amp;= \frac{T}{T-1} \hat{\mu} - \frac{1}{T-1} \hat{\mu} \\
 &amp;= \hat{\mu} \left( \frac{T}{T-1} - \frac{1}{T-1} \right) \\
 &amp;= \hat{\mu}.
-\end{align*}\]</span></p>
-<p>Hence, the sample mean of <span class="math inline">\(\hat{\mu}_{-t}\)</span> is <span class="math inline">\(\hat{\mu}\)</span>. Then I can write</p>
+\end{aligned}
+\]</span> Hence, the sample mean of <span class="math inline">\(\hat{\mu}_{-t}\)</span> is <span class="math inline">\(\hat{\mu}\)</span>. Then I can write</p>
 <p><span class="math display">\[\begin{align*}
 \hat{\mu}_{-t} - \bar{\mu} &amp; = \hat{\mu}_{-t} - \hat{\mu} \\
 &amp; = \frac{T}{T-1}\hat{\mu} - \frac{1}{T-1}R_t - \hat{\mu} \\
@@ -1003,7 +1003,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 &amp;= \widehat{\mathrm{se}}(\hat{\mu})^2.
 \end{align*}\]</span></p>
 <div id="exm-jackknife-standard-error-for-hat-mu-for-microsoft" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 8.13 (Jackknife standard error for <span class="math inline">\(\hat{\mu}\)</span> for Microsoft) </strong></span>You can compute the leave-one-out estimates <span class="math inline">\(\{\hat{\mu}_{-t}\}_{t=1}^T\)</span> using a simple <code>for</code> loop as follows:</p>
+<p><span class="theorem-title"><strong>Example 8.13 (Jackknife standard error for <span class="math inline">\(\hat{\mu}\)</span> for Microsoft) </strong></span>I compute the leave-one-out estimates <span class="math inline">\(\{\hat{\mu}_{-t}\}_{t=1}^T\)</span> using a simple <code>for</code> loop as follows:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1050,7 +1050,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.00774</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>You can also compute jackknife estimated standard errors using the <strong>bootstrap</strong> function <code>jackknife</code>:</p>
+<p>I can also compute jackknife estimated standard errors using the <strong>bootstrap</strong> function <code>jackknife</code>:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1060,7 +1060,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "jack.se"     "jack.bias"   "jack.values" "call"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>By default, <code>jackknife()</code> takes as input a vector of data and the name of an R function and returns a list with components related to the jackknife procedure. The component <code>jack.values</code> contains the leave-one-out estimators, and the component <code>jack.se</code> gives you the jackknife estimated standard error:</p>
+<p>By default, <code>jackknife()</code> takes as input a vector of data and the name of an R function and returns a list with components related to the jackknife procedure. The component <code>jack.values</code> contains the leave-one-out estimators, and the component <code>jack.se</code> gives me the jackknife estimated standard error:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1070,7 +1070,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>The fact that the jackknife standard error estimate for <span class="math inline">\(\hat{\mu}\)</span> equals the analytic standard error is motivates using the jackknife to compute standard errors for general estimators. For estimated parameters other than <span class="math inline">\(\hat{\mu}\)</span>, and general estimated functions of GWN model parameters, the jackknife standard errors are often numerically very close to the delta method standard errors. The following example illustrates this point for the example functions <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a>.</p>
+<p>The fact that the jackknife standard error estimate for <span class="math inline">\(\hat{\mu}\)</span> equals the analytic standard error motivates using the jackknife to compute standard errors for general estimators. For estimated parameters other than <span class="math inline">\(\hat{\mu}\)</span>, and general estimated functions of GWN model parameters, the jackknife standard errors are often numerically very close to the delta method standard errors. The following example illustrates this point for the example functions <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a>.</p>
 <div id="exm-jackknife-standard-errors-for-plug-in-estimators-of-example-functions" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 8.14 (Jackknife standard errors for plug-in estimators of example functions) </strong></span>Here, I use the <strong>bootstrap</strong> function <code>jackknife()</code> to compute jackknife estimated standard errors for the plug-in estimates of the example functions <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a> and I compare the jackknife standard errors with the delta method standard errors. To use <code>jackknife()</code> with user-defined functions involving multiple parameters you must create the function such that the first input is an integer vector of index observations and the second input is the data. For example, a function for computing <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> to be passed to <code>jackknife()</code> is:</p>
 <div class="cell">
@@ -1137,8 +1137,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; f3      1315          998</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>For log-normal VaR, the jackknife standard error is a bit larger than the delta method standard error.</p>
-<p>Here, the jackknife and delta method standard errors are very close. <span class="math inline">\(\blacksquare\)</span></p>
+<p>For log-normal VaR, the jackknife standard error is a bit larger than the delta method standard error. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <section id="the-jackknife-for-vector-valued-estimates" class="level3" data-number="8.5.1">
 <h3 data-number="8.5.1" class="anchored" data-anchor-id="the-jackknife-for-vector-valued-estimates"><span class="header-section-number">8.5.1</span> The jackknife for vector-valued estimates</h3>
@@ -1219,7 +1218,7 @@ f(\hat{\theta}) \sim N(f(\theta), f'(\hat{\theta})^2 \widehat{\mathrm{se}}(\hat{
 </section>
 <section id="sec-The-Nonparametric-Bootstrap" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="sec-The-Nonparametric-Bootstrap"><span class="header-section-number">8.6</span> The Nonparametric Bootstrap</h2>
-<p> In this section, I describe the easiest and most common form of the bootstrap: the <em>nonparametric bootstrap</em>. As you shall see, the nonparametric bootstrap procedure is very similar to a Monte Carlo simulation experiment. The main difference is how the random data is generated. In a Monte Carlo experiment, the random data are computer simulated observations from an assumed model (e.g., the GWN model). In the nonparametric bootstrap, the random data is created by resampling with replacement from the original data.</p>
+<p> In this section, I describe the easiest and most common form of the bootstrap: the <em>nonparametric bootstrap</em>. As you will see, the nonparametric bootstrap procedure is very similar to a Monte Carlo simulation experiment. The main difference is how the random data is generated. In a Monte Carlo experiment, the random data are computer simulated observations from an assumed model (e.g., the GWN model). In the nonparametric bootstrap, the random data is created by resampling with replacement from the original data.</p>
 <p>The procedure for the nonparametric bootstrap of an estimate <span class="math inline">\(\hat{\theta}\)</span> of a scalar parameter <span class="math inline">\(\theta\)</span> is as follows:</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1254,7 +1253,7 @@ E[\hat{\theta}]-\theta.
 <p><span class="theorem-title"><strong>Definition 8.7 (Bootstrap estimate of bias) </strong></span>The bootstrap estimate of bias is given by</p>
 <p><span id="eq-BootBootstrapBias"><span class="math display">\[
 \begin{aligned}
-\widehat{\mathrm{bias}}_{boot}(\hat{\theta},\theta)= \bar{\theta}^{\ast} - \hat{\theta} = \frac{1}{B}\sum_{j=1}^{\ B}\hat{\theta}_{j}^{\ast}-\hat{\theta.}\\
+\widehat{\mathrm{bias}}_{boot}(\hat{\theta},\theta)= \bar{\theta}^{\ast} - \hat{\theta} = \frac{1}{B}\sum_{j=1}^{\ B}\hat{\theta}_{j}^{\ast}-\hat{\theta}.\\
 \text{(bootstrap mean - estimate)}
 \end{aligned}
 \tag{8.15}\]</span></span></p>
@@ -1302,7 +1301,7 @@ E[\hat{\theta}]-\theta.
 <p>The main advantage of <a href="#eq-BootPercentileBootCI">Equation&nbsp;<span>8.20</span></a> over <a href="#eq-BootNormalBootCI">Equation&nbsp;<span>8.19</span></a> is <em>transformation invariance</em>. This means that if <a href="#eq-BootPercentileBootCI">Equation&nbsp;<span>8.20</span></a> is a 95% confidence interval for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(f(\theta)\)</span> is a monotonic function of <span class="math inline">\(\theta\)</span> then <span class="math inline">\([f(\hat{q}_{.025}^{*}),\,f(\hat{q}_{.975}^{*})]\)</span> is a 95% confidence interval for <span class="math inline">\(f(\theta)\)</span>. The interval <a href="#eq-BootPercentileBootCI">Equation&nbsp;<span>8.20</span></a> can also be asymmetric whereas <a href="#eq-BootNormalBootCI">Equation&nbsp;<span>8.19</span></a> is symmetric.</p>
 <p>The bootstrap normal approximation and percentile 95% confidence intervals <a href="#eq-BootNormalBootCI">Equation&nbsp;<span>8.19</span></a> and <a href="#eq-BootPercentileBootCI">Equation&nbsp;<span>8.20</span></a> will perform well (i.e., will have approximately correct coverage probability) if the bootstrap distribution looks normally distributed. However, if the bootstrap distribution is asymmetric then these 95% confidence intervals may have coverage probability different from 95%, especially if the asymmetry is substantial<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>.</p>
 <p>The basic shape of the bootstrap distribution can be visualized by the histogram of {<span class="math inline">\(\hat{\theta}_{1}^{*},\ldots,\hat{\theta}_{B}^{*}\)</span>}, and the normality of the distribution can be visually evaluated using the normal QQ-plot of {<span class="math inline">\(\hat{\theta}_{1}^{*},\ldots,\hat{\theta}_{B}^{*}\)</span>}. If the histogram is asymmetric and/or not bell-shaped or if the normal QQ-plot is not linear then normality is suspect and the confidence intervals <a href="#eq-BootPercentileBootCI">Equation&nbsp;<span>8.20</span></a> and <a href="#eq-BootNormalBootCI">Equation&nbsp;<span>8.19</span></a> may be inaccurate.</p>
-<p>If the bootstrap distribution is asymmetric then it is recommended to use Efron’s <em>bias and skewness adjusted bootstrap percentile confidence</em> (BCA) interval. The details of how to compute the BCA interval are a bit complicated, and so are omitted, and the interested reader is referred to Chapter 10 of <span class="citation" data-cites="hansen-2022">Hansen (<a href="references.html#ref-hansen-2022" role="doc-biblioref">2022</a>)</span> for a good explanation. Suffice it to say that the 95% BCA method adjusts the 2.5% and 97.5% quantiles of the bootstrap distribution for bias and skewness. The BCA confidence interval can be computed using the <strong>boot</strong> function <code>boot.ci()</code> with optional argument <code>type="bca"</code>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>If the bootstrap distribution is asymmetric then I recommend using Efron’s <em>bias and skewness adjusted bootstrap percentile confidence</em> (BCA) interval. The details of how to compute the BCA interval are a bit complicated, and so are omitted, and the interested reader is referred to Chapter 10 of <span class="citation" data-cites="hansen-2022">Hansen (<a href="references.html#ref-hansen-2022" role="doc-biblioref">2022</a>)</span> for a good explanation. Suffice it to say that the 95% BCA method adjusts the 2.5% and 97.5% quantiles of the bootstrap distribution for bias and skewness. The BCA confidence interval can be computed using the <strong>boot</strong> function <code>boot.ci()</code> with optional argument <code>type="bca"</code>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
 </section>
 <section id="performing-the-nonparametric-bootstrap-in-r" class="level3" data-number="8.6.4">
 <h3 data-number="8.6.4" class="anchored" data-anchor-id="performing-the-nonparametric-bootstrap-in-r"><span class="header-section-number">8.6.4</span> Performing the nonparametric bootstrap in R</h3>
@@ -1624,7 +1623,7 @@ Brute force nonparametric bootstrap procedure
 <p>You see that all of these intervals are quite similar. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-nonparametric-bootstrap-for-example-functions" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 8.18 (Nonparametric bootstrap for example functions) </strong></span>The real power of the bootstrap procedure comes when you apply it to plug-in estimates of functions like <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a> for which there are no easy analytic formulas for estimating bias and standard errors. In this situation, the bootstrap procedure easily computes numerical estimates of the bias, standard error, and 95% confidence interval. All you need is an R function for computing the plug-in function estimate in a form suitable for <code>boot()</code>. My R functions for the theree example functions are:</p>
+<p><span class="theorem-title"><strong>Example 8.18 (Nonparametric bootstrap for example functions) </strong></span>The real power of the bootstrap procedure comes when you apply it to plug-in estimates of functions like <a href="#eq-f1">Equation&nbsp;<span>8.1</span></a> - <a href="#eq-f3">Equation&nbsp;<span>8.3</span></a> for which there are no easy analytic formulas for estimating bias and standard errors. In this situation, the bootstrap procedure easily computes numerical estimates of the bias, standard error, and 95% confidence interval. All you need is an R function for computing the plug-in function estimate in a form suitable for <code>boot()</code>. The R functions I use for the three example functions are:</p>
 <div class="cell">
 <details open="">
 <summary>Code</summary>
@@ -1811,18 +1810,18 @@ Brute force nonparametric bootstrap procedure
 <ol type="1">
 <li><p>It be computational intensive but this is really not much of an issue with today’s fast computers.</p></li>
 <li><p>With small <span class="math inline">\(B\)</span>, bootstrap results can vary substantially across simulations with different random number seeds.</p></li>
-<li><p>There are situations where the bootstrap does not work. A leading case is when the bootstrap is applied to a function that can be become unbounded (e.g.&nbsp;a ratio of means when the denominator mean is close to zero). In these cases, a trimmed version of the bootstrap is recommended. See <span class="citation" data-cites="Hansen-2011">(<a href="references.html#ref-Hansen-2011" role="doc-biblioref"><strong>Hansen-2011?</strong></a>)</span> for a discussion of this issue.</p></li>
+<li><p>There are situations where the bootstrap does not work. A leading case is when the bootstrap is applied to a function that can be become unbounded (e.g., a ratio of means when the denominator mean is close to zero). In these cases, I recommend using a trimmed version of the bootstrap. See <span class="citation" data-cites="Hansen-2011">(<a href="references.html#ref-Hansen-2011" role="doc-biblioref"><strong>Hansen-2011?</strong></a>)</span> for a discussion of this issue.</p></li>
 <li><p>You have to be careful applying the bootstrap to time series data. If there is serial correlation in the data then the nonparametric bootstrap may give poor results. There are versions of the bootstrap (e.g., the block bootstrap) that work with serially correlated data. For example, the <em>tseries</em> function <code>tsbootstrap()</code> is designed to to work with serially correlated time series data.</p></li>
 </ol>
 </section>
 </section>
 <section id="sec-Using-Monte-Carlo" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="sec-Using-Monte-Carlo"><span class="header-section-number">8.7</span> Using Monte Carlo Simulation to Evaluate Delta Method, Jackknife and Bootstrap Standard Errors</h2>
-<p>You have studied three ways of computing standard errors for functions of GWN model parameter: the delta method, the jackknife, and the bootstrap. All three ways give similar results for the example functions. In this section, I show how to use Monte Carlo simulation to evaluate the three methods when the GWN model is true. Because Monte Carlo simulation approximates the true finite sample distribution of any estimator, it can give the best numerical standard error with which you can compare to the delta method, jackknife and bootstrap standard errors.</p>
-<p>You can evaluate the statistical properties of <span class="math inline">\(f_j(\hat{\boldsymbol{\theta}})\)</span>, for <span class="math inline">\(j=1,\ldots,3\)</span>, by Monte Carlo simulation in the same way that you evaluated the statistical properties of <span class="math inline">\(\hat{\mu}\)</span> in <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a>. You use the simulation model <a href="07-GWNModelEstimation-new.html#eq-GWN-simulation-model">Equation&nbsp;<span>7.41</span></a> and <span class="math inline">\(N=1000\)</span> simulated samples of size <span class="math inline">\(T=100\)</span> to compute the estimates <span class="math inline">\(\{\left(f_{j}(\hat{\boldsymbol{\theta}})\right)^{1},\ldots,\left(f_j(\hat{\boldsymbol{\theta}})\right)^{1000}\}\)</span>. The true values for <span class="math inline">\(f_j(\boldsymbol{\theta})\)</span> are: <span class="math display">\[\begin{align*}
+<p>I have presented three ways of computing standard errors for functions of GWN model parameter: the delta method, the jackknife, and the bootstrap. All three ways give similar results for the example functions. In this section, I show how to use Monte Carlo simulation to evaluate the three methods when the GWN model is true. Because Monte Carlo simulation approximates the true finite sample distribution of any estimator, it can give the best numerical standard error with which you can compare to the delta method, jackknife and bootstrap standard errors.</p>
+<p>You can evaluate the statistical properties of <span class="math inline">\(f_j(\hat{\boldsymbol{\theta}})\)</span>, for <span class="math inline">\(j=1,\ldots,3\)</span>, by Monte Carlo simulation in the same way that you evaluated the statistical properties of <span class="math inline">\(\hat{\mu}\)</span> in <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a>. You use the simulation model <a href="07-GWNModelEstimation-new.html#eq-GWN-simulation-model">Equation&nbsp;<span>7.41</span></a> and <span class="math inline">\(N=1000\)</span> simulated samples of size <span class="math inline">\(T=172\)</span> to compute the estimates <span class="math inline">\(\{\left(f_{j}(\hat{\boldsymbol{\theta}})\right)^{1},\ldots,\left(f_j(\hat{\boldsymbol{\theta}})\right)^{1000}\}\)</span>. The true values for <span class="math inline">\(f_j(\boldsymbol{\theta})\)</span> are: <span class="math display">\[\begin{align*}
 f_1(\boldsymbol{\theta}) &amp; = 0.05+(0.10)\times(-1.645)=-0.114,\\
 f_2(\boldsymbol{\theta}) &amp; = - \$100,000 \times f_1(\boldsymbol{\theta}) = \$11,449, \\
-f_3(\boldsymbol{\theta}) &amp; = \$100,000 \times \left(\exp(f_1(\boldsymbol{\theta})) -1  \right) = \$10,818.
+f_3(\boldsymbol{\theta}) &amp; = -\$100,000 \times \left(\exp(f_1(\boldsymbol{\theta})) -1  \right) = \$10,818.
 \end{align*}\]</span></p>
 <p>The R code for the Monte Carlo simulation loop is:</p>
 <div class="cell">
@@ -1883,12 +1882,12 @@ f_3(\boldsymbol{\theta}) &amp; = \$100,000 \times \left(\exp(f_1(\boldsymbol{\th
 <div id="fig-CerModelEstimationMCVaR" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="08-bootstrap-new_files/figure-html/fig-CerModelEstimationMCVaR-1.png" class="img-fluid figure-img" style="width:80.0%"></p>
-<figcaption class="figure-caption">Figure&nbsp;8.8: Histograms of <span class="math inline">\(\hat{f}_{j}\)</span> (for <span class="math inline">\(j=1,\ldots, 4\)</span>) computed from <span class="math inline">\(N=1000\)</span> Monte Carlo samples from the GWN model.</figcaption>
+<figcaption class="figure-caption">Figure&nbsp;8.8: Histograms of <span class="math inline">\(\hat{f}_{j}\)</span> (for <span class="math inline">\(j=1,\ldots, 3\)</span>) computed from <span class="math inline">\(N=1000\)</span> Monte Carlo samples from the GWN model.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The histograms for the <span class="math inline">\(f_j(\hat{\boldsymbol{\theta}})\)</span> values are bell-shaped for <span class="math inline">\(j=1,2,3\)</span> and the histogram for <span class="math inline">\(j=4\)</span> is slightly right skewed. All of the histograms are centered very close to the respective true values. Recall, the standard deviation of the Monte Carlo estimates (spread of the histograms about true value) approximates the true standard error of the plug-in estimates.</p>
+<p>The histograms for the <span class="math inline">\(f_j(\hat{\boldsymbol{\theta}})\)</span> values are bell-shaped for <span class="math inline">\(j=1,2,3\)</span>. All of the histograms are centered very close to the respective true values. Recall, the standard deviation of the Monte Carlo estimates (spread of the histograms about true value) approximates the true standard error of the plug-in estimates.</p>
 <p>The Monte Carlo estimates of bias are:</p>
 <div class="cell">
 <details open="">
