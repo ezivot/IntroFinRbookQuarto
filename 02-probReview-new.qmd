@@ -1,6 +1,6 @@
 # Review of Random Variables {#sec-Review-of-Random-Variables}
 
-Updated: December 11, 2026
+Updated: December 15, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -2459,9 +2459,10 @@ $y$, respectively.
 The formula for the bivariate normal distribution @eq-bivariate-normal
 is a bit messy. You can greatly simplify the formula by using matrix
 algebra. Define the $2\times1$ vectors $\mathbf{x}=(x,y)^{\prime}$
-and $\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime},$ and the $2\times2$
+and $\boldsymbol{\mu}=(\mu_{X},\mu_{y})^{\prime}$, and the $2\times2$
 matrix: 
-$$$\boldsymbol{\mu}=(\mu_{X},\mu_{Y})^{\prime},$
+$$
+\boldsymbol{\mu}=(\mu_{X},\mu_{Y})^{\prime},~
 \boldsymbol{\Sigma}=\left(\begin{array}{cc}
 \sigma_{X}^{2} & \sigma_{XY}\\
 \sigma_{XY} & \sigma_{Y}^{2}

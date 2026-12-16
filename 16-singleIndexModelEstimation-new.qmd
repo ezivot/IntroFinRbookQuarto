@@ -1,6 +1,6 @@
 # Estimation of the Single Index Model {#sec-EstimationSingle-Index-Model}
 
-Updated: December 5, 2026
+Updated: December 15, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -290,8 +290,7 @@ $$
 $$
 which is equivalent to @eq-SI-pluginBeta. Hence, the least squares estimates of $\hat{\beta}_{i,0}$ and $\hat{\beta}_{i,M}$ are identical to the plug-in estimates.
 
-The solution for the least squares estimates in @eq-SI-ls-solution
-has an elegant representation using matrix algebra. To see this, define
+The solution for the least squares estimates in @eq-SI-normalEqn1 and @eq-SI-normalEqn2 has an elegant representation using matrix algebra. To see this, define
 the $T\times1$ vectors $\mathbf{r}_{i}=(r_{i1},\ldots,r_{iT})^{\prime}$,
 $\mathbf{r}_{M}=(r_{M1},\ldots,r_{MT})^{\prime}$ and $\mathbf{1}=(1,\ldots,1)^{\prime}$.
 Then we can write @eq-SI-normalEqn1 and @eq-SI-normalEqn2 in matrix form as
@@ -312,8 +311,7 @@ or
 $$
 \mathbf{X}^{\prime}\mathbf{X}\hat{\boldsymbol{\beta}}_{i}=\mathbf{X}^{\prime}\mathbf{r}_{i}
 $$ {#eq-SI-normalEquationsMatrix}
-where $\mathbf{X}=(\begin{array}{cc}
-\mathbf{1} & \mathbf{r}_{M})\end{array}$ is a $T\times2$ matrix and $\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}$ is a $2\times 1$ vector.
+where $\mathbf{X}=[\mathbf{1} ~:~  \mathbf{r}_{M}]$ is a $T\times2$ matrix and $\hat{\boldsymbol{\beta}}_{i}=(\hat{\beta}_{i,0},\hat{\beta}_{i,M})^{\prime}$ is a $2\times 1$ vector.
 Provided $\mathbf{X}^{\prime}\mathbf{X}$ is invertible, solving @eq-SI-normalEquationsMatrix
 for $\hat{\boldsymbol{\beta}}_{i}$ gives the least squares estimates
 in matrix form:
@@ -342,7 +340,7 @@ bhat_BA = solve(t(Xmat) %*% Xmat) %*% t(Xmat) %*% R_BA
 rownames(bhat_BA) = c("beta0", "betaM")
 bhat_BA
 ```
-You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define $ \mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]$ as the $T \times 4$ matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by:
+You can compute the least squares estimates for all four assets simultaneously using matrix algebra as follows. First, define $\mathbf{R} = [\mathbf{r}_{BA}, \mathbf{r}_{JWN}, \mathbf{r}_{MSFT}, \mathbf{r}_{SBUX}]$ as the $T \times 4$ matrix of asset returns for the four assets. Then the matrix of least squares estimates for all four assets is given by:
 $$
 \hat{\mathbf{B}} = (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}.
 $$
@@ -392,26 +390,29 @@ for $t=1,\ldots,T$:
 $$
 \mathbf{R}_{i}=\beta_{i,0}\mathbf{1}+\beta_{i,M}\mathbf{R}_{M}+\varepsilon_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i},
 $$
-where $\mathbf{R}_{i}=(R_{i1},\ldots,R_{iT})^{\prime},$ $\mathbf{R}_{M}=(R_{M1},\ldots,R_{MT})^{\prime}$,
+where $\mathbf{R}_{i}=(R_{i1},\ldots,R_{iT})^{\prime}$, $\mathbf{R}_{M}=(R_{M1},\ldots,R_{MT})^{\prime}$,
 $\varepsilon_{i}=(\varepsilon_{i1},\ldots,\varepsilon_{iT})^{\prime}$,
-$\mathbf{1}=(1,\ldots,1)^{\prime}$, $\mathbf{X}=(\begin{array}{cc}
-\mathbf{1} & \mathbf{R}_{M})\end{array},$ and $\boldsymbol{\beta}_{i}=(\beta_{i,0},\beta_{i,M})^{\prime}.$ The estimator
+$\mathbf{1}=(1,\ldots,1)^{\prime}$, $\mathbf{X}=[\mathbf{1} ~:~ \mathbf{R}_{M}]$, and $\boldsymbol{\beta}_{i}=(\beta_{i,0},\beta_{i,M})^{\prime}$. The estimator
 for $\boldsymbol{\beta}_{i}$ is
 \begin{eqnarray*}
 \hat{\boldsymbol{\beta}}_{i} & = & (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{R}_{i}.
 \end{eqnarray*}
 Pluging in $\mathbf{R}_{i}=\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}$
 gives 
+
 \begin{eqnarray*}
-\hat{\boldsymbol{\beta}}_{i} & = & (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\boldsymbol{\beta}}_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\boldsymbol{\beta}}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
+\hat{\boldsymbol{\beta}}_{i} & = & (\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\left(\mathbf{X}\boldsymbol{\beta}_{i}+\varepsilon_{i}\right)=(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\mathbf{X}\boldsymbol{\beta}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\\
  & = & \boldsymbol{\beta}_{i}+(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}.
 \end{eqnarray*}
+
 Then
+
 \begin{eqnarray*}
 E[\hat{\boldsymbol{\beta}}_{i}] & = & \boldsymbol{\beta}_{i}+E\left[(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\varepsilon_{i}\right]\\
  & = & \boldsymbol{\beta}_{i}+E\left[(\mathbf{X}^{\prime}\mathbf{X})^{-1}\mathbf{X}^{\prime}\right]E[\varepsilon_{i}]\,(\mathrm{because}\,\varepsilon_{it}\,\mathrm{is}\,\mathrm{independent}\,\mathrm{of}\,R_{Mt})\\
  & = & \boldsymbol{\beta}_{i}\,(\mathrm{because}\,E[\varepsilon_{i}]=\mathbf{0}).
 \end{eqnarray*}
+
 The derivation of $E[\hat{\sigma}_{\varepsilon,i}^{2}]=\sigma_{\varepsilon,i}^{2}$
 is beyond the scope of this book and can be found in graduate econometrics
 textbooks such as Hayashi (1980). 
