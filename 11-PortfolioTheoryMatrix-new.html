@@ -289,15 +289,15 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#algorithm-for-computing-efficient-frontier" id="toc-algorithm-for-computing-efficient-frontier" class="nav-link" data-scroll-target="#algorithm-for-computing-efficient-frontier"><span class="header-section-number">11.4.1</span> Algorithm for computing efficient frontier</a></li>
   </ul></li>
-  <li><a href="#sec-Efficient-portfolios-of" id="toc-sec-Efficient-portfolios-of" class="nav-link" data-scroll-target="#sec-Efficient-portfolios-of"><span class="header-section-number">11.5</span> Computing Efficient Portfolios of N risky Assets and a Risk-Free Asset Using Matrix Algebra</a>
+  <li><a href="#sec-Efficient-portfolios-of-risky-assets" id="toc-sec-Efficient-portfolios-of-risky-assets" class="nav-link" data-scroll-target="#sec-Efficient-portfolios-of-risky-assets"><span class="header-section-number">11.5</span> Computing Efficient Portfolios of N risky Assets and a Risk-Free Asset Using Matrix Algebra</a>
   <ul class="collapse">
   <li><a href="#computing-the-tangency-portfolio-using-matrix-algebra" id="toc-computing-the-tangency-portfolio-using-matrix-algebra" class="nav-link" data-scroll-target="#computing-the-tangency-portfolio-using-matrix-algebra"><span class="header-section-number">11.5.1</span> Computing the tangency portfolio using matrix algebra</a></li>
   <li><a href="#alternative-derivation-of-the-tangency-portfolio" id="toc-alternative-derivation-of-the-tangency-portfolio" class="nav-link" data-scroll-target="#alternative-derivation-of-the-tangency-portfolio"><span class="header-section-number">11.5.2</span> Alternative derivation of the tangency portfolio</a></li>
   <li><a href="#mutual-fund-separation-theorem-again" id="toc-mutual-fund-separation-theorem-again" class="nav-link" data-scroll-target="#mutual-fund-separation-theorem-again"><span class="header-section-number">11.5.3</span> Mutual fund separation theorem again</a></li>
   </ul></li>
-  <li><a href="#sec-Computational-Problems-with" id="toc-sec-Computational-Problems-with" class="nav-link" data-scroll-target="#sec-Computational-Problems-with"><span class="header-section-number">11.6</span> Computational Problems with Very Large Portfolios</a></li>
+  <li><a href="#sec-Computational-Problems-with-large-portfolios" id="toc-sec-Computational-Problems-with-large-portfolios" class="nav-link" data-scroll-target="#sec-Computational-Problems-with-large-portfolios"><span class="header-section-number">11.6</span> Computational Problems with Very Large Portfolios</a></li>
   <li><a href="#sec-Portfolio-Analysis-Functions" id="toc-sec-Portfolio-Analysis-Functions" class="nav-link" data-scroll-target="#sec-Portfolio-Analysis-Functions"><span class="header-section-number">11.7</span> Portfolio Analysis Functions in R</a></li>
-  <li><a href="#application-to-vanguard-mutual-fund" id="toc-application-to-vanguard-mutual-fund" class="nav-link" data-scroll-target="#application-to-vanguard-mutual-fund"><span class="header-section-number">11.8</span> Application to Vanguard Mutual Fund</a></li>
+  <li><a href="#sec-application-vanguard-funds" id="toc-sec-application-vanguard-funds" class="nav-link" data-scroll-target="#sec-application-vanguard-funds"><span class="header-section-number">11.8</span> Application to Vanguard Mutual Fund</a></li>
   <li><a href="#further-reading-portfolio-theory-with-matrix-algebra" id="toc-further-reading-portfolio-theory-with-matrix-algebra" class="nav-link" data-scroll-target="#further-reading-portfolio-theory-with-matrix-algebra"><span class="header-section-number">11.9</span> Further Reading: Portfolio Theory with Matrix Algebra</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.10</span> Exercises</a></li>
   </ul>
@@ -323,9 +323,10 @@ div.csl-indent {
 
 </header>
 
-<p>Updated: November 17, 2026 Copyright © Eric Zivot 2026</p>
-<p>In this chapter, I extend the mean-variance portfolio theory introduced in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> to handle more than two risky assets. This extension allows the theory to be applied to the analysis of real world portfolios that consist of many risky assets as well as a risk-free asset. When working with large portfolios, the algebra of representing portfolio expected returns and variances becomes extremely cumbersome. As shown in <a href="03-matrixReview-new.html"><span>Chapter&nbsp;3</span></a>, the use of matrix algebra can greatly simplify many of these computations. Matrix algebra formulations are also very useful when it comes to do actual computations on the computer. The matrix algebra formulas are easy to translate into matrix programming languages like R. Popular spreadsheet programs like Microsoft Excel, which are the workhorse programs of many financial houses, can also handle basic matrix calculations but with more limited functionality. All of this makes it worthwhile to become familiar with matrix techniques for portfolio calculations.</p>
-<p>This chapter is laid out as follows. In <a href="#sec-Portfolios-with-N-risky-assets"><span>Section&nbsp;11.1</span></a> I describe portfolios with <span class="math inline">\(N\)</span> risky assets using matrix algebra. I elaborate the concept of portfolio risk diversification using calculations for large portfolios. In <a href="#sec-Determining-the-Global-Minimum-Variance-Portfolio-Using-Matrix-Algebra"><span>Section&nbsp;11.2</span></a> through @ I cover the matrix algebra calculations required for determining mean-variance efficient portfolios. I give Explicit formulas for the global minimum variance portfolio, a minimum variance portfolio that achieves a specified target expected return, and the tangency portfolio. I also present a simple algorithm to easily trace out the risky asset only efficient frontier. In <span class="quarto-unresolved-ref">?sec-Practical-Considerations-for-Large-Portfolios</span> I discuss some practical problems associated with very large portfolios, and in <span class="quarto-unresolved-ref">?sec-Summary-of-IntroCompFinR-Functions</span> I summarize the <strong>introcompfinr</strong> functions for portfolio analysis. In <span class="quarto-unresolved-ref">?sec-Real-World-Application-to-Vanguard-Mutual-Funds</span> I give a real-world application of the theory to asset allocation among Vanguard mutual funds.</p>
+<p>Updated: December 19, 2026</p>
+<p>Copyright © Eric Zivot 2026</p>
+<p>In this chapter, I extend the mean-variance portfolio theory introduced in <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> to handle more than two risky assets. This extension allows the theory to be applied to the analysis of real world portfolios that consist of many risky assets as well as a risk-free asset. When working with large portfolios, the algebra of representing portfolio expected returns and variances becomes extremely cumbersome. As shown in <a href="03-matrixReview-new.html"><span>Chapter&nbsp;3</span></a>, the use of matrix algebra can greatly simplify many of these computations. Matrix algebra formulations are also very useful when it comes to doing actual computations on the computer. The matrix algebra formulas are easy to translate into matrix programming languages like R. Popular spreadsheet programs like Microsoft Excel, which are the workhorse programs of many financial houses, can also handle basic matrix calculations but with more limited functionality. All of this makes it worthwhile to become familiar with matrix techniques for portfolio calculations.</p>
+<p>This chapter is laid out as follows. In <a href="#sec-Portfolios-with-N-risky-assets"><span>Section&nbsp;11.1</span></a> I describe portfolios with <span class="math inline">\(N\)</span> risky assets using matrix algebra. I elaborate on the concept of portfolio risk diversification using calculations for large portfolios. In <a href="#sec-Determining-the-Global-Minimum-Variance-Portfolio-Using-Matrix-Algebra"><span>Section&nbsp;11.2</span></a> through <a href="#sec-Efficient-portfolios-of-risky-assets"><span>Section&nbsp;11.5</span></a> I cover the matrix algebra calculations required for determining mean-variance efficient portfolios. I give explicit formulas for the global minimum variance portfolio, a minimum variance portfolio that achieves a specified target expected return, and the tangency portfolio. I also present a simple algorithm to easily trace out the risky asset only efficient frontier. In <a href="#sec-Computational-Problems-with-large-portfolios"><span>Section&nbsp;11.6</span></a> I discuss some practical problems associated with very large portfolios, and in <a href="#sec-Portfolio-Analysis-Functions"><span>Section&nbsp;11.7</span></a> I summarize the <strong>introcompfinr</strong> functions for portfolio analysis. In <a href="#sec-application-vanguard-funds"><span>Section&nbsp;11.8</span></a> I give a real-world application of the theory to asset allocation among Vanguard mutual funds.</p>
 <p>The examples I show in this chapter use the <strong>corrplot</strong>, <strong>introcompfinr</strong> and <strong>PerformanceAnalytics</strong> packages. Make sure these packages are installed and loaded in R before replicating the chapter examples.</p>
 <section id="sec-Portfolios-with-N-risky-assets" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="sec-Portfolios-with-N-risky-assets"><span class="header-section-number">11.1</span> Portfolios with <span class="math inline">\(N\)</span> Risky Assets</h2>
@@ -387,13 +388,18 @@ R_{1}\\
 R_{N}
 \end{array}\right)=x_{1}R_{1}+\cdots+x_{N}R_{N}.
 \]</span> Similarly, the expected return on the portfolio is: <span class="math display">\[
-\mu_{p,x}=E[\mathbf{x}^{\prime}\mathbf{R]=x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\boldsymbol{\mu}=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{c}
+\begin{aligned}
+\mu_{p,x}&amp;=E[\mathbf{x}^{\prime}\mathbf{R}]=\mathbf{x}^{\prime}E[\mathbf{R}]=\mathbf{x}^{\prime}\boldsymbol{\mu} \\
+&amp;=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{c}
 \mu_{1}\\
 \vdots\\
 \mu_{N}
-\end{array}\right)=x_{1}\mu_{1}+\cdots+x_{N}\mu_{N}.
-\]</span> The variance of the portfolio is: <span class="math display">\[\begin{align*}
-\sigma_{p,x}^{2} &amp; =\mathrm{var}(\mathbf{x}^{\prime}\mathbf{R})=\mathbf{x}^{\prime}\boldsymbol{\Sigma}\mathbf{x}=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{ccc}
+\end{array}\right)
+=x_{1}\mu_{1}+\cdots+x_{N}\mu_{N}.
+\end{aligned}
+\]</span> The variance of the portfolio is: <span class="math display">\[
+\begin{aligned}
+\sigma_{p,x}^{2} &amp; =\mathrm{var}(\mathbf{x}^{\prime}\mathbf{R})=\mathbf{x}^{\prime}\boldsymbol{\Sigma}\mathbf{x} \\ &amp;=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{ccc}
 \sigma_{1}^{2} &amp; \cdots &amp; \sigma_{1N}\\
 \vdots &amp; \ddots &amp; \vdots\\
 \sigma_{1N} &amp; \cdots &amp; \sigma_{N}^{2}
@@ -403,7 +409,8 @@ x_{1}\\
 x_{N}
 \end{array}\right)\\
 &amp; =\sum_{i=1}^{N}x_{i}^{2}\sigma_{i}^{2}+2\sum_{i=1}^{N}\sum_{j\neq i}x_{i}x_{j}\sigma_{ij}.
-\end{align*}\]</span> The condition that the portfolio weights sum to one can be expressed as: <span class="math display">\[
+\end{aligned}
+\]</span> The condition that the portfolio weights sum to one can be expressed as: <span class="math display">\[
 \mathbf{x}^{\prime}\mathbf{1}=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{c}
 1\\
 \vdots\\
@@ -411,7 +418,9 @@ x_{N}
 \end{array}\right)=x_{1}+\cdots+x_{N}=1,
 \]</span> where <span class="math inline">\(\mathbf{1}\)</span> is a <span class="math inline">\(N\times1\)</span> vector with each element equal to 1.</p>
 <p>Consider another portfolio with weights <span class="math inline">\(\mathbf{y}=(y_{1},\ldots,y_{N})^{\prime}\neq\mathbf{x}\)</span>. The return on this portfolio is <span class="math inline">\(R_{p,y}=\mathbf{y}^{\prime}\mathbf{R}\)</span>. Later on you will need to compute the covariance between the return on portfolio <span class="math inline">\(\mathbf{x}\)</span> and the return on portfolio <span class="math inline">\(\mathbf{y}\)</span>, <span class="math inline">\(\mathrm{cov}(R_{p,x},R_{p,y})\)</span>. Using matrix algebra, this covariance can be computed as: <span class="math display">\[
-\sigma_{xy}=\mathrm{cov}(R_{p,x},R_{p,y})=\mathrm{cov}(\mathbf{x}^{\prime}\mathbf{R},\mathbf{y}^{\prime}\mathbf{R})=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{y}=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{ccc}
+\begin{aligned}
+\sigma_{xy}&amp;=\mathrm{cov}(R_{p,x},R_{p,y})=\mathrm{cov}(\mathbf{x}^{\prime}\mathbf{R},\mathbf{y}^{\prime}\mathbf{R})=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{y} \\
+&amp;=(x_{1},\ldots,x_{N})\cdot\left(\begin{array}{ccc}
 \sigma_{1}^{2} &amp; \cdots &amp; \sigma_{1N}\\
 \vdots &amp; \ddots &amp; \vdots\\
 \sigma_{1N} &amp; \cdots &amp; \sigma_{N}^{2}
@@ -420,6 +429,7 @@ y_{1}\\
 \vdots\\
 y_{N}
 \end{array}\right).
+\end{aligned}
 \]</span></p>
 <div id="exm-three-asset-example-data" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 11.1 (Three asset example data) </strong></span>To illustrate portfolio calculations in R, table <a href="#tbl-Table-ThreeAssetExample">Table&nbsp;<span>11.1</span></a> gives example values on monthly means, variances and covariances for the simple returns on Microsoft, Nordstrom and Starbucks stock based on sample statistics computed over the five-year period January, 1995 through January, 2000. The risk-free asset is the monthly T-Bill with rate <span class="math inline">\(r_{f}=0.005\)</span>.</p>
@@ -650,13 +660,16 @@ y_{N}
 \end{array}\right)\\
 &amp;=\text{ sum of all elements in } \boldsymbol{\Sigma}.
 \end{align*}\]</span> As a result, you can write: <span class="math display">\[
-\mathbf{1}^{\prime}\boldsymbol{\Sigma}\mathbf{1}=\sum_{i=1}^{N}\sigma_{i}^{2}+\sum_{j\neq i}\sigma_{ij},
+\mathbf{1}^{\prime}\boldsymbol{\Sigma}\mathbf{1}=\sum_{i=1}^{N}\sigma_{i}^{2}+\sum_{i=1}^{N}\sum_{j\neq i}\sigma_{ij},
 \]</span> which is the sum of the <span class="math inline">\(N\)</span> diagonal variance terms plus the <span class="math inline">\(N(N-1)\)</span> off-diagonal covariance terms. Define the average variance as the average of the diagonal terms of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>: <span class="math display">\[
 \overline{\mathrm{var}}=\frac{1}{N}\sum_{i=1}^{N}\sigma_{i}^{2},
 \]</span> and the average covariance as the average of the off-diagonal terms of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>: <span class="math display">\[
 \overline{\mathrm{cov}}=\frac{1}{N(N-1)}\sum_{j\neq i}\sigma_{ij}.
 \]</span> Then <span class="math inline">\(\mathbf{1}^{\prime}\boldsymbol{\Sigma}\mathbf{1}=N\overline{\mathrm{var}}+N(N-1)\overline{\mathrm{cov}}\)</span> and <span class="math inline">\(\mathrm{var}(R_{p,x})\)</span> reduces to: <span id="eq-portMatrixPortVariance"><span class="math display">\[
-\mathrm{var}(R_{p,x})  = \frac{1}{N^{2}}\mathbf{1}^{\prime}{\Sigma}\mathbf{1}=\frac{1}{N}\overline{\mathrm{var}}+\frac{N(N-1)}{N^{2}}\overline{\mathrm{cov}}  =  \frac{1}{N}\overline{\mathrm{var}}+\left(1-\frac{1}{N}\right)\overline{\mathrm{cov}}.
+\begin{aligned}
+\mathrm{var}(R_{p,x})  &amp;= \frac{1}{N^{2}}\mathbf{1}^{\prime}{\Sigma}\mathbf{1}=\frac{1}{N}\overline{\mathrm{var}}+\frac{N(N-1)}{N^{2}}\overline{\mathrm{cov}} \\
+&amp;=  \frac{1}{N}\overline{\mathrm{var}}+\left(1-\frac{1}{N}\right)\overline{\mathrm{cov}}.
+\end{aligned}
 \tag{11.1}\]</span></span> If <span class="math inline">\(N\)</span> is reasonably large (e.g.&nbsp;<span class="math inline">\(N&gt;100\)</span>) then <span class="math display">\[
 \frac{1}{N}\overline{\mathrm{var}}\approx0\,\mathrm{and}\,\frac{1}{N}\overline{\mathrm{cov}}\approx0,
 \]</span> so that <span class="math display">\[
@@ -847,7 +860,7 @@ L(\mathbf{m},\lambda) &amp; =\mathbf{m}^{\prime}\boldsymbol{\Sigma} \mathbf{m}+\
 \min_{\mathbf{x}}~\sigma_{p,x}^{2} &amp; =\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x} \\
 \textrm{ s.t.  } \mu_{p} &amp; =\mathbf{x}^{\prime}\boldsymbol{\mu}=\mu_{p,0}\mathbf{,}\textrm{ and }\mathbf{x}^{\prime}\mathbf{1}=1.
 \end{aligned}
-\tag{11.10}\]</span></span> To find efficient portfolios of risky assets in practice, the dual problem <a href="#eq-PortMatrixEfficientPortfolio2">Equation&nbsp;<span>11.10</span></a> is most often solved. This is partially due to computational conveniences and partly due to investors being more willing to specify target expected returns rather than target risk levels. The efficient portfolio frontier is a graph of <span class="math inline">\(\mu_{p}\)</span> versus <span class="math inline">\(\sigma_{p}\)</span> values for the set of efficient portfolios generated by solving <a href="#eq-PortMatrixEfficientPortfolio2">Equation&nbsp;<span>11.10</span></a> for all possible target expected return levels <span class="math inline">\(\mu_{p,0}\)</span> above the expected return on the global minimum variance portfolio. Just as in the two asset case, the resulting efficient frontier will resemble one side of an hyperbola and is often called the “Markowitz bullet”. This frontier is illustrated in <a href="#fig-PortMatrixRandomPortfolios">Figure&nbsp;<span>11.3</span></a> as the boundary of the set generated by random portfolios above the global minimum variance portfolio.</p>
+\tag{11.10}\]</span></span> To find efficient portfolios of risky assets in practice, the dual problem <a href="#eq-PortMatrixEfficientPortfolio2">Equation&nbsp;<span>11.10</span></a> is most often solved. This is partially due to computational conveniences and partly due to investors being more willing to specify target expected returns rather than target risk levels. The efficient portfolio frontier is a graph of <span class="math inline">\(\mu_{p}\)</span> versus <span class="math inline">\(\sigma_{p}\)</span> values for the set of efficient portfolios generated by solving <a href="#eq-PortMatrixEfficientPortfolio2">Equation&nbsp;<span>11.10</span></a> for all possible target expected return levels <span class="math inline">\(\mu_{p,0}\)</span> above the expected return on the global minimum variance portfolio. Just as in the two asset case, the resulting efficient frontier will resemble one side of a hyperbola and is often called the “Markowitz bullet”. This frontier is illustrated in <a href="#fig-PortMatrixRandomPortfolios">Figure&nbsp;<span>11.3</span></a> as the boundary of the set generated by random portfolios above the global minimum variance portfolio.</p>
 <p>To solve the constrained minimization problem <a href="#eq-PortMatrixEfficientPortfolio2">Equation&nbsp;<span>11.10</span></a>, first form the Lagrangian function: <span class="math display">\[
 L(x,\lambda_{1},\lambda_{2})=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}+\lambda_{1}(\mathbf{x}^{\prime}\boldsymbol{\mu}-\mu_{p,0})+\lambda_{2}(\mathbf{x}^{\prime}\mathbf{1}-1).
 \]</span> Because there are two constraints (<span class="math inline">\(\mathbf{x}^{\prime}\boldsymbol{\mu}=\mu_{p,0}\)</span> and <span class="math inline">\(\mathbf{x}^{\prime}\mathbf{1}=1)\)</span> there are two Lagrange multipliers <span class="math inline">\(\lambda_{1}\)</span> and <span class="math inline">\(\lambda_{2}\)</span>. The FOCs for a minimum are the linear equations: <span id="eq-PortMatrixEfficientFOC1"><span class="math display">\[
@@ -1326,8 +1339,8 @@ Algorithm for computing efficient frontier
 </div>
 </section>
 </section>
-<section id="sec-Efficient-portfolios-of" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="sec-Efficient-portfolios-of"><span class="header-section-number">11.5</span> Computing Efficient Portfolios of N risky Assets and a Risk-Free Asset Using Matrix Algebra</h2>
+<section id="sec-Efficient-portfolios-of-risky-assets" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-Efficient-portfolios-of-risky-assets"><span class="header-section-number">11.5</span> Computing Efficient Portfolios of N risky Assets and a Risk-Free Asset Using Matrix Algebra</h2>
 <p> In <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, I showed that efficient portfolios of two risky assets and a single risk-free (T-Bill) asset are portfolios consisting of the highest Sharpe ratio portfolio (tangency portfolio) and the T-Bill. With three or more risky assets and a T-Bill the same result holds.</p>
 <section id="computing-the-tangency-portfolio-using-matrix-algebra" class="level3" data-number="11.5.1">
 <h3 data-number="11.5.1" class="anchored" data-anchor-id="computing-the-tangency-portfolio-using-matrix-algebra"><span class="header-section-number">11.5.1</span> Computing the tangency portfolio using matrix algebra</h3>
@@ -1535,8 +1548,8 @@ L(\mathbf{x},\lambda)=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}+\lambda(
 </div>
 </section>
 </section>
-<section id="sec-Computational-Problems-with" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="sec-Computational-Problems-with"><span class="header-section-number">11.6</span> Computational Problems with Very Large Portfolios</h2>
+<section id="sec-Computational-Problems-with-large-portfolios" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-Computational-Problems-with-large-portfolios"><span class="header-section-number">11.6</span> Computational Problems with Very Large Portfolios</h2>
 <p> In principle, mean-variance portfolio analysis can be applied in situations in which there is a very large number of risky assets (e.g., <span class="math inline">\(N=5,000)\)</span>. However, there are a number of practical problems that can arise. First, the computation of efficient portfolios requires inverting the <span class="math inline">\(N\times N\)</span> asset return covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. When <span class="math inline">\(N\)</span> is very large, inverting <span class="math inline">\(\boldsymbol{\Sigma}\)</span> can be computationally burdensome. Second, the practical application of the theory requires the estimation of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Recall, there are <span class="math inline">\(N\)</span> variance terms and <span class="math inline">\(N(N-1)/2\)</span> unique covariance terms in <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. When <span class="math inline">\(N=5,000\)</span>, there are <span class="math inline">\(12,502,500\)</span> unique elements of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> to estimate. And since each estimated element of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> has estimation error, there is a tremendous amount of estimation error in the estimate of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. There is an additional problem with the estimation of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> using the sample covariance matrix of asset returns when <span class="math inline">\(N\)</span> is very large. If the number of assets, <span class="math inline">\(N\)</span>, is greater than the number of sample observations, <span class="math inline">\(T\)</span>, then the <span class="math inline">\(N\times N\)</span> sample covariance matrix: <span class="math display">\[\begin{eqnarray*}
 \hat{\boldsymbol{\Sigma}} &amp; = &amp; \frac{1}{T-1}\sum_{t=1}^{T}(\mathbf{R}_{t}-\hat{\boldsymbol{\mu}})(\mathbf{R}_{t}-\hat{\boldsymbol{\mu}})^{\prime},\\
 \hat{\boldsymbol{\mu}} &amp; = &amp; \frac{1}{T}\sum_{t=1}^{T}\mathbf{R}_{t},
@@ -1571,11 +1584,11 @@ L(\mathbf{x},\lambda)=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}+\lambda(
 </div>
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<p>Due to these practical problems of using the sample covariance matrix <span class="math inline">\(\hat{\boldsymbol{\Sigma}}\)</span> to compute mean-variance efficient portfolios when <span class="math inline">\(N\)</span> is large, there is a need for alternative methods for estimating <span class="math inline">\(\boldsymbol{\Sigma}\)</span> when <span class="math inline">\(N\)</span> is large. One such method based on the <em>Single Index Model</em> for returns is presented in <a href="14-singleIndexModel-new.html"><span>Chapter&nbsp;15</span></a>.</p>
+<p>Due to these practical problems of using the sample covariance matrix <span class="math inline">\(\hat{\boldsymbol{\Sigma}}\)</span> to compute mean-variance efficient portfolios when <span class="math inline">\(N\)</span> is large, there is a need for alternative methods for estimating <span class="math inline">\(\boldsymbol{\Sigma}\)</span> when <span class="math inline">\(N\)</span> is large. I present one such method, based on the <em>Single Index Model</em> for returns, in <a href="14-singleIndexModel-new.html"><span>Chapter&nbsp;15</span></a>.</p>
 </section>
 <section id="sec-Portfolio-Analysis-Functions" class="level2" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="sec-Portfolio-Analysis-Functions"><span class="header-section-number">11.7</span> Portfolio Analysis Functions in R</h2>
-<p> The package <strong>IntroCompFinR</strong> contains a few R functions for computing Markowitz mean-variance efficient portfolios allowing for short sales using matrix algebra computations. These functions allow for the easy computation of the global minimum variance portfolio, an efficient portfolio with a given target expected return, the tangency portfolio, and the efficient frontier. These functions are summarized in Table <a href="#tbl-TablePorfolioFunctions">Table&nbsp;<span>11.2</span></a>.</p>
+<p> The package <strong>introcompfinr</strong> contains a few R functions for computing Markowitz mean-variance efficient portfolios allowing for short sales using matrix algebra computations. These functions allow for the easy computation of the global minimum variance portfolio, an efficient portfolio with a given target expected return, the tangency portfolio, and the efficient frontier. These functions are summarized in Table <a href="#tbl-TablePorfolioFunctions">Table&nbsp;<span>11.2</span></a>.</p>
 <div id="tbl-TablePorfolioFunctions" class="anchored">
 <table class="table">
 <caption>Table&nbsp;11.2: <strong>introcompfinr</strong> functions for computing mean-variance efficient portfolios</caption>
@@ -1808,8 +1821,8 @@ L(\mathbf{x},\lambda)=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}+\lambda(
 </div>
 <p>The resulting plot is shown in <a href="#fig-PortMatrixEfficientFrontierPlot">Figure&nbsp;<span>11.13</span></a>.</p>
 </section>
-<section id="application-to-vanguard-mutual-fund" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="application-to-vanguard-mutual-fund"><span class="header-section-number">11.8</span> Application to Vanguard Mutual Fund</h2>
+<section id="sec-application-vanguard-funds" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="sec-application-vanguard-funds"><span class="header-section-number">11.8</span> Application to Vanguard Mutual Fund</h2>
 <p>In this section, I use mean-variance portfolio theory to study asset allocation among a collection of Vanguard mutual Funds. To motivate this example, consider an investor who is deciding how to allocate savings in an employee-sponsored retirement plan.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Typical plans only allow participants to invest in a limited set of mutual funds. An important limitation of investing in mutual funds is that they cannot be sold short.</p>
 <p>The <strong>introcompfinr</strong> data object <code>VanguardPrices</code> contains monthly closing prices on six diversified and passively managed Vanguard mutual funds over the period January, 1995 through December, 2014:</p>
 <div class="cell">
@@ -2018,24 +2031,24 @@ L(\mathbf{x},\lambda)=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}+\lambda(
 </section>
 <section id="further-reading-portfolio-theory-with-matrix-algebra" class="level2" data-number="11.9">
 <h2 data-number="11.9" class="anchored" data-anchor-id="further-reading-portfolio-theory-with-matrix-algebra"><span class="header-section-number">11.9</span> Further Reading: Portfolio Theory with Matrix Algebra</h2>
-<p>Portfolio theory using matrix algebra is discussed in advanced textbooks on asset pricing and portfolio theory. Good treatments are given in <span class="citation" data-cites="ingersoll-1987">(<a href="references.html#ref-ingersoll-1987" role="doc-biblioref">Ingersoll 1987</a>)</span>, <span class="citation" data-cites="clm-1997">(<a href="references.html#ref-clm-1997" role="doc-biblioref">Campbell, Lo, and MacKinlay 1997</a>)</span>, and <span class="citation" data-cites="cochrane-2008">(<a href="references.html#ref-cochrane-2008" role="doc-biblioref">Cochrane 2008</a>)</span>. A nice review of portfolio theory with matrix algebra is given in <span class="citation" data-cites="cm-1995">(<a href="references.html#ref-cm-1995" role="doc-biblioref">Constantinides and Malliaris 1995</a>)</span>. In R, mean-variance optimized portfolios can be computed using the packages <strong>fPortfolio</strong>, <strong>PARMA</strong>, <strong>PortfolioAnalytics</strong>, and <strong>stockPortfolio</strong>.</p>
+<p>I recommend <span class="citation" data-cites="ingersoll-1987">(<a href="references.html#ref-ingersoll-1987" role="doc-biblioref">Ingersoll 1987</a>)</span>, <span class="citation" data-cites="clm-1997">(<a href="references.html#ref-clm-1997" role="doc-biblioref">Campbell, Lo, and MacKinlay 1997</a>)</span>, and <span class="citation" data-cites="cochrane-2008">(<a href="references.html#ref-cochrane-2008" role="doc-biblioref">Cochrane 2008</a>)</span> for good treatments of portfolio theory with matrix algebra, and <span class="citation" data-cites="cm-1995">(<a href="references.html#ref-cm-1995" role="doc-biblioref">Constantinides and Malliaris 1995</a>)</span> for a nice review. In R, mean-variance optimized portfolios can be computed using the packages <strong>fPortfolio</strong>, <strong>PARMA</strong>, <strong>PortfolioAnalytics</strong>, and <strong>stockPortfolio</strong>.</p>
 </section>
 <section id="exercises" class="level2" data-number="11.10">
 <h2 data-number="11.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.10</span> Exercises</h2>
 <div id="exr-solve-for-global-minimum-variance-portfolio" class="exercise theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11.1 (Solve for global minimum variance portfolio) </strong></span>The global minimum variance portfolio <span class="math inline">\(\mathbf{m}=(m_{1},m_{2},m_{3})^{\prime}\)</span> for the <span class="math inline">\(3\)</span> asset case solves the constrained minimization problem:</p>
-<p><span class="math display">\[\begin{align*}
-\min_{m_{1},m_{2},m_{3}}~\sigma_{p,m}^{2}&amp;=m_{1}^{2}\sigma_{1}^{2}+m_{2}^{2}\sigma_{2}^{2}+m_{2}^{2}\sigma_{2}^{2}\\
+<p><span class="theorem-title"><strong>Exercise 11.1 (Solve for global minimum variance portfolio) </strong></span>The global minimum variance portfolio <span class="math inline">\(\mathbf{m}=(m_{1},m_{2},m_{3})^{\prime}\)</span> for the <span class="math inline">\(3\)</span> asset case solves the constrained minimization problem: <span class="math display">\[
+\begin{aligned}
+\min_{m_{1},m_{2},m_{3}}~\sigma_{p,m}^{2}&amp;=m_{1}^{2}\sigma_{1}^{2}+m_{2}^{2}\sigma_{2}^{2}+m_{3}^{2}\sigma_{3}^{2}\\
 &amp;+2m_{1}m_{2}\sigma_{12}+2m_{1}m_{3}\sigma_{13}+2m_{2}m_{3}\sigma_{23}\\
 &amp;\textrm{s.t. }m_{1}+m_{2}+m_{3}=1.
-\end{align*}\]</span> The Lagrangian for this problem is: <span class="math display">\[\begin{align*}
-L(m_{1},m_{2},m_{3},\lambda) &amp; =m_{A}^{2}\sigma_{A}^{2}+m_{B}^{2}\sigma_{B}^{2}+m_{C}^{2}\sigma_{C}^{2}\\
-&amp; +2m_{A}m_{B}\sigma_{AB}+2m_{A}m_{C}\sigma_{AC}+2m_{B}m_{C}\sigma_{BC}\\
-&amp; +\lambda(m_{A}+m_{B}+m_{C}-1)
-\end{align*}\]</span></p>
-<ol type="a">
-<li>Write out the first order conditions</li>
-</ol>
+\end{aligned}
+\]</span> The Lagrangian for this problem is: <span class="math display">\[
+\begin{aligned}
+L(m_{1},m_{2},m_{3},\lambda) &amp; =m_{1}^{2}\sigma_{1}^{2}+m_{2}^{2}\sigma_{2}^{2}+m_{3}^{2}\sigma_{3}^{2}\\
+&amp; +2m_{1}m_{2}\sigma_{12}+2m_{A}m_{3}\sigma_{13}+2m_{2}m_{3}\sigma_{23}\\
+&amp; +\lambda(m_{1}+m_{2}+m_{3}-1)
+\end{aligned}
+\]</span> (a) Write out the first order conditions</p>
 </div>
 <div id="exr-solve-for-global-minimum-variance-portfolio" class="exercise theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11.2 (Solve for global minimum variance portfolio) </strong></span>&nbsp;</p>
