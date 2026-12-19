@@ -6,7 +6,7 @@ Copyright © Eric Zivot 2026
 
 The portfolio theory I described in @sec-Introduction-to-Portfolio-Theory
 and @sec-Portfolio-Theory-with-Matrix-Algebra assumed that
-investors can freely short sell all assets. In many situation, however,
+investors can freely short sell all assets. In many situations, however,
 investors may not be allowed to short sell some or all assets and/or
 there may be restrictions on when short sales may occur. In particular,
 certain types of assets (e.g., mutual funds) cannot be sold short.
@@ -190,21 +190,21 @@ A" ). I make the following remarks:
 #### Short sales constraints and the global minimum variance portfolio 
 
 Recall, the two risky asset global minimum variance portfolio solves
-the unconstrained optimization problem:
+the optimization problem:
 \begin{align*}
 &\underset{m_{A},m_{B}}{\min}\sigma_{p}^{2}  =m_{A}^{2}\sigma_{A}^{2}+m_{B}^{2}\sigma_{B}^{2}+2m_{A}m_{B}\sigma_{AB}\\
 &s.t.~m_{A}+m_{B} =1.
 \end{align*}
 
 From @sec-Introduction-to-Portfolio-Theory, the two
-risky asset unconstrained global minimum variance portfolio weights
+risky asset global minimum variance portfolio weights, without short-sales constraints,
 are: 
 
 $$
 m_{A}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\sigma_{AB}},~m_{B}=1-m_{A}.
 $$ {#eq-NoShortsMinVarPort}
 
-For the example data, the unconstrained global minimum variance portfolio
+For the example data, the global minimum variance portfolio
 weights are both positive:
 
 ```{r}
@@ -218,12 +218,12 @@ This means that if you disallow short-sales in both assets you still
 get the same global minimum variance portfolio weights. In this case,
 you say that the no short sales constraints are *not binding*
 (have no effect) on the solution for the unconstrained optimization
-problem @eq-NoShortsMinVarPort. However, it is possible for
+problem is given by @eq-NoShortsMinVarPort. However, it is possible for
 one of the weights in the global minimum variance portfolio to be
 negative if correlation between the returns on assets A and B is sufficiently
 positive. To see this, the numerator in the formula for the global
 minimum variance weight for asset A can be re-written as:^[By the Cauchy-Schwarz inequality the denominator for $m_{A}$ in @eq-NoShortsMinVarPort
-is always positive. ]
+is always positive unless $\rho_{AB}=1$ and $\sigma_{A}=\sigma_{B}$.]
 
 $$
 \sigma_{B}^{2}-\sigma_{AB}=\sigma_{B}^{2}-\rho_{AB}\sigma_{A}\sigma_{B}=\sigma_{B}^{2}\left(1-\rho_{AB}\frac{\sigma_{A}}{\sigma_{B}}\right).
@@ -299,7 +299,7 @@ plot(sig.p, mu.p, type="b", pch=16, cex = cex.val,
      rep("lightblue", 4))) 
 text(x=sig.A, y=mu.A, labels="Asset A", pos=4, cex = cex.val) 
 text(x=sig.B, y=mu.B, labels="Asset B", pos=4, cex = cex.val) 
-text(gmin.port$sd, gmin.port$er, labels="Global Min", pos = 4,       
+text(gmin.port$sd_port, gmin.port$er_port, labels="Global Min", pos = 4,       
      cex = cex.val)
 ```
 
@@ -353,7 +353,7 @@ and long more than 100\% in the risk-free asset.
 
 
 Here, I assume that the short sales constraint only applies to the
-risky asset and not the risk-free asset. That is, I assume that I
+risky asset and not the risk-free asset. I assume that you
 can borrow and lend at the risk-free rate $r_{f}$ without constraints.
 In this situation, the no short sales constraint on the risky asset
 eliminates the inefficient portfolios (blue dots) below the risk-free
@@ -448,8 +448,7 @@ asset only portfolios above the point labeled "Asset A", which
 indicates that asset B is sold short and more than 100\% is invested
 in asset A.^[Also notice that when $\rho_{AB}=0.7$ the expected return on the
 global minimum variance drops (frontier of risky assets is shifted
-down) below $0.03$ so you need to reduce $r_{f}$ to $0.01$ to ensure
-that the tangency portfolio has a positive slope. ]
+down) to $0.031$, barely above $r_f=0.03$, $r_{f}$ is lowered to $0.01$ to get a well behaved tangency portfolio. ]
 
 ```{r}
 #| label: fig-NoShortsTangency2
@@ -660,7 +659,7 @@ $x_{i}\geq0\text{ }(i=1,\ldots,N)$
 
 ## Quadratic Programming Problems {#sec-Quadradic-programming}
 \index{Quadratic Programming}
-In this Section, I show that the inequality constrained portfolio
+In this section, I show that the inequality constrained portfolio
 optimization problems @eq-NoShortsGlobalMin and @eq-NoShortsTargetReturn
 are special cases of more general quadratic programming problems and
 I show how to use the function `solve.QP()` from the R package
@@ -672,10 +671,10 @@ $$
 \min_{\mathbf{x}} ~ \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Dx}-\mathbf{d}^{\prime}\mathbf{x}, ~ \text{s.t. }
 $$ {#eq-NoShortsQPobjective}
 $$
-\mathbf{A}_{eq}^{\prime}\mathbf{x}  \geq\mathbf{b}_{eq}\text{ for }l\text{ equality constraints,}
+\mathbf{A}_{eq}^{\prime}\mathbf{x}  =\mathbf{b}_{eq}\text{ for }l\text{ equality constraints,}
 $$ {#eq-NoShortsQPequality}
 $$
-\mathbf{A}_{neq}^{\prime}\mathbf{x} =\mathbf{b}_{neq}\text{ for }m\text{ inequality constraints},
+\mathbf{A}_{neq}^{\prime}\mathbf{x} \geq \mathbf{b}_{neq}\text{ for }m\text{ inequality constraints},
 $$ {#eq-NoShortsQPinequality}
 
 where $\mathbf{D}$ is an $N\times N$ matrix, $\mathbf{x}$ and $\mathbf{d}$
@@ -716,7 +715,7 @@ $$
 $$
 In `solve.QP()`, the argument `Amat` represents the
 matrix $\mathbf{A}$ (not $\mathbf{A}^{\prime})$ and the argument
-`bmat` represents the vector $\mathbf{b}$. The argument `meq`
+`bvec` represents the vector $\mathbf{b}$. The argument `meq`
 determines the number of linear equality constraints (i.e., the number
 of rows $l$ of $\mathbf{A}_{eq}^{\prime}$) so that $\mathbf{A}^{\prime}$
 can be separated into $\mathbf{A}_{eq}^{\prime}$ and $\mathbf{A}_{neq}^{\prime}$,
@@ -939,7 +938,7 @@ of the portfolio that allows short sales:
 #| echo: true
 
 sqrt(qp.out$value)
-eMsft.port$sd
+eMsft.port$sd_port
 ```
 
 You can also use the **introcompfinr** function `efficient_portfolio()`
@@ -1116,14 +1115,14 @@ tangency portfolio. To do this you need to utilize the alternative derivation
 of the tangency portfolio presented in @sec-Portfolio-Theory-with-Matrix-Algebra.
 The alternative way to compute the tangency portfolio is to first
 find a minimum variance portfolio of risky assets and a risk-free
-asset whose excess expected return, $\tilde{\mu}_{p,x}=\boldsymbol{\mu}^{\prime}\mathbf{x}-r_{f}\mathbf{1}$,
+asset whose excess expected return, $\tilde{\mu}_{p,x}=\boldsymbol{\mu}^{\prime}\mathbf{x}-r_{f}$,
 achieves a target excess return $\tilde{\mu}_{p,0}=\mu_{p,0}-r_{f}>0$.
 This portfolio solves the minimization problem: 
 $$
 \min_{\mathbf{x}}~\sigma_{p,x}^{2}=\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\textrm{ s.t. }\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},
 $$
 where the weight vector $\mathbf{x}$ is not constrained to satisfy
-$\mathbf{x}^{\prime}\mathbf{1}=\mathbf{1}$. The tangency portfolio
+$\mathbf{x}^{\prime}\mathbf{1}=1$. The tangency portfolio
 is then determined by normalizing the weight vector $\mathbf{x}$
 so that its elements sum to one:^[This normalization ensures that the tangency portfolio is 100\% invested
 in the risky assets.]
@@ -1154,10 +1153,12 @@ and $\mathbf{d}=(0,\ldots,0)^{\prime}$, one linear equality constraint,
 $\tilde{\mu}_{p,x}=\tilde{\mu}_{p,0},$ and $N$ inequality constraints
 $\mathbf{x}\geq\mathbf{0}$. The restriction matrices and vectors
 are:
-\begin{align*}
+$$
+\begin{aligned}
 \underset{(1\times N)}{\mathbf{A}_{eq}^{\prime}} & =(\boldsymbol{\mu}-r_{f}\mathbf{1})^{\prime},\,\underset{(1\times1)}{\mathbf{b}_{eq}}=1,\text{ }\\
 \underset{(N\times N)}{\mathbf{A}_{neq}^{\prime}} & =\mathbf{I}_{N},\,\underset{(N\times1)}{\mathbf{b}_{neq}}=(0,\ldots,0)^{\prime}.
-\end{align*}
+\end{aligned}
+$$
 so that 
 $$
 \mathbf{A}^{\prime}=\left(\begin{array}{c}
@@ -1271,7 +1272,7 @@ plot(ef.ns, plot.assets=TRUE, pch=16)
 points(tan.port.ns$sd_port, tan.port.ns$er_port, col="red", pch=16, cex=2) 
 sr.tan.ns = (tan.port.ns$er_port - r.f)/tan.port.ns$sd_port 
 abline(a=r.f, b=sr.tan.ns, col="green", lwd=2) 
-text(tan.port$sd_port, tan.port$er_port, labels="Tangency", pos = 2)
+text(tan.port.ns$sd_port, tan.port.ns$er_port, labels="Tangency", pos = 2)
 ```
 
 \hfill{}$\blacksquare$
