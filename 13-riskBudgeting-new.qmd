@@ -1,6 +1,6 @@
 # Portfolio Risk Budgeting {#sec-Risk-Budgeting}
 
-Updated: December 1, 2026
+Updated: December 19, 2026
 
 Copyright © Eric Zivot 2026
 
@@ -14,7 +14,7 @@ risk budgeting reports, which summarize asset contributions to portfolio
 risk, are becoming standard in industry practice. In addition, it
 has become popular to consider portfolio construction using risk budgeting
 to create so-called "risk-parity" portfolios. In risk-parity portfolios,
-portfolio weights are constructed so that that each asset has equal
+portfolio weights are constructed so that each asset has equal
 risk contributions to portfolio risk.^[Two hedge funds, Bridgewater and AQR capital management have helped
 to make risk parity investing popular. ] 
 
@@ -79,10 +79,10 @@ respectively. The percent contributions have the property that they
 add to $100\%.$ Notice that an equally weighted portfolio may not have equal 
 contributions to risk. 
 
-If I measure risk by portfolio volatility, $\sigma_{p}=\sqrt{x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}}$,
-I may be tempted to define the contributions of assets 1 and 2 to
+If you measure risk by portfolio volatility, $\sigma_{p}=\sqrt{x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}}$,
+you may be tempted to define the contributions of assets 1 and 2 to
 risk as $x_{1}\sigma_{1}$ and $x_{2}\sigma_{2},$ respectively. However,
-this would not be correct because I would not get an additive decomposition
+this would not be correct because you would not get an additive decomposition
 $$
 \sigma_{p}=\sqrt{x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}}\neq x_{1}\sigma_{1}+x_{2}\sigma_{2}.
 $$
@@ -143,7 +143,7 @@ As you might expect, these formulae can be simplified using matrix algebra.
 \index{Euler's Theorem}
 When I used $\sigma_{p}^{2}$ or $\sigma_{p}$ to measure portfolio
 risk, I was able to easily derive sensible risk decompositions in
-the two risky asset case. However, if I measure portfolio risk by
+the two risky asset case. However, when I measure portfolio risk by
 value-at-risk or some other risk measure it is not so obvious how to define individual asset
 risk contributions. For portfolio risk measures that are *homogenous functions of degree one* in the portfolio weights, Euler's theorem provides a general method for decomposing risk into asset specific
 contributions.
@@ -181,7 +181,7 @@ $$
 so that $\sqrt{x_{1}^{2}+x_{2}^{2}}$ is homogenous of degree one.
 
 In matrix notation, define $\mathbf{x}=(x_{1},x_{2})^{\prime}$ and
-$\mathbf{1}=(1,1)^{\prime}$. Let $f(x_{1},x_{2})=x_{1}+x_{2}=\mathbf{x}^{\prime}\mathbf{1=f(\mathbf{x})}$.
+$\mathbf{1}=(1,1)^{\prime}$. Let $f(x_{1},x_{2})=x_{1}+x_{2}=\mathbf{x}^{\prime}\mathbf{1}=f(\mathbf{x})$.
 Then 
 $$
 f(c\cdot\mathbf{x})=\left(c\cdot\mathbf{x}\right)^{\prime}\mathbf{1}=c\cdot\mathbf{(x}^{\prime}1)=c\cdot f(\mathbf{x}).
@@ -286,12 +286,13 @@ is homogenous of degree one, and:
 \frac{\partial f(\mathbf{x})}{\partial x_{2}} & =\frac{1}{2}\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}2x_{2}=x_{2}\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}.
 \end{align*}
 By Euler's theorem, 
-\begin{align*}
-f(\mathbf{x}) & =x_{1}\cdot x_{1}\left(x_{1}^{2}+x_{1}^{2}\right)^{-1/2}+x_{2}\cdot x_{2}\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}\\
+$$
+\begin{aligned}
+f(\mathbf{x}) & =x_{1}\cdot x_{1}\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}+x_{2}\cdot x_{2}\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}\\
  & =\left(x_{1}^{2}+x_{2}^{2}\right)\left(x_{1}^{2}+x_{2}^{2}\right)^{-1/2}\\
  & =\left(x_{1}^{2}+x_{2}^{2}\right)^{1/2}.
-\end{align*}
-
+\end{aligned}
+$$
 Using matrix algebra, I have:
 $$
 \frac{\partial f(\mathbf{x})}{\partial\mathbf{x}}=\frac{\partial\left(\mathbf{x}^{\prime}\mathbf{x}\right)^{1/2}}{\partial\mathbf{x}}=\frac{1}{2}\left(\mathbf{x}^{\prime}\mathbf{x}\right)^{-1/2}2\mathbf{x}=\left(\mathbf{x}^{\prime}\mathbf{x}\right)^{-1/2}\mathbf{x}=\mathbf{x}\left(\mathbf{x}^{\prime}\mathbf{x}\right)^{-1/2}.
@@ -358,7 +359,7 @@ Because $\sigma_{p}(\mathbf{x})$ is homogenous of degree 1 in $\mathbf{x},$
 by Euler's theorem
 $$
 \begin{aligned}
-\sigma_{p}(\mathbf{x}) &= x_{1}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{n}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{n}}\\
+\sigma_{p}(\mathbf{x}) &= x_{1}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{N}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial x_{N}}\\
 &=\mathbf{x}^{\prime}\frac{\partial\sigma_{p}(\mathbf{x})}{\partial\mathbf{x}}. 
 \end{aligned}
 $$ {#eq-RiskBudgetVolDecomposition}
@@ -378,7 +379,7 @@ $$
 \mathrm{CR}_{i}^{\sigma}  =  x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x})},
 $$ {#eq-RiskBudgetVolCR}
 $$
-\mathrm{PCR}_{i}^{\sigma}  = x_{i}\times\frac{\left(\Sigma \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x})}.
+\mathrm{PCR}_{i}^{\sigma}  = x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x})}.
 $$ {#eq-RiskBudgetVolPCR}
  Notice that:
 $$
@@ -387,7 +388,7 @@ $$
 
 ::: {#exm-two-asset-example .example name="Two asset example"}
 
-For a two asset portfolio you have: 
+For a two asset portfolio I have: 
 \begin{eqnarray*}
 \sigma_{p}(\mathbf{x})=(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2} & = & \left(x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}+2x_{1}x_{2}\sigma_{12}\right)^{1/2},\\
 \boldsymbol{\Sigma} \mathbf{x} & \mathbf{=} & \left(\begin{array}{cc}
@@ -411,20 +412,21 @@ so that
 \mathrm{MCR}_{2}^{\sigma} & = & \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}).
 \end{eqnarray*}
 Then
+$$
 \begin{eqnarray*}
 \mathrm{MCR}_{1}^{\sigma} & = & \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
 \mathrm{MCR}_{2}^{\sigma} & = & \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
 \mathrm{CR}_{1}^{\sigma} & = & x_{1}\times\left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
-\mathrm{CR}_{2}^{\sigma} & = & x_{2}\times\left(x_{2}\sigma_{2}^{2}+x_{2}\sigma_{2}\right)/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),
+\mathrm{CR}_{2}^{\sigma} & = & x_{2}\times\left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),
 \end{eqnarray*}
-
+$$
 and
 \begin{eqnarray*}
 \mathrm{PCR}_{1}^{\sigma} & = & \mathrm{CR}_{1}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}),\\
 \mathrm{PCR}_{2}^{\sigma} & = & \mathrm{CR}_{2}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}).
 \end{eqnarray*}
 Notice that risk decomposition from Euler's theorem above is the same
-decomposition I motived at the beginning of the chapter. 
+decomposition I motivated at the beginning of the chapter. 
 \hfill{}$\blacksquare$
 :::
 
@@ -435,35 +437,37 @@ Because $\mathrm{VaR}_{p,\alpha}(\mathbf{x})$ is homogenous of degree
 1 in $\mathbf{x},$ by Euler's theorem
 $$
 \begin{aligned}
-\mathrm{VaR}_{p,\alpha}(\mathbf{x})&=x_{1}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{n}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{n}}\\
+\mathrm{VaR}_{p,\alpha}(\mathbf{x})&=x_{1}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{1}}+x_{2}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{2}}+\cdots+x_{N}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial x_{N}}\\
 &=\mathbf{x}^{\prime}\frac{\partial\mathrm{VaR}_{p,\alpha}(\mathbf{x})}{\partial\mathbf{x}}.
 \end{aligned}
 $$ {#eq-RiskBudgetVaRDecomposition}
 Now, 
-\begin{align*}
-\mathrm{VaR}_{\alpha}(\mathbf{x}) & =W_{0}\times q_{\alpha}^{R_{p}}(\mathbf{x})=W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\\
- & =W_{0}\times\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right), \\
-\frac{\partial\mathrm{VaR}_{\alpha}(\mathbf{x})}{\partial\mathbf{x}} & =W_{0}\times\frac{\partial}{\partial\mathbf{x}}\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right)\\
- & =W_{0}\times\left(\boldsymbol{\mu}+\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right).
-\end{align*}
+$$
+\begin{aligned}
+\mathrm{VaR}_{\alpha}(\mathbf{x}) & =-W_{0}\times q_{\alpha}^{R_{p}}(\mathbf{x})=-W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\\
+ & =-W_{0}\times\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right), \\
+\frac{\partial\mathrm{VaR}_{\alpha}(\mathbf{x})}{\partial\mathbf{x}} & =-W_{0}\times\frac{\partial}{\partial\mathbf{x}}\left(\mathbf{x}^{\prime}\boldsymbol{\mu}+\left(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x}\right)^{1/2}\times q_{\alpha}^{Z}\right)\\
+ & =-W_{0}\times\left(\boldsymbol{\mu}+\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right).
+\end{aligned}
+$$
 Then
 $$
-\mathrm{MCR}_{i}^{\mathrm{VaR}} =W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
+\mathrm{MCR}_{i}^{\mathrm{VaR}} =-W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
 $$ {#eq-RiskBudgetVaRMCR}
 $$
-\mathrm{CR}_{i}^{\mathrm{VaR}} =x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
+\mathrm{CR}_{i}^{\mathrm{VaR}} =-x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right),
 $$ {#eq-RiskBudgetVaRCR}
 $$
 \mathrm{PCR}_{i}^{\mathrm{VaR}}  =x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)/\left(W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\right).
 $$ {#eq-RiskBudgetVaRPCR}
 
-It is often common practice to set $\boldsymbol{\mu}=\mathbf{0}$ when computing $\mathrm{VaR}_{p,\alpha}(\mathbf{x})$ especially for short time horizons such as a day. In this case, 
+It is often common practice to set $\boldsymbol{\mu}=\mathbf{0}$ when computing $\mathrm{VaR}_{p,\alpha}(\mathbf{x})$ especially for short time horizons such as a day. In this case, $$
 \begin{eqnarray*}
-\mathrm{MCR}_{i}^{\mathrm{VaR}} & = & W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{MCR}_{i}^{\sigma},\\
-\mathrm{CR}_{i}^{\mathrm{VaR}} & = & x_{i}\times W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{CR}_{i}^{\sigma},\\
+\mathrm{MCR}_{i}^{\mathrm{VaR}} & = & -W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{MCR}_{i}^{\sigma},\\
+\mathrm{CR}_{i}^{\mathrm{VaR}} & = & -x_{i}\times W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{CR}_{i}^{\sigma},\\
 \mathrm{PCR}_{i}^{\mathrm{VaR}} & = & x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x)}}=\mathrm{PCR}_{i}^{\sigma},
 \end{eqnarray*}
-
+$$
 and you see that the portfolio normal VaR risk decompositions above
 give the same information as the portfolio volatility risk decompositions
 @eq-RiskBudgetVolMCR - @eq-RiskBudgetVolPCR. 
@@ -475,8 +479,8 @@ that any risk measure that is homogenous of degree one in the portfolio
 weights can be additively decomposed into a portfolio weighted average
 of marginal contributions to risk. The marginal contributions to risk
 @eq-RiskBudgetMCR are the partial derivatives of the risk
-meausre $\mathrm{RM}_{p}(\mathbf{x})$ with respect to the portfolio
-weights, and so one may think that they can be interpreted as the
+measure $\mathrm{RM}_{p}(\mathbf{x})$ with respect to the portfolio
+weights, and so you may think that they can be interpreted as the
 change in the risk measure associated with a one unit change in a
 portfolio weight holding the other portfolio weights fixed:
 $$
@@ -514,7 +518,7 @@ $$
 $$
 Then
 $$
-\sum_{j\neq i}\Delta x_{j}=-\sum_{j\neq i}\alpha_{j}\Delta x=-\Delta x_{i}\sum_{j\neq i}\alpha_{j}=-\Delta x_{i},
+\sum_{j\neq i}\Delta x_{j}=-\sum_{j\neq i}\alpha_{j}\Delta x_i=-\Delta x_{i}\sum_{j\neq i}\alpha_{j}=-\Delta x_{i},
 $$
 and
 $$
@@ -524,16 +528,15 @@ $$
 \end{aligned}
 $$ {#eq-RiskBudgetChangeInRiskMulti}
 
-In matrix notation the result @eq-RiskBudgetChangeInRiskMulti
-be written as
+In matrix notation the result @eq-RiskBudgetChangeInRiskMulti can be written as
 $$
-\Delta\mathrm{RM}(\mathbf{w}) \approx\left((\mathbf{MCR}^{RM})^{\prime}\boldsymbol{\alpha}\right)\Delta x_{i},
+\Delta\mathrm{RM}(\mathbf{x}) \approx\left((\mathbf{MCR}^{RM})^{\prime}\boldsymbol{\alpha}\right)\Delta x_{i},
 $$ {#eq-RiskBudgetChangeInRiskMatrix}
 where
 $$
 \begin{aligned}
-\mathbf{MCR}^{RM} & =(\mathrm{MCR}_{1}^{RM},\ldots,\mathrm{MCR}_{n}^{RM})^{\prime}, \\
-\boldsymbol{\alpha} & =(-\alpha_{1},\ldots,-\alpha_{i-1},1,-\alpha_{i+1},\ldots-\alpha_{n})^{\prime}. 
+\mathbf{MCR}^{RM} & =(\mathrm{MCR}_{1}^{RM},\ldots,\mathrm{MCR}_{N}^{RM})^{\prime}, \\
+\boldsymbol{\alpha} & =(-\alpha_{1},\ldots,-\alpha_{i-1},1,-\alpha_{i+1},\ldots-\alpha_{N})^{\prime}. 
 \end{aligned}
 $$
 
@@ -682,7 +685,7 @@ creating a normal portfolio VaR report, where VaR is computed with
 # portfolio 5% normal VaR
 alpha = 0.05 
 # risk budget calculations
-VaR.px = abs(W0*(mu.px + sig.px*qnorm(alpha))) 
+VaR.px = -W0*(mu.px + sig.px*qnorm(alpha))
 MCR.VaR.x = abs(W0*(mu.vec + MCR.vol.x*qnorm(alpha))) 
 CR.VaR.x = x*MCR.VaR.x 
 PCR.VaR.x = CR.VaR.x/VaR.px
@@ -762,7 +765,7 @@ is
 $$
 \mathrm{MCR}_{i}^{\sigma}=\sigma_{i}\rho_{i,p}(\mathbf{x}),
 $$ {#eq-RiskBudgetMCRrho}
-where $\rho_{i,p}(\mathbf{x})=\mathrm{corr}(R,R_{p}(\mathbf{x}))$
+where $\rho_{i,p}(\mathbf{x})=\mathrm{corr}(R_i,R_{p}(\mathbf{x}))$
 is the correlation between the return on asset $i$ and the return
 on the portfolio. 
 :::
@@ -790,7 +793,7 @@ $$ {#eq-RiskBudgetCRrho}
 ## Remarks:
 
 1.  @eq-RiskBudgetCRrho shows that an asset's contribution to portfolio volatility depends on three components: (1) the asset's allocation weight $x_{i}$; (2) the asset's standalone return volatility, $\sigma_{i}$; (3) the asset's correlation with the portfolio return, $\rho_{i,p}(\mathbf{x})$.
-2.  $x_{i}\times\sigma_{i}=$ standalone contribution to portfolio volatility, which ignores correlation effects with other assets. In the typical situation, $\rho_{i,p}\neq1$ which implies that $\mathrm{CR}_{i}^{\sigma}<w_{i}\times\sigma_{i}$. Hence, an asset's contribution to portfolio volatility will almost always be less than its standalone contribution to portfolio volatility.
+2.  $x_{i}\times\sigma_{i}=$ standalone contribution to portfolio volatility, which ignores correlation effects with other assets. In the typical situation, $\rho_{i,p}\neq1$ which implies that $\mathrm{CR}_{i}^{\sigma}<x_{i}\times\sigma_{i}$. Hence, an asset's contribution to portfolio volatility will almost always be less than its standalone contribution to portfolio volatility.
 3.  $\mathrm{CR}_{i}^{\sigma}=x_{i}\times\sigma_{i}$ only when $\rho_{i,p}(\mathbf{x})=1$. That is, an asset's contribution to portfolio volatility is equal to its standalone contribution only when its return is perfectly correlated with the portfolio return.
 4.  If all assets are perfectly correlated (i.e., $\rho_{ij}=1$ for all $i$ and $j$) then all asset contributions to portfolio volatility are equal their standalone contributions, $x_{i}\times\sigma_{i}$, and $\sigma_{p}(\mathbf{x})=x_{1}\sigma_{1}+x_{2}\sigma_{2}+\cdots+x_{N}\sigma_{N}$. This is the risk decomposition that would occur if there are no diversification effects. 
 :::
@@ -807,7 +810,7 @@ $$
 \sigma_{1}^{2} & \sigma_{12} & \cdots & \sigma_{1n}\\
 \sigma_{12} & \sigma_{2}^{2} & \cdots & \sigma_{2n}\\
 \vdots & \vdots & \ddots & \vdots\\
-\sigma_{1n} & \sigma_{n2} & \cdots & \sigma_{n}^{2}
+\sigma_{1n} & \sigma_{2n} & \cdots & \sigma_{n}^{2}
 \end{array}\right)\left(\begin{array}{c}
 x_{1}\\
 x_{2}\\
@@ -822,19 +825,21 @@ x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}
 $$
 This expression is the covariance between the return on asset 1, $R_{1}$,
 and the return on the portfolio, $R_{p}(\mathbf{x})$:
+$$
 \begin{eqnarray*}
 \mathrm{cov}(R_{1},R_{p}(\mathbf{x})) & = & \mathrm{cov}(R_{1},x_{1}R_{1}+x_{2}R_{2}+\cdots+x_{n}R_{n})\\
- & = & \mathrm{cov}(R_{1},x_{1}R_{1})+\mathrm{cov}(R_{1},x_{1}R_{1})+\cdots+\mathrm{cov}(R_{1},x_{n}R_{n})\\
+ & = & \mathrm{cov}(R_{1},x_{1}R_{1})+\mathrm{cov}(R_{1},x_{2}R_{2})+\cdots+\mathrm{cov}(R_{1},x_{n}R_{n})\\
  & = & x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}\\
  & = & \sigma_{1,p}(\mathbf{x})
 \end{eqnarray*}
+$$
 Then I can re-write @eq-RiskBudgetVolMCR2 for $i=1$ as
 $$
 \mathrm{MCR}_{1}^{\sigma}=\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{1}}{\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{p}(\mathbf{x})}
 $$ {#eq-RiskBudgetMCR1}
 
 Define the correlation between the return on asset 1 and the return
-on the portfoio as
+on the portfolio as
 $$
 \rho_{1,p}(\mathbf{x}) = \mathrm{corr}(R_{1},R_{p}(\mathbf{x}))=\frac{\mathrm{cov}(R_{1},R_{p}(\mathbf{x}))}{\sigma_{1}\sigma_{p}(\mathbf{x})}=\frac{\sigma_{1,p}(\mathbf{x})}{\sigma_{1}\sigma_{p}(\mathbf{x})}
 $$ {#eq-RiskBudgetCorrelation}
@@ -1021,11 +1026,10 @@ same marginal contribution to portfolio volatility. This has to be
 the case, otherwise you could rebalance the portfolio and lower the
 volatility. To see this, suppose $\mathrm{MCR}_{i}^{\sigma}>c$ for
 some asset $i$. Then you could lower portfolio volatility by reducing
-the allocation to asset $i$ and increasing the allocation to any
-other asset in the portfolio. Similarly, if $\mathrm{MCR}_{i}^{\sigma}<c$
-you could lower portfolio volatility by increasing the allocation to
-asset $i$ and decreasing the allocation to any other asset in the
-portfolio. 
+the allocation to asset $i$ and increasing the allocation to an asset $j$ with 
+$\mathrm{MCR}_{j}^{\sigma}< \mathrm{MCR}_{i}^{\sigma}$ (and the reverse for $\mathrm{MCR}_{i}^{\sigma}<c$).
+Since the weighted average of the MCRs equals $c=\sigma_p$, such a $j$ always exists.
+ 
 
 ::: {#exm-volatility-risk-budgeting-for-the-global-minimum-variance-portfolio .example name="Volatility risk budgeting for the global minimum variance portfolio"}
 
@@ -1088,17 +1092,17 @@ Let $\mathbf{R} = (R_B,R_S)'$. The GWN model in matrix form is:
 
 $$
 \begin{aligned}
-\mathbf{R} & \sim N(\mu, \Sigma) \\
-\mu & = \begin{pmatrix} \mu_B \\ \mu_S \end{pmatrix}, ~ \begin{pmatrix} \sigma_B^2 & \sigma_{BS} \\ \sigma_{BS} & \sigma_S^2 \end{pmatrix}.
+\mathbf{R} & \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma}) \\
+\boldsymbol{\mu} & = \begin{pmatrix} \mu_B \\ \mu_S \end{pmatrix}, ~ \boldsymbol{\Sigma} = \begin{pmatrix} \sigma_B^2 & \sigma_{BS} \\ \sigma_{BS} & \sigma_S^2 \end{pmatrix}.
 \end{aligned}
 $$
 
-### Defining Risk Parity Portfoliofolio
+### Defining Risk Parity Portfolios
 
-The idea behind risk parity is to use the risk budgeting information for a portfolio to create a long only portfolio with equal risk contributions. To illustrate, consider a two asset stock and bond portfolio with return $R_p = x_B R_B + X_S R_S$. Using Euler's Theorem I can decompose portfolio volatility $\sigma_p=\sqrt{\mathbf{x}'\Sigma \mathbf{x}}$ as:
+The idea behind risk parity is to use the risk budgeting information for a portfolio to create a long only portfolio with equal risk contributions. To illustrate, consider a two asset stock and bond portfolio with return $R_p = x_B R_B + x_S R_S$. Using Euler's Theorem I can decompose portfolio volatility $\sigma_p=\sqrt{\mathbf{x}'\Sigma \mathbf{x}}$ as:
 
 $$
-\sigma_p = x_B \frac{\partial \sigma_p}{\partial x_B} + x_S \frac{\partial \sigma_p}{\partial x_B} = \mathrm{CR}_B + \mathrm{CR}_S.
+\sigma_p = x_B \frac{\partial \sigma_p}{\partial x_B} + x_S \frac{\partial \sigma_p}{\partial x_S} = \mathrm{CR}_B + \mathrm{CR}_S.
 $$
 
 In the risk parity portfolio I find $x_B>0$ and $x_S>0$ such that $\mathrm{CR}_B = \mathrm{CR}_S$ and $x_B+x_S=1$. To do this I can utilize the $x-\sigma-\rho$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$:
@@ -1170,7 +1174,7 @@ $$
 
 4. With inverse volatility weighting, you see that an asset's weight is inversely related to its volatility. This means that highly volatile assets like stocks receive small weights, and mildly volatile assets like bonds receive large weights. Notice that a RP portfolio becomes an equally weighted portfolio when $\sigma_B = \sigma_S$. 
 
-5. Inverse volatility weighting of assets (and then normalized so weights sum to 1) is a common way to form a RP portfolio as it is easy to do (just need estimates of volatility). However, for a portfolio of more than two assets inverse volatility weighting to form a RP portfolio works only when all assets are uncorrelated. 
+5. Inverse volatility weighting of assets (and then normalized so weights sum to 1) is a common way to form a RP portfolio as it is easy to do (just need estimates of volatility). However, for a portfolio of more than two assets inverse volatility weighting to form a RP portfolio works only when all assets are uncorrelated or when all pairwise correlations are equal. 
 
 6. I can also determine the RP portfolio weights using the $x-\beta-\sigma$ decomposition of $\mathrm{CR}_B$ and $\mathrm{CR}_S$: 
 
@@ -1179,7 +1183,7 @@ $$
 \mathrm{CR}_B &= x_B \beta_{Bp} \sigma_p,\\
 \mathrm{CR}_S &= x_S \beta_{Sp} \sigma_p,\\
 \beta_{Bp} &= \frac{\mathrm{cov}(R_B,R_p)}{\mathrm{var}(R_p)} = \frac{\sigma_{Bp}}{\sigma_p^2},\\
-\beta_{Bp} &= \frac{\mathrm{cov}(R_S,R_p)}{\mathrm{var}(R_p)} = \frac{\sigma_{Sp}}{\sigma_p^2}.
+\beta_{Sp} &= \frac{\mathrm{cov}(R_S,R_p)}{\mathrm{var}(R_p)} = \frac{\sigma_{Sp}}{\sigma_p^2}.
 \end{aligned}
 $$
 
