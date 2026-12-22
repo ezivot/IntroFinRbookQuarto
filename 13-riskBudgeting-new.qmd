@@ -389,9 +389,10 @@ $$
 ::: {#exm-two-asset-example .example name="Two asset example"}
 
 For a two asset portfolio I have: 
-\begin{eqnarray*}
-\sigma_{p}(\mathbf{x})=(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2} & = & \left(x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}+2x_{1}x_{2}\sigma_{12}\right)^{1/2},\\
-\boldsymbol{\Sigma} \mathbf{x} & \mathbf{=} & \left(\begin{array}{cc}
+$$
+\begin{aligned}
+\sigma_{p}(\mathbf{x})=(\mathbf{x}^{\prime}\boldsymbol{\Sigma} \mathbf{x})^{1/2} &= \left(x_{1}^{2}\sigma_{1}^{2}+x_{2}^{2}\sigma_{2}^{2}+2x_{1}x_{2}\sigma_{12}\right)^{1/2},\\
+\boldsymbol{\Sigma} \mathbf{x} &\mathbf{=} \left(\begin{array}{cc}
 \sigma_{1}^{2} & \sigma_{12}\\
 \sigma_{12} & \sigma_{2}^{2}
 \end{array}\right)\left(\begin{array}{c}
@@ -401,30 +402,35 @@ x_{2}
 x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\\
 x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}
 \end{array}\right),\\
-\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})} & = & \left(\begin{array}{c}
+\frac{\boldsymbol{\Sigma} \mathbf{x}}{\sigma_{p}(\mathbf{x})} &= \left(\begin{array}{c}
 \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})\\
 \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})
 \end{array}\right),
-\end{eqnarray*}
+\end{aligned}
+$$
 so that
-\begin{eqnarray*}
-\mathrm{MCR}_{1}^{\sigma} & = & \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
-\mathrm{MCR}_{2}^{\sigma} & = & \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}).
-\end{eqnarray*}
+$$
+\begin{aligned}
+\mathrm{MCR}_{1}^{\sigma} &= \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
+\mathrm{MCR}_{2}^{\sigma} &= \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}).
+\end{aligned}
+$$
 Then
 $$
-\begin{eqnarray*}
-\mathrm{MCR}_{1}^{\sigma} & = & \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
-\mathrm{MCR}_{2}^{\sigma} & = & \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
-\mathrm{CR}_{1}^{\sigma} & = & x_{1}\times\left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
-\mathrm{CR}_{2}^{\sigma} & = & x_{2}\times\left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),
-\end{eqnarray*}
+\begin{aligned}
+\mathrm{MCR}_{1}^{\sigma} &= \left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
+\mathrm{MCR}_{2}^{\sigma} &= \left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
+\mathrm{CR}_{1}^{\sigma} &= x_{1}\times\left(x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),\\
+\mathrm{CR}_{2}^{\sigma} &= x_{2}\times\left(x_{2}\sigma_{2}^{2}+x_{1}\sigma_{12}\right)/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}(\mathbf{x}),
+\end{aligned}
 $$
 and
-\begin{eqnarray*}
-\mathrm{PCR}_{1}^{\sigma} & = & \mathrm{CR}_{1}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}),\\
-\mathrm{PCR}_{2}^{\sigma} & = & \mathrm{CR}_{2}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}).
-\end{eqnarray*}
+$$
+\begin{aligned}
+\mathrm{PCR}_{1}^{\sigma} &= \mathrm{CR}_{1}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{1}^{2}\sigma_{1}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}),\\
+\mathrm{PCR}_{2}^{\sigma} &= \mathrm{CR}_{2}^{\sigma}/\sigma_{p}(\mathbf{x})=\left(x_{2}^{2}\sigma_{2}^{2}+x_{1}x_{2}\sigma_{12}\right)/\sigma_{p}^{2}(\mathbf{x}).
+\end{aligned}
+$$
 Notice that risk decomposition from Euler's theorem above is the same
 decomposition I motivated at the beginning of the chapter. 
 \hfill{}$\blacksquare$
@@ -461,12 +467,13 @@ $$
 \mathrm{PCR}_{i}^{\mathrm{VaR}}  =x_{i}\times W_{0}\times\left(\mu_{i}+\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)/\left(W_{0}\times\left(\mu_{p}(\mathbf{x})+\sigma_{p}(\mathbf{x})\times q_{\alpha}^{Z}\right)\right).
 $$ {#eq-RiskBudgetVaRPCR}
 
-It is often common practice to set $\boldsymbol{\mu}=\mathbf{0}$ when computing $\mathrm{VaR}_{p,\alpha}(\mathbf{x})$ especially for short time horizons such as a day. In this case, $$
-\begin{eqnarray*}
-\mathrm{MCR}_{i}^{\mathrm{VaR}} & = & -W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{MCR}_{i}^{\sigma},\\
-\mathrm{CR}_{i}^{\mathrm{VaR}} & = & -x_{i}\times W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{CR}_{i}^{\sigma},\\
-\mathrm{PCR}_{i}^{\mathrm{VaR}} & = & x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x)}}=\mathrm{PCR}_{i}^{\sigma},
-\end{eqnarray*}
+It is often common practice to set $\boldsymbol{\mu}=\mathbf{0}$ when computing $\mathrm{VaR}_{p,\alpha}(\mathbf{x})$ especially for short time horizons such as a day. In this case, 
+$$
+\begin{aligned}
+\mathrm{MCR}_{i}^{\mathrm{VaR}} &= -W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{MCR}_{i}^{\sigma},\\
+\mathrm{CR}_{i}^{\mathrm{VaR}} &= -x_{i}\times W_{0}\times\left(\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}(\mathbf{x)}}\times q_{\alpha}^{Z}\right)\propto\mathrm{CR}_{i}^{\sigma},\\
+\mathrm{PCR}_{i}^{\mathrm{VaR}} &= x_{i}\times\frac{\left(\boldsymbol{\Sigma} \mathbf{x}\right)_{i}}{\sigma_{p}^{2}(\mathbf{x)}}=\mathrm{PCR}_{i}^{\sigma},
+\end{aligned}
 $$
 and you see that the portfolio normal VaR risk decompositions above
 give the same information as the portfolio volatility risk decompositions
@@ -826,12 +833,12 @@ $$
 This expression is the covariance between the return on asset 1, $R_{1}$,
 and the return on the portfolio, $R_{p}(\mathbf{x})$:
 $$
-\begin{eqnarray*}
-\mathrm{cov}(R_{1},R_{p}(\mathbf{x})) & = & \mathrm{cov}(R_{1},x_{1}R_{1}+x_{2}R_{2}+\cdots+x_{n}R_{n})\\
- & = & \mathrm{cov}(R_{1},x_{1}R_{1})+\mathrm{cov}(R_{1},x_{2}R_{2})+\cdots+\mathrm{cov}(R_{1},x_{n}R_{n})\\
- & = & x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}\\
- & = & \sigma_{1,p}(\mathbf{x})
-\end{eqnarray*}
+\begin{aligned}
+\mathrm{cov}(R_{1},R_{p}(\mathbf{x})) &= \mathrm{cov}(R_{1},x_{1}R_{1}+x_{2}R_{2}+\cdots+x_{n}R_{n})\\
+ &= \mathrm{cov}(R_{1},x_{1}R_{1})+\mathrm{cov}(R_{1},x_{2}R_{2})+\cdots+\mathrm{cov}(R_{1},x_{n}R_{n})\\
+ &= x_{1}\sigma_{1}^{2}+x_{2}\sigma_{12}+\cdots+x_{n}\sigma_{1n}\\
+ &= \sigma_{1,p}(\mathbf{x})
+\end{aligned}
 $$
 Then I can re-write @eq-RiskBudgetVolMCR2 for $i=1$ as
 $$
