@@ -1,6 +1,6 @@
 # Statistical Analysis of Portfolios {#sec-Statistical-Analysis-of-Portfolios}
 
-Updated: December 5, 2026
+Updated: December 22, 2026
 
 Copyright © Eric Zivot 2026
 
