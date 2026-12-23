@@ -287,10 +287,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header>
 
-<p>Updated: December 5, 2026</p>
+<p>Updated: December 22, 2026</p>
 <p>Copyright © Eric Zivot 2026</p>
-<p>In <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> I introduced mean-variance portfolio theory in the context of simple portfolios with two risky assets and a safe asset. The theory presented assumed that investors know the true expected returns, variances, and correlations between returns (i.e., the parameters of the GWN model of returns). Of course, the real world implementation of mean-variance portfolio theory requires investors to estimate expected returns, variances, and correlations. In this chapter I explore the implications of estimation errors in the parameters of the GWM for asset returns for the application of mean-variance portfolio theory. The quantification of estimation error in mean-variance portfolio analysis is novel and under appreciated by many practitioners, and provides insights into some pitfalls in the practical application of mean-variance portfolio theory. Because mean-variance portfolios are functions of GWN model parameters, I use tools for the statistical analysis of functions of GWN model parameters presented in <a href="08-bootstrap-new.html"><span>Chapter&nbsp;8</span></a> throughout this chapter.</p>
-<p>The R packages used in this chapter are <strong>boot</strong>, <strong>bootstrap</strong>, <strong>car</strong>, <strong>ellipse</strong>, <strong>introcompfinr</strong>, <strong>mvtnorm</strong>, and <strong>PerformanceAnalytics</strong>. Have these packages installed and loaded in R before replicating the chapter examples.</p>
+<p>In <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> I introduced mean-variance portfolio theory in the context of simple portfolios with two risky assets and a safe asset. The theory presented assumed that investors know the true expected returns, variances, and correlations between returns (i.e., the parameters of the GWN model of returns). Of course, the real world implementation of mean-variance portfolio theory requires investors to estimate expected returns, variances, and correlations. In this chapter I explore the implications of estimation errors in the parameters of the GWN model for asset returns for the application of mean-variance portfolio theory. The quantification of estimation error in mean-variance portfolio analysis is novel and under appreciated by many practitioners, and provides insights into some pitfalls in the practical application of mean-variance portfolio theory. Because mean-variance portfolios are functions of GWN model parameters, I use tools for the statistical analysis of functions of GWN model parameters presented in <a href="08-bootstrap-new.html"><span>Chapter&nbsp;8</span></a> throughout this chapter.</p>
+<p>The R packages used in this chapter are <strong>boot</strong>, <strong>bootstrap</strong>, <strong>car</strong>, <strong>ellipse</strong>, <strong>introcompfinr</strong>, <strong>mvtnorm</strong>, and <strong>PerformanceAnalytics</strong>. Make sure these packages are installed and loaded in R before replicating the chapter examples.</p>
 <section id="portfolios-of-two-risky-assets" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="portfolios-of-two-risky-assets"><span class="header-section-number">14.1</span> Portfolios of Two Risky Assets</h2>
 <p> Most of the issues involved with the statistical analysis of portfolios can be illustrated in the simple case of a two asset portfolio. Let <span class="math inline">\(R_{A}\)</span> and <span class="math inline">\(R_{B}\)</span> denote the simple returns on two risky assets and assume these returns are characterized by the GWN model: <span id="eq-StatisticalGWNmodel"><span class="math display">\[
@@ -320,13 +320,13 @@ R_{B}
 \end{array}\right).
 \]</span> A portfolio with weight vector <span class="math inline">\(\mathbf{x}=(x_{A},x_{B})^{\prime}\)</span> has return <span class="math inline">\(R_{p}=\mathbf{x}^{\prime}\mathbf{R}=x_{A}R_{A}+x_{B}R_{B}\)</span> which is also described by the GWN model: <span class="math display">\[\begin{eqnarray*}
 R_{p} &amp; \sim &amp; N(\mu_{p},\,\sigma_{p}^{2}),\\
-\mu_{p} &amp; = &amp; \mathbf{x}^{\prime}\mu=x_{A}\mu_{A}+x_{B}\mu_{B},\\
-\sigma_{p}^{2} &amp; = &amp; \mathbf{x}^{\prime}\mathbf{\varSigma}\mathbf{x}=x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+2x_{A}x_{B}\sigma_{AB}.
+\mu_{p} &amp; = &amp; \mathbf{x}^{\prime}\boldsymbol{\mu}=x_{A}\mu_{A}+x_{B}\mu_{B},\\
+\sigma_{p}^{2} &amp; = &amp; \mathbf{x}^{\prime}\boldsymbol{\Sigma}\mathbf{x}=x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+2x_{A}x_{B}\sigma_{AB}.
 \end{eqnarray*}\]</span> I assume that <span class="math inline">\(\{\mathbf{r}_{t}\}_{t=1}^{T}\)</span> is the observed sample of asset returns of size <span class="math inline">\(T\)</span>, where <span class="math inline">\(\mathbf{r}_{t}=(r_{At},r_{Bt})^{\prime}\)</span>, is generated from the GWN model <a href="#eq-StatisticalGWNmodel">Equation&nbsp;<span>14.1</span></a> from which I create the sample portfolio returns <span class="math inline">\(r_{p,t}=\mathbf{x}^{\prime}\mathbf{r}_{t}=x_{A}r_{At}+x_{B}r_{Bt}\)</span>. I assume that the portfolio weight vector <span class="math inline">\(\mathbf{x}\)</span> remains fixed over the observed sample and that the portfolio is rebalanced every period to maintain the fixed weights.</p>
 <p>The true GWN model parameters are unknown in practice and must be estimated from the observed data. As described in <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a>, the GWN model parameters are estimated using the sample statistics: <span id="eq-StatisticalGWNestimatesAssets"><span class="math display">\[
 \begin{aligned}
 &amp; \hat{\mu}_{i}=\frac{1}{T}\sum_{t=1}^{T}r_{it},\,\hat{\sigma}_{i}^{2}=\frac{1}{T-1}\sum_{t=1}^{T}(r_{it}-\hat{\mu}_{i})^{2}, \nonumber \\
-&amp; \hat{\sigma}_{i}=\sqrt{\hat{\sigma}_{i}^{2}},\,\hat{\sigma}_{ij}^{2}=\frac{1}{T-1}\sum_{t=1}^{T}(r_{it}-\hat{\mu}_{i})(r_{jt}-\hat{\mu}_{j}).
+&amp; \hat{\sigma}_{i}=\sqrt{\hat{\sigma}_{i}^{2}},\,\hat{\sigma}_{ij}=\frac{1}{T-1}\sum_{t=1}^{T}(r_{it}-\hat{\mu}_{i})(r_{jt}-\hat{\mu}_{j}).
 \end{aligned}
 \tag{14.2}\]</span></span> These estimates are consistent, asymptotically normally distributed, and have estimation errors which can be quantified by standard error formulas:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p><span id="eq-StatisticalGWNseAssets"><span class="math display">\[
@@ -352,12 +352,12 @@ R_{p} &amp; \sim &amp; N(\mu_{p},\,\sigma_{p}^{2}),\\
 \end{eqnarray*}\]</span> The proof of the equivalence of <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span> in <a href="#eq-StatisticalGWNestimatesPortfolioVar">Equation&nbsp;<span>14.7</span></a> with <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span> in <a href="#eq-StatisticalGWNestimatesPortfolio">Equation&nbsp;<span>14.4</span></a> is left as an end-of-chapter exercise.</p>
 <p>The standard errors of <span class="math inline">\(\hat{\mu}_{p}\)</span> and <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span> can also be directly calculated from <a href="#eq-StatisticalGWNestimatesPortfolioMu">Equation&nbsp;<span>14.6</span></a> and <a href="#eq-StatisticalGWNestimatesPortfolioVar">Equation&nbsp;<span>14.7</span></a>. Consider the calculation for <span class="math inline">\(\mathrm{se}(\hat{\mu}_{p})\)</span>: <span id="eq-StatisticalSEmu"><span class="math display">\[
 \begin{aligned}
-\mathrm{var}(\hat{\mu}_{p}) &amp; =\mathrm{var}(x_{A}\hat{\mu}_{A}+x_{B}\hat{\mu}_{B}) \\ &amp; =x_{A}^{2}\mathrm{var}(\hat{\mu}_{A})+x_{B}^{2}\mathrm{var}(\hat{\mu}_{B})+2x_{A}x_{B}\mathrm{cov}(\hat{\mu}_{A},\hat{\mu}_{B})..
+\mathrm{var}(\hat{\mu}_{p}) &amp; =\mathrm{var}(x_{A}\hat{\mu}_{A}+x_{B}\hat{\mu}_{B}) \\ &amp; =x_{A}^{2}\mathrm{var}(\hat{\mu}_{A})+x_{B}^{2}\mathrm{var}(\hat{\mu}_{B})+2x_{A}x_{B}\mathrm{cov}(\hat{\mu}_{A},\hat{\mu}_{B}).
 \end{aligned}
-\tag{14.8}\]</span></span> In chapter <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a> it was shown that <span class="math display">\[
+\tag{14.8}\]</span></span> In <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a> I showed that <span class="math display">\[
 \mathrm{var}(\hat{\mu}_{A})=\frac{\sigma_{A}^{2}}{T},\,\mathrm{var}(\hat{\mu}_{B})=\frac{\sigma_{B}^{2}}{T},\, \mathrm{cov}(\hat{\mu}_{A},\hat{\mu}_{B})=\frac{\sigma_{AB}}{T}.
 \]</span> Then <a href="#eq-StatisticalSEmu">Equation&nbsp;<span>14.8</span></a> can be rewritten as: <span class="math display">\[\begin{eqnarray*}
-\mathrm{var}(\hat{\mu}_{p}) &amp; = &amp; x_{A}\frac{\sigma_{A}^{2}}{T}+x_{B}\frac{\sigma_{B}^{2}}{T}+2x_{A}x_{B}\frac{\sigma_{AB}}{T}\\
+\mathrm{var}(\hat{\mu}_{p}) &amp; = &amp; x_{A}^2\frac{\sigma_{A}^{2}}{T}+x_{B}^2\frac{\sigma_{B}^{2}}{T}+2x_{A}x_{B}\frac{\sigma_{AB}}{T}\\
 &amp; = &amp; \frac{1}{T}\left(x_{A}^{2}\sigma_{A}^{2}+x_{B}^{2}\sigma_{B}^{2}+2x_{A}x_{B}\sigma_{AB}\right)\\
 &amp; = &amp; \frac{\sigma_{p}^{2}}{T}.
 \end{eqnarray*}\]</span> Hence, <span class="math display">\[
@@ -370,7 +370,7 @@ R_{p} &amp; \sim &amp; N(\mu_{p},\,\sigma_{p}^{2}),\\
 &amp;   +2x_{A}^{2}x_{B}^{2}\mathrm{cov}(\hat{\sigma}_{A}^{2},\hat{\sigma}_{B}^{2})+4x_{A}^{3}x_{B}\mathrm{cov}(\hat{\sigma}_{A}^{2},\hat{\sigma}_{AB})\nonumber \\
 &amp;   +4x_{A}x_{B}^{3}\mathrm{cov}(\hat{\sigma}_{B}^{2},\hat{\sigma}_{AB})\nonumber
 \end{aligned}
-\tag{14.9}\]</span></span> With a CLT approximation and much tedious calculation it can be shown that <a href="#eq-StatisticalHorrificFormula">Equation&nbsp;<span>14.9</span></a> is equal to the square of <span class="math inline">\(\mathrm{se}(\hat{\sigma}_{p}^{2})\)</span> given in <a href="#eq-StatisticalGWNsePortfolio">Equation&nbsp;<span>14.5</span></a>. Obviously, the method of computing standard errors for <span class="math inline">\(\hat{\mu}_{p}\)</span> and <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span> directly from the GWN model estimates computed from the sample portfolio returns is much easier than the indirect calculations based on the individual asset estimates, especially for <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span>.</p>
+\tag{14.9}\]</span></span> With a CLT approximation and much tedious calculation I can show that <a href="#eq-StatisticalHorrificFormula">Equation&nbsp;<span>14.9</span></a> is equal to the square of <span class="math inline">\(\mathrm{se}(\hat{\sigma}_{p}^{2})\)</span> given in <a href="#eq-StatisticalGWNsePortfolio">Equation&nbsp;<span>14.5</span></a>. Obviously, the method of computing standard errors for <span class="math inline">\(\hat{\mu}_{p}\)</span> and <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span> directly from the GWN model estimates computed from the sample portfolio returns is much easier than the indirect calculations based on the individual asset estimates, especially for <span class="math inline">\(\hat{\sigma}_{p}^{2}\)</span>.</p>
 <div id="exm-example-data-for-two-risky-asset-portfolio" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 14.1 (Example data for two risky asset portfolio) </strong></span><a href="10-introductionPortfolioTheory-new.html#tbl-TableExampleData">Table&nbsp;<span>10.1</span></a> from <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a> gives annual return distribution parameters for two hypothetical assets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. I use this distribution but re-scale the values to represent a monthly return distribution. Asset <span class="math inline">\(A\)</span> is the high risk asset with a monthly return of <span class="math inline">\(\mu_{A}=1.46\%\)</span> and monthly standard deviation of <span class="math inline">\(\sigma_{A}=7.45\%\)</span>. Asset B is a lower risk asset with monthly return <span class="math inline">\(\mu_{B}=0.458\%\)</span> and monthly standard deviation of <span class="math inline">\(\sigma_{B}=3.32\%\)</span>. The assets are assumed to be slightly negatively correlated with correlation coefficient <span class="math inline">\(\rho_{AB}=-0.164\)</span>. Given the standard deviations and the correlation, the covariance can be determined from <span class="math inline">\(\sigma_{AB}=\rho_{AB}\sigma_{A}\sigma_{B}=-0.0004\)</span>. In R, these GWN model parameters are created using:</p>
 <div class="cell">
@@ -546,7 +546,7 @@ R_{p} &amp; \sim &amp; N(\mu_{p},\,\sigma_{p}^{2}),\\
 <p>You see that <span class="math inline">\((\hat{\sigma}_{B},\hat{\mu}_{B})\)</span> is fairly close to <span class="math inline">\((\sigma_{B},\mu_{B})\)</span> but that <span class="math inline">\((\hat{\sigma}_{A},\hat{\mu}_{A})\)</span> is quite far above <span class="math inline">\((\sigma_{A},\mu_{A})\)</span> and <span class="math inline">\((\hat{\sigma}_{P},\hat{\mu}_{P})\)</span> is moderately far above <span class="math inline">\((\sigma_{P},\mu_{P})\)</span>. The large positive estimation errors in <span class="math inline">\(\hat{\mu}_{P}\)</span> and <span class="math inline">\(\hat{\mu}_{A}\)</span> greatly overstate the risk-return characteristics of the equally weighted portfolio and asset A. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <p>To illustrate estimation error in the risk return diagram, the individual 95% confidence intervals for <span class="math inline">\(\mu_{i}\)</span> and <span class="math inline">\(\sigma_{i}\)</span> could be superimposed on the plot as rectangles centered at the pairs <span class="math inline">\((\hat{\sigma}_{i},\hat{\mu}_{i})\)</span>. However, the probability that these rectangles contain the true pairs <span class="math inline">\((\sigma_{i},\mu_{i})\)</span> is not equal to 95% because the confidence intervals for <span class="math inline">\(\mu_{i}\)</span> are created independently from the confidence intervals for <span class="math inline">\(\sigma_{i}\)</span>. To create a joint confidence set that cover the pair <span class="math inline">\((\sigma_{i},\mu_{i})\)</span> with probability 95% requires knowing the joint probability distribution of <span class="math inline">\((\hat{\sigma}_{i},\hat{\mu}_{i})\)</span>.</p>
-<p>In <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a>, it was shown that in the GWN model: <span id="eq-StatisticalJointPdf"><span class="math display">\[
+<p>In <a href="07-GWNModelEstimation-new.html"><span>Chapter&nbsp;7</span></a>, I showned that in the GWN model: <span id="eq-StatisticalJointPdf"><span class="math display">\[
 \left(\begin{array}{c}
 \hat{\sigma}_{i}\\
 \hat{\mu}_{i}
@@ -560,7 +560,7 @@ R_{p} &amp; \sim &amp; N(\mu_{p},\,\sigma_{p}^{2}),\\
 \tag{14.10}\]</span></span> for large enough <span class="math inline">\(T\)</span>. Hence, <span class="math inline">\(\hat{\sigma}_{i}\)</span> and <span class="math inline">\(\hat{\mu}_{i}\)</span> are (asymptotically) jointly normally distributed and <span class="math inline">\(\mathrm{cov}(\hat{\sigma}_{i},\hat{\mu}_{i})=0\)</span> which implies that they are also independent. Let <span class="math inline">\(\theta=(\sigma_{i},\mu_{i})^{\prime},\,\)</span><span class="math inline">\(\hat{\theta}=(\hat{\sigma}_{i},\hat{\mu}_{i})^{\prime}\)</span> and <span class="math inline">\(\mathbf{V}=\mathrm{diag}(\mathrm{se}(\hat{\sigma}_{i})^{2},\mathrm{se}(\hat{\mu}_{i})^{2})\)</span>. Then <a href="#eq-StatisticalJointPdf">Equation&nbsp;<span>14.10</span></a> can be expressed as <span class="math inline">\(\hat{\theta}\sim N(\theta,\,\mathbf{V})\)</span>. It follows that the quadratic form</p>
 <p><span class="math display">\[
 \left(\hat{\theta}-\theta\right)^{\prime}\mathbf{V}^{-1}\left(\hat{\theta}-\theta\right) = \left( \frac{\hat{\sigma}_{i}-\sigma_{i}}{\mathrm{se}(\hat{\sigma}_{i})} \right)^2 + \left( \frac{\hat{\mu}_{i}-\mu_{i}}{\mathrm{se}(\hat{\mu}_{i})} \right)^2
-\]</span> is distributed as a <span class="math inline">\(\chi^{2}(2)\)</span> random variable as it is the sum of two independent standard normal variables. As a result,<br>
+\]</span> is distributed as a <span class="math inline">\(\chi^{2}(2)\)</span> random variable as it is the sum of the squares of two independent standard normal variables. As a result,<br>
 <span id="eq-StatisticalJointCI"><span class="math display">\[
 Pr\left\{ \left(\hat{\theta}-\theta\right)^{\prime}
 \mathbf{V}^{-1}\left(\hat{\theta}-\theta\right)\leq q_{.95}^{\chi^{2}(2)}\right\}  
@@ -754,7 +754,7 @@ x_{A}^{\min}=\frac{\sigma_{B}^{2}-\sigma_{AB}}{\sigma_{A}^{2}+\sigma_{B}^{2}-2\s
 \sigma_{p,\mathrm{min}}^{2} &amp; = &amp; \left(x_{A}^{\mathrm{min}}\right)^{2}\sigma_{A}^{2}+\left(x_{B}^{\mathrm{min}}\right)^{2}\sigma_{B}^{2}+2x_{A}^{\mathrm{min}}x_{B}^{\mathrm{min}}\sigma_{AB}.
 \end{eqnarray*}\]</span></p>
 <p>The estimated global minimum variance portfolio weights are then <span id="eq-StatisticalGlobalMinHat"><span class="math display">\[
-\hat{x}_{A}^{\min}=\frac{\hat{\sigma}_{B}^{2}-\hat{\sigma}_{AB}}{\hat{\sigma}_{A}^{2}+\hat{\sigma}{}_{B}^{2}-2\hat{\sigma}_{AB}},~x_{B}^{\min}=1-\hat{x}{}_{A}^{\min}=\frac{\hat{\sigma}{}_{A}^{2}-\hat{\sigma}{}_{AB}}{\hat{\sigma}_{A}^{2}+\hat{\sigma}_{B}^{2}-2\hat{\sigma}{}_{AB}}.
+\hat{x}_{A}^{\min}=\frac{\hat{\sigma}_{B}^{2}-\hat{\sigma}_{AB}}{\hat{\sigma}_{A}^{2}+\hat{\sigma}{}_{B}^{2}-2\hat{\sigma}_{AB}},~\hat{x}_{B}^{\min}=1-\hat{x}{}_{A}^{\min}=\frac{\hat{\sigma}{}_{A}^{2}-\hat{\sigma}{}_{AB}}{\hat{\sigma}_{A}^{2}+\hat{\sigma}_{B}^{2}-2\hat{\sigma}{}_{AB}}.
 \tag{14.13}\]</span></span> From <a href="#eq-StatisticalGlobalMinHat">Equation&nbsp;<span>14.13</span></a> you see that estimation error in the global minimum variance weights is related to estimation error in the asset variances and the covariance in a complicated nonlinear way. However, the estimation error does not depend on estimation error in the expected returns. The estimated expected returns and variance of the global minimum variance portfolio are <span id="eq-StatisticalGlobalMinMuHat"><span class="math display">\[
 \hat{\mu}_{p,\mathrm{min}} = \hat{x}{}_{A}^{\mathrm{min}}\hat{\mu}_{A}+\hat{x}{}_{B}^{\mathrm{min}}\hat{\mu}_{B},
 \tag{14.14}\]</span></span> <span id="eq-StatisticalGlobalMinSig2Hat"><span class="math display">\[
@@ -965,7 +965,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 </section>
 <section id="statistical-properties-of-the-sharpe-ratio" class="level3" data-number="14.1.5">
 <h3 data-number="14.1.5" class="anchored" data-anchor-id="statistical-properties-of-the-sharpe-ratio"><span class="header-section-number">14.1.5</span> Statistical properties of the Sharpe ratio</h3>
-<p>Let <span class="math inline">\(r_{f}\)</span> denote the rate of return on a risk free asset with maturity equal to the investment horizon of the return <span class="math inline">\(R_{i}\)</span> on risky asset <span class="math inline">\(i\)</span>. Recall from <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the Shapre ratio of asset <span class="math inline">\(i\)</span> is defined as <span class="math display">\[
+<p>Let <span class="math inline">\(r_{f}\)</span> denote the rate of return on a risk free asset with maturity equal to the investment horizon of the return <span class="math inline">\(R_{i}\)</span> on risky asset <span class="math inline">\(i\)</span>. Recall from <a href="10-introductionPortfolioTheory-new.html"><span>Chapter&nbsp;10</span></a>, the Sharpe ratio of asset <span class="math inline">\(i\)</span> is defined as <span class="math display">\[
 \mathrm{SR}_{i}=\frac{\mu_{i}-r_{f}}{\sigma_{i}},
 \]</span> and is a measure of risk-adjusted expected return. Graphically in the risk-return diagram, <span class="math inline">\(\mathrm{S}\mathrm{R}_{i}\)</span> is the slope of a straight line from the risk-free rate that passes through the point <span class="math inline">\((\sigma_{i},\mu_{i})\)</span> and represents the risk-return tradeoff of portfolios of the risk-free asset and the risky asset. The estimated Sharpe ratio is <span class="math display">\[
 \widehat{\mathrm{SR}}_{i}=\frac{\hat{\mu}_{i}-r_{f}}{\hat{\sigma}_{i}},
@@ -1017,7 +1017,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 \]</span> the delta method can be used to obtain an analytic standard error for <span class="math inline">\(\widehat{\mathrm{SR}} = \mathrm{SR}(\hat{\boldsymbol{\theta}})\)</span>. It is straightforward to show (see end-of-chapter exercises) that the gradient function is:</p>
 <p><span class="math display">\[
 \mathbf{g}(\boldsymbol{\theta}) = \frac{\partial \mathrm{SR}(\boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \left( \begin{array}{c}
-\frac{-1}{\sigma} \\
+\frac{1}{\sigma} \\
 -(\sigma)^{-2}(\mu - r_f)
 \end{array} \right).
 \]</span></p>
@@ -1055,7 +1055,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 <span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Width       0.535  0.5164</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>The estimated monthly SRs for assets A and B are close to zero, with a large estimated standard errors and a 95% confidence interval containing both negative and positive values. Clearly, the SR is not estimated very well. <span class="math inline">\(\blacksquare\)</span></p>
+<p>The estimated monthly SR for asset A, 0.385, is significantly positive and well-estimated with the 95% confidence interval containing only positive values. The estimated monthly SR for B is close to zero, with a large estimated standard errors and a 95% confidence interval containing both negative and positive values. Clearly, the SR for asset B is not estimated very well. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-applying-the-numerical-delta-method-to-the-sharpe-ratio" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 14.12 (Applying the numerical delta method to the Sharpe Ratio) </strong></span>I first create the named inputs <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> and <span class="math inline">\(\widehat{\mathrm{var}}(\hat{\boldsymbol{\theta}})\)</span> from the GWN model for simple returns:</p>
@@ -1085,7 +1085,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (mu - r.f)/sigma    0.385 0.134 0.123   0.65</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>The numerical delta method estimated standard error exactly matches the analytic standard error. The 95% confidence interval returned by the function <code>deltaMethod()</code> uses the formula <span class="math inline">\(\hat{\theta} \pm 1.96 \times \hat{\mathrm{se}}(\hat{\theta})\)</span> as so is slightly different than the analytic result given above. Using similar computations, The numerical delta method for asset B is</p>
+<p>The numerical delta method estimated standard error exactly matches the analytic standard error. The 95% confidence interval returned by the function <code>deltaMethod()</code> uses the formula <span class="math inline">\(\hat{\theta} \pm 1.96 \times \hat{\mathrm{se}}(\hat{\theta})\)</span> as so is slightly different than the analytic result given above. Using similar computations, the numerical delta method for asset B is</p>
 <div class="cell">
 <pre><code>#&gt;                  Estimate      SE   2.5 % 97.5 %
 #&gt; (mu - r.f)/sigma  -0.0107  0.1291 -0.2638   0.24</code></pre>
@@ -1093,7 +1093,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 <p><span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-delta-method-for-joint-distribution-of-two-shapre-ratios" class="example theorem example">
-<p><span class="theorem-title"><strong>Example 14.13 (Delta method for joint distribution of two Shapre ratios) </strong></span>Let <span class="math inline">\(\boldsymbol{\theta}\)</span> = <span class="math inline">\((\mu_1,\mu_2,\sigma_1,\sigma_2)'\)</span> and define the <span class="math inline">\(2 \times 1\)</span> vector of Sharpe ratios:</p>
+<p><span class="theorem-title"><strong>Example 14.13 (Delta method for joint distribution of two Sharpe ratios) </strong></span>Let <span class="math inline">\(\boldsymbol{\theta}\)</span> = <span class="math inline">\((\mu_A,\mu_B,\sigma_A,\sigma_B)'\)</span> and define the <span class="math inline">\(2 \times 1\)</span> vector of Sharpe ratios:</p>
 <p><span class="math display">\[
 \boldsymbol{\eta} = f(\boldsymbol{\theta}) = \begin{pmatrix} \frac{\mu_A - r_f}{\sigma_A} \\
 \frac{\mu_B - r_f}{\sigma_B} \end{pmatrix} = \begin{pmatrix} \mathrm{SR}_A(\boldsymbol{\theta}) \\
@@ -1102,14 +1102,14 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 <p>so that <span class="math inline">\(\eta_A = \mathrm{SR}_A(\boldsymbol{\theta})\)</span> and <span class="math inline">\(\eta_B = \mathrm{SR}_B(\boldsymbol{\theta})\)</span> where <span class="math inline">\(r_f\)</span> denotes the constant risk-free rate. Consider the <span class="math inline">\(\boldsymbol{\theta} =(\mu_A,\mu_B, \sigma_A, \sigma_B)'\)</span> and <span class="math inline">\(\boldsymbol{\eta} = \mathbf{\mathrm{SR}}(\boldsymbol{\theta})=(\mathrm{SR}_A(\boldsymbol{\theta}), \mathrm{SR}_B(\boldsymbol{\theta}))'\)</span> where <span class="math display">\[
 \mathrm{SR}_A(\boldsymbol{\theta}) = \frac{\mu_A - r_f}{\sigma_A}, ~ \mathrm{SR}_B(\boldsymbol{\theta}) = \frac{\mu_B - r_f}{\sigma_B}.
 \]</span></p>
-<p>Here, I want to use the delta method to get the joint distribution of <span class="math inline">\(\boldsymbol{\eta}\)</span>. Now, using the chain-rule:</p>
-<p><span class="math display">\[\begin{align*}
-\frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \mu_A} &amp; = \sigma_A^{-1}, ~ \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \mu_B} = 0, ~ &amp; \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \sigma_1} = -\sigma_1^{-2}(\mu_1 - r_f), ~ &amp; \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \sigma_2} = 0, \\
-\frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \mu_1} &amp; = 0, ~ \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \mu_2} = \sigma_2^{-1}, ~ &amp; \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \sigma_1} = 0, ~ &amp; \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \sigma_2} = -\sigma_1^{-2}(\mu_1 - r_f).
-\end{align*}\]</span></p>
-<p>Then, using <span class="math inline">\(\mathrm{SR}_{i} = (\mu_i - r_f)/\sigma_i ~ (i=A,B)\)</span>, I have:</p>
+<p>Here, I want to use the delta method to get the joint distribution of <span class="math inline">\(\boldsymbol{\eta}\)</span>. Now, using the chain-rule: <span class="math display">\[
+\begin{aligned}
+\frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \mu_A} &amp; = \sigma_A^{-1}, ~ \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \mu_B} = 0, ~  \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \sigma_A} = -\sigma_A^{-2}(\mu_A - r_f), ~  \frac{\partial \mathrm{SR}_A(\boldsymbol{\theta})}{\partial \sigma_B} = 0, \\
+\frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \mu_A} &amp; = 0, ~ \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \mu_B} = \sigma_B^{-1}, ~  \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \sigma_A} = 0, ~  \frac{\partial \mathrm{SR}_B(\boldsymbol{\theta})}{\partial \sigma_B} = -\sigma_B^{-2}(\mu_B - r_f).
+\end{aligned}
+\]</span> Then, using <span class="math inline">\(\mathrm{SR}_{i} = (\mu_i - r_f)/\sigma_i ~ (i=A,B)\)</span>, I have:</p>
 <p><span class="math display">\[
-\mathbf{G}(\boldsymbol{\theta})' = \begin{pmatrix} \sigma_A^{-1} &amp; 0 &amp; -\sigma_A^{-1} \mathrm{SR}_A &amp; 0 \\ 0 &amp; \sigma_B^{-1} &amp; 0 &amp; -\sigma_B^{-1}\mathrm{SR}_B &amp; 0
+\mathbf{G}(\boldsymbol{\theta})' = \begin{pmatrix} \sigma_A^{-1} &amp; 0 &amp; -\sigma_A^{-1} \mathrm{SR}_A &amp; 0 \\ 0 &amp; \sigma_B^{-1} &amp; 0 &amp; -\sigma_B^{-1}\mathrm{SR}_B
 \end{pmatrix}
 \]</span></p>
 <p>Using Proposition 7.10 and the results from the previous example I have:</p>
@@ -1127,7 +1127,7 @@ E\left[\hat{\mu}_{p,\mathrm{min}}\right]=E\left[\hat{x}{}_{A}^{\mathrm{min}}\hat
 &amp; = \begin{pmatrix} \frac{1}{T}(1+\frac{1}{2}\widehat{\mathrm{SR}}_A^2) &amp; \frac{\hat{\rho}_{AB}}{T}(1 + \frac{1}{2}\hat{\rho}_{AB}\widehat{\mathrm{SR}}_A \widehat{\mathrm{SR}}_B) \\ \frac{\hat{\rho}_{AB}}{T}(1 + \frac{1}{2}\hat{\rho}_{AB} \widehat{\mathrm{SR}}_A\widehat{\mathrm{SR}}_B) &amp; \frac{1}{T}(1+\frac{1}{2}\widehat{\mathrm{SR}}_B^2) \end{pmatrix}.
 \end{aligned}
 \]</span></p>
-<p>The diagonal elements match the delta method variances for the estimated Sharpe ratio derived earlier. The off-diagonal covariance term shows that the two estimated Sharpe ratios are correlated. You explore this correlation in more depth in the end-of-chapter exercises. <span class="math inline">\(\blacksquare\)</span></p>
+<p>The diagonal elements match the delta method variances for the estimated Sharpe ratio derived earlier. The off-diagonal covariance term shows that the two estimated Sharpe ratios are correlated. You can explore this correlation in more depth in the end-of-chapter exercises. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 <div id="exm-jackknife-standard-error-for-estimated-sharpe-ratio" class="example theorem example">
 <p><span class="theorem-title"><strong>Example 14.14 (Jackknife standard error for estimated Sharpe ratio) </strong></span>I use the <strong>bootstrap</strong> function <code>jackknife()</code> to compute the jacknife estimated standard for the Sharpe ratio for assets A and B:</p>
