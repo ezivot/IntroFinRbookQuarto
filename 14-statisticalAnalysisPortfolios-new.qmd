@@ -391,7 +391,7 @@ Pr\left\{ \left(\hat{\theta}-\theta\right)^{\prime}
 =0.95
 $$ {#eq-StatisticalJointCI}
 
-where $q_{.95}^{\chi^{2}(2)}$ is the 95\% quantile of the $\chi^{2}(2)$
+where $q_{.95}^{\chi^{2}(2)}=5.99$ is the 95\% quantile of the $\chi^{2}(2)$
 distribution. The equation $\left(\hat{\theta}-\theta\right)^{\prime}\mathbf{V}^{-1}\left(\hat{\theta}-\theta\right)=q_{.95}^{\chi^{2}(2)}$
 defines an un-tilted ellipse in $\sigma_{i}-\mu_{i}$ space centered
 at $(\hat{\sigma}_{i},\hat{\mu}_{i})$ with axes proportional to $\mathrm{se}(\hat{\sigma}_{i})$
